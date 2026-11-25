@@ -1,0 +1,217 @@
+{
+  "checkedAt": "2026-11-24",
+  "scope": "Torino comune; estratti di menu pubblici consultabili. Nessuna pretesa di censimento completo o conferma diretta del ristoratore.",
+  "method": "Menu aperti sui siti dei locali, sulle piattaforme delivery o sugli aggregatori. Le categorie sono normalizzate per progettare il catalogo; i prodotti sono esempi osservati, non l'intero menu. I prezzi sono quelli della fonte online e possono differire dal banco. Allergeni e ingredienti non sono certificati da questa ricerca.",
+  "restaurants": [
+    {
+      "id": "ali-baba-il-principe-bonafous-2",
+      "name": "Alì baba Il Principe",
+      "address": "Via Alfonso Bonafous 2, 10123 Torino",
+      "sourceUrl": "https://ali-baba-il-principe.it/",
+      "sourceKind": "restaurant_microsite",
+      "categories": ["Menù", "Pizze", "Pizze al tegamino", "Pizze al trancio", "Calzoni", "Focacce", "Farinate", "Hamburger", "Hot dog", "Kebab", "Contorni", "Fritti", "Dolci", "Bevande", "Birre"],
+      "products": [{"name":"Margherita","priceCents":600},{"name":"Marinara","priceCents":500},{"name":"Pizza Kebab","priceCents":1000},{"name":"Tedesca","priceCents":800},{"name":"Vegetariana","priceCents":850},{"name":"4 Formaggi","priceCents":850},{"name":"Capricciosa","priceCents":800},{"name":"Biancaneve","priceCents":600},{"name":"Tonno e Cipolla","priceCents":850},{"name":"Menù Chicken con Patatine Fritte e una Lattina","priceCents":700},{"name":"Rucola al Tegamino","priceCents":700},{"name":"Napoletana al Tegamino","priceCents":700}],
+      "notes": "Menu ampio sul microsito. Nome simile ad altri locali di via Bonafous: conservare indirizzo e identificatore della fonte. Estratto, non menu completo."
+    },
+    {
+      "id": "ali-baba-pizza-kebab-bonafous-3",
+      "name": "Ali Baba Pizza e Kebab",
+      "address": "Via Alfonso Bonafous 3, 10123 Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-alibabapizzaekebabtorino/menu",
+      "sourceKind": "delivery_menu",
+      "categories": ["Pizze", "Pizze al tegamino", "Pizze al trancio", "Calzoni", "Focacce", "Farinate", "Hamburger", "Hot dog", "Kebab", "Contorni", "Fritti", "Dolci", "Bevande", "Birre"],
+      "products": [{"name":"Margherita","priceCents":600},{"name":"Marinara","priceCents":500},{"name":"Hima","priceCents":800},{"name":"Biancaneve","priceCents":600},{"name":"Patatine","priceCents":700},{"name":"Carciofini","priceCents":650},{"name":"Prosciutto","priceCents":750},{"name":"Wurstel","priceCents":750},{"name":"Salsiccia","priceCents":750},{"name":"Salsiccia e Friarielli","priceCents":850},{"name":"Napoletana","priceCents":750},{"name":"Funghi","priceCents":750}],
+      "notes": "Prezzi delivery rilevati nella sezione pizze. La voce Patatine è una pizza, non il contorno."
+    },
+    {
+      "id": "ali-baba-best-maroncelli-55",
+      "name": "Ali Babà - Best Pizza & Kebab",
+      "address": "Corso Piero Maroncelli 55, 10127 Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-ali-baba-torino-10127/menu",
+      "sourceKind": "delivery_menu",
+      "categories": ["Menù combo", "Kebab", "Pizze", "Calzoni", "Focacce", "Fritti", "Hamburger", "Hot dog", "Insalate", "Dolci", "Bevande", "Birre"],
+      "products": [{"name":"Menù Arrotolato Kebab","priceCents":1150},{"name":"Menù Panino Kebab","priceCents":1150},{"name":"Menù Arrotolato Falafel","priceCents":1150},{"name":"Menù Panino Falafel","priceCents":1150},{"name":"Menù Triplo Cheesburger","priceCents":1550},{"name":"Menù Triplo Chicken Cheesburger","priceCents":1550},{"name":"Menù Doppio Cheesburger","priceCents":1350},{"name":"Menù Doppio Chicken Cheesburger","priceCents":1350},{"name":"Menù Cheesburger","priceCents":1150},{"name":"Menù Chicken Cheesburger","priceCents":1150},{"name":"Menù Arrotolato Chicken Warb","priceCents":1150}],
+      "notes": "Grafie dei prodotti conservate dalla fonte. Una combinazione menù non va trattata come un singolo kebab a prezzo base."
+    },
+    {
+      "id": "arzu-massaua-1d",
+      "name": "Arzu - Kebap Massaua",
+      "address": "Piazza Massaua 1/D, 10141 Torino",
+      "sourceUrl": "https://arzu-kebab-massaua.it/",
+      "sourceKind": "restaurant_microsite",
+      "categories": ["Menù", "Piatti", "Pizze classiche", "Kebab", "Falafel", "Fritti", "Dolci", "Bevande"],
+      "products": [{"name":"Menù Trancio Margherita","priceCents":550},{"name":"Menù Arrotolato Kebab","priceCents":900},{"name":"Menù Arrotolato Falafel","priceCents":900},{"name":"Menù Panino Kebab","priceCents":900},{"name":"Piatto Kebab","priceCents":1000},{"name":"Piatto Falafel","priceCents":1000},{"name":"Piatto Misto Kebab e Falafel","priceCents":1000},{"name":"Piatto Nuggets","priceCents":750},{"name":"Pizza Kebab","priceCents":900},{"name":"Vegetariana","priceCents":800},{"name":"Marinara","priceCents":550},{"name":"Americana","priceCents":700}],
+      "notes": "Sede Massaua distinta da altre attività Arzu. Fonte segnala alcuni prodotti surgelati; non estendere tale attributo ad altri prodotti o locali."
+    },
+    {
+      "id": "ayasofia-palestro-2",
+      "name": "Ayasofia Turkish Kebap",
+      "address": "Corso Palestro 2, 10122 Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-ayasofia-turkish-kebap-torino/menu",
+      "sourceKind": "delivery_menu",
+      "categories": ["Menù", "Pizze", "Pizze familiari", "Calzoni", "Kebab", "Hamburger", "Panini", "Piatti", "Insalate", "Fritti", "Dolci", "Bevande", "Birre"],
+      "products": [{"name":"Menù Paninazzo","priceCents":1000},{"name":"Menù Margherita","priceCents":900},{"name":"Menù Panino Kebab","priceCents":900},{"name":"Menù Arrotolato Kebab","priceCents":900},{"name":"Menù Panino Kebab con Birra","priceCents":900},{"name":"Menù Arrotolato Kebab con Birra","priceCents":900},{"name":"Menù Furbo","priceCents":900},{"name":"Menù Pizza Kebab","priceCents":1100},{"name":"Menù Pizza Farcita al Mattone","priceCents":1100},{"name":"Menù Farcita al Trancio","priceCents":700},{"name":"Menù Margherita al Trancio","priceCents":700},{"name":"Menù Focaccia","priceCents":1300}],
+      "notes": "Estratto della sezione menù. Non confondere questa sede con i diversi Istanbul Ayasofya/Ayasofia presenti nelle directory."
+    },
+    {
+      "id": "bella-istanbul-casale-123",
+      "name": "Bella Istanbul Pizza Kebab",
+      "address": "Corso Casale 123, 10132 Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-bella-istanbul-pizza-kebap-torino-10132/menu",
+      "sourceKind": "delivery_menu",
+      "categories": ["Menù", "Pizze", "Calzoni", "Kebab", "Panini", "Hamburger", "Hot dog", "Piatti", "Insalate", "Fritti", "Dolci", "Bevande", "Birre"],
+      "products": [{"name":"Menù Pizza Margherita","priceCents":1000,"priceQualifier":"from"},{"name":"Menù Pizza Kebab con Bibita","priceCents":1150},{"name":"Menù Pizza Kebab con Birra","priceCents":1200,"priceQualifier":"from"}],
+      "notes": "Tre combinazioni leggibili nella pagina aperta; altre categorie presenti. I prezzi indicati da sono minimi di configurazione, non importi garantiti per ogni variante."
+    },
+    {
+      "id": "bintat-lingotto-fenoglietti-15",
+      "name": "Bintat Kebap Lingotto",
+      "address": "Via Ermanno Fenoglietti 15, 10126 Torino",
+      "sourceUrl": "https://piatti.menu/restaurants/torino/bintat-kebap-lingotto/menu",
+      "sourceKind": "menu_aggregator",
+      "categories": ["Pizze", "Kebab", "Falafel", "Fritti", "Bevande"],
+      "products": [{"name":"Margherita"},{"name":"Capricciosa"},{"name":"Diavola"},{"name":"Vegetariana"},{"name":"Kebab (pizza nella fonte)"},{"name":"Piadina Falafel"},{"name":"Alette di Pollo"},{"name":"Acqua Naturale"},{"name":"Acqua Frizzante"},{"name":"Red Bull 25cl"}],
+      "notes": "Fonte aggregata con categorie automatiche e alcune descrizioni incoerenti: nessun prezzo, ingrediente o allergene certificato. I nomi sono usati solo come evidenza esplorativa."
+    },
+    {
+      "id": "da-aydin-glovo-grill",
+      "name": "Da Aydin Pizza Kebap",
+      "address": null,
+      "sourceUrl": "https://glovoapp.com/it/it/torino/stores/da-aydin-pizza-kebap-grill-house-bar-nargile",
+      "sourceKind": "delivery_menu",
+      "categories": ["Panini e arrotolati", "Tacos", "Toast turco", "Pide", "Pizze", "Piatti grill", "Gastronomia", "Menù", "Dolci", "Bevande turche", "Bevande", "Birre", "Vini"],
+      "products": [{"name":"Panino kebap","priceCents":600},{"name":"Arrotolato kebap","priceCents":600},{"name":"Panino falafel","priceCents":600},{"name":"Arrotolato falafel","priceCents":600},{"name":"Hamburger","priceCents":600},{"name":"Panino Adana","priceCents":600},{"name":"Tacos kebap","priceCents":700},{"name":"Tacos pollo","priceCents":700},{"name":"Toast salame turco","priceCents":550},{"name":"Toast salame turco e uovo","priceCents":550},{"name":"Pide feta greca e spinaci","priceCents":800},{"name":"Pizza kebap con patatine","priceCents":950}],
+      "notes": "Indirizzo non esposto nella pagina consultata; mantenere distinta l'identità Glovo fino a verifica della sede. Prefissi Tacos, Toast e Pide aggiunti ai nomi per conservare la categoria del menu."
+    },
+    {
+      "id": "da-demir-glovo-tor",
+      "name": "Da Demir",
+      "address": null,
+      "sourceUrl": "https://glovoapp.com/it/it/torino/stores/da-demir-tor",
+      "sourceKind": "delivery_menu",
+      "categories": ["Kebap", "Pizze", "Piatti", "Pide", "Fritti", "Dolci", "Bevande"],
+      "products": [{"name":"Arrotolato kebap","priceCents":900},{"name":"Panino kebap","priceCents":900},{"name":"Arrotolato falafel","priceCents":800},{"name":"Piatto kebap","priceCents":1750},{"name":"İskender kebap","priceCents":1850},{"name":"Pizza Margherita","priceCents":700},{"name":"Lahmacun","priceCents":950},{"name":"Çorba","priceCents":700},{"name":"Pide con carne tritata","priceCents":1350},{"name":"Patatine fritte","priceCents":600},{"name":"Baklava - 3 pezzi","priceCents":600},{"name":"Ayran","priceCents":300}],
+      "notes": "La pagina menu non espone l'indirizzo; fonti esterne riportano sedi diverse, quindi nessuna assegnazione automatica. Prezzi delivery."
+    },
+    {
+      "id": "el-shesh-bidone-21e",
+      "name": "El Shesh Kebab",
+      "address": "Via Giorgio Bidone 21/E, Torino",
+      "sourceUrl": "https://www.sluurpy.it/torino/ristorante/70053/el-shesh-kebab",
+      "sourceKind": "menu_aggregator",
+      "categories": ["Kebab", "Pizze", "Piatti e riso", "Cous cous", "Insalate", "Verdure"],
+      "products": [{"name":"Pizza Kebab"},{"name":"Kebab arrotolato"},{"name":"Piadina Kebab"},{"name":"Panino Kebab con patate al forno"},{"name":"Piatto riso e kebab"},{"name":"Cous cous"},{"name":"Insalata mista"},{"name":"Piatto kebab con patatine fritte e insalata"},{"name":"Verdure al vapore"}],
+      "notes": "Estratto menu su aggregatore; prezzi non riportati. Non trattare i piatti consigliati dagli utenti come un listino ufficiale."
+    },
+    {
+      "id": "fame-chimica-deliveroo-torino",
+      "name": "Fame Chimica",
+      "address": null,
+      "sourceUrl": "https://deliveroo.it/it/menu/torino/torino-centro/fame-chimica",
+      "sourceKind": "delivery_menu",
+      "categories": ["Menù", "Pizze", "Pizze al metro", "Calzoni", "Focacce", "Panuozzi", "Farinate", "Panini", "Hamburger", "Hot dog", "Kebab", "Primi", "Secondi", "Piatti", "Specialità", "Insalate", "Contorni", "Fritti", "Dolci", "Bevande", "Birre"],
+      "products": [{"name":"Menù panino kebab","priceCents":700},{"name":"Menù arrotolato kebab","priceCents":500},{"name":"Menù margherita","priceCents":700},{"name":"Menù panino falafel","priceCents":600},{"name":"Menù cheeseburger","priceCents":600},{"name":"Marinara","priceCents":350},{"name":"Pizza kebab","priceCents":750},{"name":"Margherita","priceCents":450},{"name":"Funghi","priceCents":600},{"name":"Mozzarella di bufala","priceCents":650},{"name":"Vegetariana","priceCents":650},{"name":"4 stagioni","priceCents":700}],
+      "notes": "Indirizzo non esposto nell'estrazione. Prezzi della pagina delivery, alcuni molto bassi: non usarli come listino attuale confermato dal locale."
+    },
+    {
+      "id": "hasan-vinzaglio-28",
+      "name": "Kebab, Pizza & Hamburger da Hasan",
+      "address": "Corso Vinzaglio 28, 10121 Torino",
+      "addressSourceUrl": "https://kebab-da-hasan-torino.it/",
+      "sourceUrl": "https://deliveroo.it/it/menu/torino/torino-centro/bistro-da-kassim-torino",
+      "sourceKind": "delivery_menu",
+      "categories": ["Menù", "Pizze", "Piatti", "Insalate", "Panini", "Sfiziosità", "Bevande", "Birre"],
+      "products": [{"name":"Menù panino kebap","priceCents":1150},{"name":"Menù piadina kebab","priceCents":1150},{"name":"Menù panino falafel","priceCents":1150},{"name":"Menù piadina falafel","priceCents":1150},{"name":"Menù pizza margherita","priceCents":1150},{"name":"Menù trancio margherita","priceCents":950},{"name":"Menù pizza kebab","priceCents":1250},{"name":"Menù piatto kebap","priceCents":1250},{"name":"Marinara","priceCents":650},{"name":"Margherita","priceCents":700},{"name":"Calzone semplice","priceCents":900},{"name":"Patatosa","priceCents":850}],
+      "notes": "Pagina attuale titolata Hasan ma URL e descrizione riportano Bistrò da Kassim; identità commerciale da ricontrollare. Indirizzo dal microsito indicizzato, oggi reindirizzato a Just Eat."
+    },
+    {
+      "id": "horas-vittorio-29",
+      "name": "Horas Kebab",
+      "address": "Corso Vittorio Emanuele II 29, Torino",
+      "sourceUrl": "https://www.sluurpy.it/torino/ristorante/214866/horas-kebab/menu-prezzi",
+      "sourceKind": "menu_aggregator",
+      "categories": ["Piatti al piatto", "Piatti grigliati", "Piatti vegetariani", "Arrotolati e panini"],
+      "products": [{"name":"Kebab","priceCents":400},{"name":"Tajin al forno di carne e kebab al piatto","priceCents":750},{"name":"Cous cous e kebab al piatto","priceCents":700},{"name":"Moussaka di carne e kebab al piatto","priceCents":750},{"name":"Piatto Horas","priceCents":1000},{"name":"Kofta","priceCents":700},{"name":"Mezzo pollo con patate","priceCents":500},{"name":"Falafel al piatto","priceCents":550},{"name":"Misto vegetariano","priceCents":600},{"name":"Dulma vegetariano","priceCents":600},{"name":"Tajine vegetariano al forno","priceCents":600},{"name":"Tabule vegetariano","priceCents":600}],
+      "notes": "Sede Corso Vittorio, distinta dalla sede storica di via Berthollet. Menu aggregato con prezzi da riconfermare; nessuna data di aggiornamento del listino verificabile."
+    },
+    {
+      "id": "il-cairo-po-26",
+      "name": "Il Cairo",
+      "address": "Via Po 26, Torino",
+      "addressSourceUrl": "https://www.sluurpy.it/torino/ristorante/166788/il-cairo",
+      "sourceUrl": "https://glovoapp.com/it/it/torino/stores/il-cairo-tor",
+      "sourceKind": "delivery_menu",
+      "categories": ["Menù", "Pizze", "Piadine", "Panini", "Piatti vegetariani", "Piatti di carne", "Insalate", "Bevande"],
+      "products": [{"name":"Menù DONER - Piadina","priceCents":1290},{"name":"Menù DONER - Panino","priceCents":1290},{"name":"Menù FALAFEL - Piadina","priceCents":1290},{"name":"Menù FALAFEL - Panino","priceCents":1290},{"name":"Menù Pizza Margherita","priceCents":1200},{"name":"Menù BURGER","priceCents":1190},{"name":"Menù Trancio di Margherita","priceCents":800},{"name":"Pizza Kebab","priceCents":1300},{"name":"Pizza Pollo","priceCents":1250},{"name":"Pizza Nuggets","priceCents":1100},{"name":"Pizza 4 Stagioni","priceCents":1000},{"name":"Piatto di kofte riso","priceCents":1150}],
+      "notes": "Foto descritte dalla stessa fonte come illustrative. Associazione dell'indirizzo da aggregatore separato; prezzo delivery."
+    },
+    {
+      "id": "il-mago-napione-27f",
+      "name": "Il Mago Ristorante Kebap & Pizza",
+      "address": "Via Giovanni Francesco Napione 27/F, 10124 Torino",
+      "sourceUrl": "https://ilmagoristorante-torino.it/",
+      "sourceKind": "restaurant_microsite",
+      "categories": ["Menù", "Pizze", "Pizze speciali", "Panini di pizza", "Focacce", "Piadine", "Kebab e falafel", "Primi", "Secondi", "Specialità", "Contorni"],
+      "products": [{"name":"Margherita","priceCents":550},{"name":"Marinara","priceCents":450},{"name":"Vegetariana","priceCents":700},{"name":"4 Formaggi","priceCents":750},{"name":"Pizza Kebab","priceCents":900},{"name":"Pizza Bomba Kebab","priceCents":1000},{"name":"Panino Kebab","priceCents":550},{"name":"Arrotolato Kebab","priceCents":550},{"name":"Arrotolato Falafel","priceCents":550},{"name":"Piatto Kebab","priceCents":700},{"name":"Cous Cous con Spezzatino e Verdure","priceCents":800},{"name":"Farinata Semplice","priceCents":500}],
+      "notes": "Menu ricco di piatti e specialità oltre ai kebab; il catalogo dovrebbe consentire categorie facoltative del singolo locale."
+    },
+    {
+      "id": "istanbul-pizza-brescia-13",
+      "name": "Istanbul Pizza Kebab",
+      "address": "Corso Brescia 13, 10152 Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-istanbul-kebab-chicken-di-arshad-torino/menu",
+      "sourceKind": "delivery_menu",
+      "categories": ["Tacos", "Pizze", "Menù", "Kebab", "Panini", "Hamburger", "Piatti", "Combo", "Calzoni", "Fritti", "Dolci freschi", "Bevande"],
+      "products": [{"name":"Tacos Kebab","priceCents":650},{"name":"Tacos Pollo","priceCents":700},{"name":"Tacos Falafel","priceCents":600},{"name":"Menu Tacos Kebab","priceCents":1000},{"name":"Menu Tacos Pollo","priceCents":1000},{"name":"Menu Tacos Falafel","priceCents":1000}],
+      "notes": "Estratto verificato della sezione tacos. La combinazione menù include ulteriori componenti e va modellata separatamente."
+    },
+    {
+      "id": "kamber-po-46e",
+      "name": "Kamber - Pizza & Kebab",
+      "address": "Via Po 46/E, 10123 Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-kamber---pizza-and-kebab-torino/menu",
+      "sourceKind": "delivery_menu",
+      "categories": ["Menù", "Pizze", "Calzoni", "Kebab", "Hamburger", "Panini", "Piatti", "Specialità", "Tacos", "Insalate", "Fritti", "Dolci", "Bevande", "Birre"],
+      "products": [{"name":"Menù Panino Kebab","priceCents":950,"priceQualifier":"from"},{"name":"Menù Piadina Kebab","priceCents":950,"priceQualifier":"from"},{"name":"Menù Panino Kebab con Birra 33cl","priceCents":1100,"priceQualifier":"from"},{"name":"Menù Piadina Kebab con Birra 33cl","priceCents":1100,"priceQualifier":"from"},{"name":"Menù Margherita","priceCents":950,"priceQualifier":"from"},{"name":"Menù Margherita con Birra","priceCents":1100,"priceQualifier":"from"},{"name":"Menù Panino Falafel","priceCents":950,"priceQualifier":"from"},{"name":"Menù Piadina Falafel","priceCents":950,"priceQualifier":"from"},{"name":"Menù Pizza Kebab","priceCents":1350,"priceQualifier":"from"}],
+      "notes": "Questa sede è Via Po, distinta da Kamber Pizza Kebap Istanbul in Corso San Martino. Prezzi minimi della configurazione."
+    },
+    {
+      "id": "kamber-san-martino-7c",
+      "name": "Kamber Pizza Kebap Istanbul",
+      "address": "Corso San Martino 7/C, 10122 Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-kamber-pizza-kebap-istanbul-torino/menu",
+      "sourceKind": "delivery_menu",
+      "categories": ["Menù combo", "Box", "Pizze", "Pizze al trancio", "Calzoni", "Kebab", "Hamburger", "Panini", "Piadine", "Hot dog", "Piatti", "Specialità", "Insalate", "Fritti", "Dolci", "Bevande", "Birre"],
+      "products": [{"name":"Menù Panino Kebab","priceCents":950},{"name":"Menù Arrotolato Kebab","priceCents":950},{"name":"Menù Panino Falafel","priceCents":950},{"name":"Menù Arrotolato Falafel","priceCents":950},{"name":"Menù Panino Kebab con Birra 33cl","priceCents":1100},{"name":"Menù Arrotolato Kebab con Birra 33cl","priceCents":1100},{"name":"Menù Panino Maxi Kebab","priceCents":1300},{"name":"Menù Arrotolato Maxi Kebab","priceCents":1300},{"name":"Menù Margherita","priceCents":950},{"name":"Menù Pizza Kebab","priceCents":1300},{"name":"Menù Trancio","priceCents":650}],
+      "notes": "Indirizzo corrente nella pagina aperta. Non associare automaticamente a vecchie directory che riportano Kamber in Corso Vittorio."
+    },
+    {
+      "id": "mesopotamia-grandoo-livorno-21",
+      "name": "Mesopotamia Grandoo",
+      "address": "Via Livorno 21, 10144 Torino",
+      "addressSourceUrl": "https://pos.do/en/torino/restaurant/mesopotamia-grandoo-torino",
+      "sourceUrl": "https://glovoapp.com/it/it/torino/stores/mesopotamia-grandoo-tor",
+      "sourceKind": "delivery_menu",
+      "categories": ["Pizze", "Pizza al tegamino", "Pizze mini", "Panini", "Panini menù", "Hamburger", "Piatti", "Golosità", "Pane", "Dolci", "Bibite", "Birre"],
+      "products": [{"name":"Pizza kebab + salse","priceCents":1050},{"name":"Pizza kebab con verdure e patatine","priceCents":1050},{"name":"Bucuresti 4 salumi","priceCents":1000},{"name":"Capricciosa","priceCents":950},{"name":"Calzone kebab con patatine","priceCents":950},{"name":"Vegetariana","priceCents":900},{"name":"4 Formaggi","priceCents":850},{"name":"Margherita","priceCents":600},{"name":"Marinara","priceCents":550},{"name":"Margherita al tegamino","priceCents":700},{"name":"Diavola al tegamino","priceCents":800},{"name":"Pizza kebab mini con verdure e patatine","priceCents":700}],
+      "notes": "Esistono più pagine delivery con nome simile e prezzi diversi: non fonderle senza identificazione della sede. Versione catalogo distinta per mini, tegamino e formato normale."
+    },
+    {
+      "id": "mister-kebab-bonafous-2m",
+      "name": "Mister Kebab",
+      "address": "Via Alfonso Bonafous 2/M, 10123 Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-mister-kebab-torino/menu",
+      "sourceKind": "delivery_menu",
+      "categories": ["Pizze", "Pizze al tegamino", "Pizze al trancio", "Calzoni", "Focacce", "Farinate", "Hamburger", "Hot dog", "Kebab", "Contorni", "Fritti", "Dolci", "Bevande", "Birre"],
+      "products": [{"name":"Hima","priceCents":800},{"name":"Marinara","priceCents":500},{"name":"Margherita","priceCents":600},{"name":"Biancaneve","priceCents":600},{"name":"Patatine (pizza)","priceCents":700},{"name":"Carciofini","priceCents":650},{"name":"Prosciutto","priceCents":750},{"name":"Salsiccia e Friarielli","priceCents":850},{"name":"Funghi","priceCents":750},{"name":"Tonno","priceCents":800},{"name":"Tonno e Cipolla","priceCents":850},{"name":"Bismark","priceCents":800}],
+      "notes": "Non associato al sito misterkebab.com: quello non è stato verificato come questa attività torinese. Indirizzo molto vicino ad altri locali omonimi; separare le schede."
+    }
+  ],
+  "unverifiedCandidates": [
+    {"name":"Doner Box","address":"Via Livorno 24, Torino","sourceUrl":"https://pos.do/en/torino/restaurant/doner-box-torino","reason":"Menu indicizzato, ma apertura completa non riuscita; prodotti e identità da riconfermare prima dell'importazione."},
+    {"name":"Grill Bar Kebap da Cengiz","address":null,"sourceUrl":"https://glovoapp.com/en/it/torino/stores/grill-bar-kebap-da-cengiz-tor","reason":"Estratti del menu in ricerca, ma pagina completa non recuperabile e sede non verificata."},
+    {"name":"Bella Istanbul Kebap e Pizza","address":null,"sourceUrl":"https://glovoapp.com/it/it/torino/stores/bella-istanbul-kebap-e-pizza-tor","reason":"Menu consultabile, ma indirizzo non esposto: possibile altra sede o duplicato di Bella Istanbul; non contato fra i locali identificati."},
+    {"name":"Blu Istanbul Bar Pizza Kebab","address":null,"sourceUrl":"https://bluistambulpizzakebab.it/","reason":"Sito torinese individuato; menu dettagliato e sede non verificati in questa ricerca. Evitare bluistanbul.it, che è a Milano."},
+    {"name":"Deniz Kebab","address":"Via Monginevro 13/A, Torino","sourceUrl":"https://menuradar.it/it/piemonte/torino/menu/pizza-kebab/","reason":"Presenza individuata ma menu completo non consultato."}
+  ]
+}

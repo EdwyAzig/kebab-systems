@@ -1,0 +1,83 @@
+# Architettura del sistema
+
+Una sola applicazione serve più locali. La configurazione del ristorante determina marchio, catalogo, orari e ritiro. Le tre viste usano lo stesso servizio ordini e gli stessi identificatori, così un aggiornamento della cucina diventa visibile al cliente.
+
+## Scelta di partenza
+
+La demo in `webapp/` usa React 19, TypeScript e Vinext con Vite. Le API server sono eseguite nel runtime Cloudflare Workers; D1 conserva impostazioni e ordini, R2 le fotografie caricate. Il runtime Sites fornisce l'identità dell'utente: in locale viene simulata solo su loopback. Il progetto Sites è registrato ma non distribuito online.
+
+Ogni richiesta della demo controlla l'identità sul server. I dati appartengono all'utente autenticato e le foto caricate sono lette attraverso un'API che verifica il proprietario. L'archivio D1 dell'anteprima locale resta sul PC ed è separato dall'ambiente ospitato. I tre ruoli non sono ancora account staff distinti: il selettore delle viste serve a provare il flusso nello stesso spazio privato. L'isolamento per locale e ruolo previsto sotto resta un requisito del servizio pubblico. Nessuna chiave privata o autorità sul prezzo risiede nel client.
+
+Il server ricalcola prezzi in centesimi, verifica opzioni e disponibilità, deduplica le conferme per chiave e controlla la versione prima di cambiare stato. Il client interroga il server ogni sette secondi. Non si tratta di un collegamento realtime push; non è ancora stato collaudato su due dispositivi fisici. Ordine e pagamento sono campi separati: il pagamento al ritiro resta non incassato nella demo.
+
+Il catalogo versione 2 conserva gruppi e opzioni per prodotto, anche per prodotti creati dal gestore. I modelli sono un punto di partenza, non un elenco vincolante. Il server accetta fino a 12 gruppi e 40 opzioni per gruppo, controlla identificatori unici, nomi, icone ammesse, allergeni, disponibilità, limiti e preselezioni. I gruppi spenti non entrano nel configuratore o nel preventivo. I supplementi sono interi in centesimi; solo i formati ammettono differenze negative e nessuna combinazione valida può portare il prodotto sotto 50 centesimi. Le opzioni obbligatorie uniche sono preselezionate e incluse nel dettaglio ordine senza creare un passaggio di scelta. Il caricamento non ripristina gruppi rimossi dai cataloghi versione 2.
+
+## Moduli
+
+| Modulo | Responsabilità |
+| --- | --- |
+| Identità del locale | Nome, logo, tema, contatti e dominio |
+| Catalogo | Categorie, prodotti, opzioni, prezzi e allergeni dichiarati |
+| Disponibilità | Orari, chiusure, esauriti, pausa, tempi e capacità per fascia |
+| Ordini | Calcolo totale, ritiro, transizioni e storico eventi |
+| Pagamenti | Tentativi, esiti verificati, rimborsi e riconciliazione |
+| Accessi | Proprietario, cucina e accesso privato del cliente all'ordine |
+| Aggiornamenti | Eventi alle viste e recupero dello stato dopo riconnessione |
+
+## Entità e regole dei dati
+
+Ogni prodotto, ordine e configurazione operativa appartiene a un `restaurantId`. Un utente staff ha un ruolo per locale; essere autorizzato nel locale A non permette di leggere o modificare il locale B. Il servizio ricava il locale anche dalla sessione e verifica la corrispondenza, senza fidarsi del solo parametro della richiesta.
+
+L'ordine contiene un identificatore interno non prevedibile, un codice breve per il banco, le righe con una copia di nomi, opzioni e prezzi al momento dell'acquisto, il ritiro, lo stato di preparazione e quello di pagamento. Le modifiche successive del menu non riscrivono la cronologia. Le autorizzazioni e gli eventi di cambio stato restano associati al locale.
+
+Gli importi sono interi in centesimi e la valuta iniziale è EUR. Il server verifica prodotto attivo, opzioni appartenenti al prodotto, limiti di selezione, quantità consentite, prezzi correnti e orari. Il totale ricevuto dal browser è solo un'indicazione da confrontare con quello calcolato.
+
+## Stati indipendenti
+
+```text
+Ordine:   received → preparing → ready → collected
+                 ↘ rejected
+Pagamento al ritiro: unpaid → paid
+Pagamento online:   pending → paid → refund_pending → refunded
+                    pending → failed
+```
+
+Un pagamento già confermato non può diventare fallito. Rappresentare eventuali contestazioni con eventi dedicati. Nel pilota il rifiuto dell'ordine è consentito prima della preparazione. Altri casi di annullamento richiedono un flusso dedicato, fuori dalla prima demo.
+
+Un carrello e una sessione di checkout online in attesa non sono ancora un ordine da preparare. La conferma verificata genera `received`; il pagamento al ritiro genera `received` con `unpaid`. Un rifiuto di un ordine pagato apre `refund_pending`; `refunded` arriva solo dopo conferma del fornitore. Il contratto di integrazione dovrà chiarire questi eventi prima del pilota.
+
+## Operazioni del servizio
+
+| Operazione prevista | Controllo principale |
+| --- | --- |
+| Leggere il catalogo pubblico | Restituire solo dati pubblici del locale |
+| Ottenere un preventivo | Ricalcolare prezzi e validare le opzioni |
+| Confermare ordine o checkout | Rivalidare prezzo, esauriti e fascia in un'operazione coerente |
+| Ripetere una conferma | Stessa chiave e contenuto restituiscono lo stesso risultato; contenuto diverso viene respinto |
+| Leggere stato cliente | Token privato limitato al singolo ordine, senza elenchi o dati staff |
+| Elencare ordini cucina | Sessione staff e locale autorizzato |
+| Cambiare stato | Ruolo, transizione valida e controllo della versione dell'ordine |
+| Aggiornare menu e orari | Ruolo proprietario e locale autorizzato |
+| Ricevere evento di pagamento | Firma verificata, evento deduplicato e corrispondenza di importo, valuta e account |
+
+Una modifica simultanea da due tablet non deve saltare uno stato o consegnare due volte. Una risposta persa durante il checkout deve poter essere recuperata senza generare un secondo ordine.
+
+## Fasce di ritiro
+
+Proposta da provare con i locali: fasce da 10 minuti, capacità configurabile per locale e tempo minimo di preparazione. La capacità iniziale conta ordini; se non rappresenta il carico reale, valutare unità di preparazione per prodotto dopo il test.
+
+Il server prenota la capacità in modo atomico. Per il checkout online la prenotazione ha una scadenza; un pagamento arrivato dopo la scadenza deve essere riconciliato con una procedura esplicita, senza perdere l'ordine né promettere una fascia già piena. Non inviare un ordine pagato in cucina senza verificare la sua assegnazione.
+
+Salvare gli istanti in UTC e presentare orari nel fuso del locale, inizialmente Europe/Rome. Gestire la chiusura notturna e il giorno di ritiro, senza affidarsi all'orologio del dispositivo cliente.
+
+## Pagamenti e aggiornamenti
+
+Valutare Stripe Connect con incassi sul conto collegato del ristorante; il tipo di addebito, l'onboarding e la responsabilità dei rimborsi saranno definiti in PAY-001. Riferimento: [direct charges](https://docs.stripe.com/connect/direct-charges). Il canone SaaS è distinto dagli acquisti di cibo. Nessun abbonamento o account live è stato creato.
+
+La conferma di pagamento arriva da eventi verificati sul server, non dal ritorno del browser alla pagina di successo. Deduplicare gli eventi e gestire consegne ripetute o fuori ordine, seguendo [webhook Stripe](https://docs.stripe.com/webhooks) e [richieste idempotenti](https://docs.stripe.com/api/idempotent_requests). Costi e disponibilità dei wallet vanno controllati sull'account e sulla configurazione effettivi.
+
+Per lo stato ordini usare un canale aggiornabile dal server e una rilettura completa alla riconnessione. Se il canale non è disponibile, prevedere interrogazioni periodiche. Mostrare ultimo aggiornamento e connessione interrotta. Il suono non deve essere l'unico modo per notare un nuovo ordine.
+
+## Requisiti prima del pilota
+
+Accessi e isolamento verificati con due locali, backup con ripristino provato, gestione dei pagamenti falliti e duplicati, controllo degli esauriti al checkout e procedura per perdita di rete. Completare inoltre la raccolta di allergeni, privacy, termini del servizio e verifica del flusso fiscale con il referente competente. L'ordine digitale non va presentato come documento fiscale.

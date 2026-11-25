@@ -1,0 +1,46 @@
+# Sistema di lavoro Kebab
+
+Costruiamo un servizio di ordinazione diretta per piccoli locali: sito con il marchio del ristorante, ordini dal telefono e dal banco, pannello cucina e gestione del menu. Il motore è comune e i contenuti si personalizzano tramite configurazione.
+
+## Stato attuale
+
+Al 25 novembre 2026 è disponibile la [web app dimostrativa](webapp/README.md): menu per categorie, configuratore visivo, carrello, ordini al banco e online, cucina e gestione di prodotti, opzioni, allergeni e foto. Gli ordini e le impostazioni usano D1; le fotografie caricate usano R2. Il selettore delle tre viste simula i ruoli all'interno dello spazio privato del proprietario. Non ci sono pagamenti reali né locali attivati. La distribuzione online non è stata eseguita.
+
+La grafica è stata rifatta con icone SVG, dialoghi animati, editor a schede e layout responsive. Le verifiche sono riportate nel [registro grafico](docs/06-verifica-grafica.md). La ricerca contiene 59 schede di fonti menu e 578 prodotti osservati, con un audit distinto delle 77 voci della directory: non è un censimento ufficiale dei locali aperti.
+
+## Da dove partire
+
+1. Leggere [prodotto e perimetro](docs/01-prodotto.md).
+2. Consultare [stile e schermate](docs/02-design.md), insieme al [mockup originale](assets/references/istanbul-kebab-concept.png).
+3. Seguire [metodo di lavoro e calendario](docs/04-lavorazione.md).
+4. Eseguire `npm run stato` per vedere attività e prossimi passi; `npm run verifica` controlla la coerenza del piano. Non occorre installare pacchetti: serve Node.js 22 o successivo.
+
+Per avviare la demo su questo PC eseguire `./Start-WebApp.ps1` da PowerShell, poi aprire `http://127.0.0.1:5173/`. Lo script usa Node x64 portatile per il runtime locale. Installazione, dati e limiti sono documentati nel [README della web app](webapp/README.md). I controlli del piano non sostituiscono il collaudo funzionale completo previsto da QA-001.
+
+## Materiali di progetto
+
+| File | Uso |
+| --- | --- |
+| [Specifiche](docs/01-prodotto.md) | Offerta, MVP e criteri del primo risultato |
+| [Design](docs/02-design.md) | Interpretazione del riferimento e comportamento delle viste |
+| [Architettura](docs/03-architettura.md) | Moduli, dati, autorizzazioni e contratti del flusso ordini |
+| [Lavorazione](docs/04-lavorazione.md) | Priorità, calendario, collaudo e consegne |
+| [Decisioni](docs/05-decisioni.md) | Scelte consolidate e questioni aperte |
+| [Backlog](planning/backlog.json) | Fonte unica per stato, dipendenze ed evidenze delle attività |
+| [Procedura piloti](operations/piloti.md) | Demo, attivazione e valutazione dei tre locali |
+| [Scheda locale](operations/templates/scheda-locale.md) | Raccolta dei dati per un'attivazione |
+| [Scheda feedback](operations/templates/feedback.md) | Problemi e risultati osservati durante la prova |
+| [Registro contatti](operations/contatti.md) | Visite, interesse e prossimo passo |
+| [Dati demo](fixtures/istanbul-kebab.json) | Esempio sintetico per il configuratore |
+| [Token grafici](src/styles/tokens.css) | Base riutilizzabile dei colori e delle dimensioni |
+| [Web app](webapp/README.md) | Avvio, funzioni disponibili e limiti della demo |
+| [Verifica grafica](docs/06-verifica-grafica.md) | Evidenze del rifacimento dell'interfaccia |
+| [Dispositivi](operations/dispositivi.md) | Configurazione del banco e della cucina |
+
+## Fonti iniziali
+
+- [Conversazione con l'idea strutturata](https://chatgpt.com/share/6b05a232-d5b0-83eb-8040-f24136b31235).
+- [Conversazione con l'idea di base](https://chatgpt.com/share/6b05a292-9c9c-83eb-9279-08aecc81081a).
+- Immagine allegata dall'utente il 24 novembre 2026, conservata in `assets/references/istanbul-kebab-concept.png`. È un concept di prodotto, non una schermata già funzionante. Istanbul Kebab è il nome del locale dimostrativo; il nome commerciale della piattaforma resta da scegliere.
+
+Le proposte delle vecchie conversazioni non sono tutte requisiti: prevalgono il prezzo espresso dall'utente nell'idea strutturata e il riferimento grafico allegato. Le decisioni ancora aperte sono riportate esplicitamente.

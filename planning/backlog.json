@@ -1,0 +1,454 @@
+{
+  "updatedAt": "2026-11-25",
+  "milestones": [
+    {
+      "id": "M0",
+      "name": "Impostazione",
+      "target": "2026-11-24"
+    },
+    {
+      "id": "M1",
+      "name": "Demo completa",
+      "target": "2026-11-29"
+    },
+    {
+      "id": "M2",
+      "name": "Pilota affidabile",
+      "target": "2026-12-06"
+    },
+    {
+      "id": "M3",
+      "name": "Attivazione piloti",
+      "target": "2026-12-13"
+    },
+    {
+      "id": "M4",
+      "name": "Valutazione dopo 30 giorni per locale",
+      "target": "2027-01-15"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "PLAN-001",
+      "title": "Definire prodotto e prima versione",
+      "milestone": "M0",
+      "status": "done",
+      "dependsOn": [],
+      "acceptance": [
+        "Offerta, tre ruoli, percorso e confini del pilota descritti",
+        "Scelte dell'utente distinte dalle proposte operative"
+      ],
+      "evidence": "docs/01-prodotto.md; docs/05-decisioni.md",
+      "blocker": ""
+    },
+    {
+      "id": "DES-001",
+      "title": "Registrare riferimento e regole grafiche",
+      "milestone": "M0",
+      "status": "done",
+      "dependsOn": [
+        "PLAN-001"
+      ],
+      "acceptance": [
+        "Immagine dell'utente conservata nel progetto",
+        "Tre viste e token grafici iniziali descritti"
+      ],
+      "evidence": "assets/references/istanbul-kebab-concept.png; docs/02-design.md; src/styles/tokens.css",
+      "blocker": ""
+    },
+    {
+      "id": "PLAN-002",
+      "title": "Preparare architettura e sistema di lavoro",
+      "milestone": "M0",
+      "status": "done",
+      "dependsOn": [
+        "PLAN-001",
+        "DES-001"
+      ],
+      "acceptance": [
+        "Dipendenze e risultati verificabili per ogni attività",
+        "Comandi di stato e verifica eseguibili senza installare pacchetti"
+      ],
+      "evidence": "docs/03-architettura.md; docs/04-lavorazione.md; scripts/project.mjs; package.json",
+      "blocker": ""
+    },
+    {
+      "id": "DES-002",
+      "title": "Rifare grafica, icone e dialoghi della web app",
+      "milestone": "M1",
+      "status": "done",
+      "dependsOn": [
+        "DES-001",
+        "PLAN-002"
+      ],
+      "acceptance": [
+        "Icone SVG al posto delle emoji e scelte visive nel configuratore",
+        "Dialoghi coerenti per prodotto, carrello, ordine, gestione e informazioni",
+        "Layout senza overflow a 360, 390, 768 e 1440 px; focus e chiusura da tastiera",
+        "Animazioni di entrata, uscita, passaggio e selezione con preferenza movimento ridotto rispettata",
+        "Percorso ordine e editor verificati dopo il rifacimento"
+      ],
+      "evidence": "docs/06-verifica-grafica.md; webapp/app/globals.css; webapp/app/ui/animated-dialog.tsx; webapp/app/ui/food-icon.tsx; webapp/app/product-flow.tsx; webapp/app/product-editor.tsx. Browser 360/390/768/1440 px, ordine A71764 da 1550 centesimi, TypeScript e 16 test riusciti, build riuscita.",
+      "blocker": ""
+    },
+    {
+      "id": "DEV-001",
+      "title": "Impostare applicazione e tre viste",
+      "milestone": "M1",
+      "status": "done",
+      "dependsOn": [
+        "PLAN-002"
+      ],
+      "acceptance": [
+        "Scegliere e registrare framework, servizio, archivio e autenticazione previsti",
+        "Avvio locale documentato e viste cliente, cucina e proprietario navigabili",
+        "Tema iniziale coerente con il riferimento a 360 e 1440 px"
+      ],
+      "evidence": "webapp/README.md; Start-WebApp.ps1; docs/03-architettura.md; docs/05-decisioni.md; docs/06-verifica-grafica.md. React/TypeScript e Vinext, Workers, D1 e R2, identità Sites; demo locale navigabile nelle tre viste a 360 e 1440 px. Ruoli simulati nello spazio privato, nessun servizio pubblico attivato.",
+      "blocker": ""
+    },
+    {
+      "id": "BLD-001",
+      "title": "Realizzare kebab builder 2D illustrato con menu completo",
+      "milestone": "M1",
+      "status": "done",
+      "dependsOn": [
+        "DEV-001",
+        "DES-002"
+      ],
+      "acceptance": [
+        "Illustrazione 2D dettagliata con ingredienti selezionati e ripieno espandibile",
+        "Piadina distesa, patatine e bevanda compongono la stessa illustrazione secondo le scelte del catalogo",
+        "Selezioni, rimozioni, limiti, quantità e totale restano coerenti con carrello e servizio esistenti",
+        "Verifica a 360, 390, 768 e 1440 px, pulsante ripieno da tastiera e nessuna dipendenza da WebGL",
+        "TypeScript, test, build e verifica del piano riusciti con evidenze annotate"
+      ],
+      "evidence": "docs/07-verifica-builder.md; webapp/app/kebab-preview.tsx; webapp/lib/kebab-preview.ts. SVG 2D con ingredienti e menu dinamici; browser 360/390/768/1440 px, carrello e modifica menu da 1100 centesimi verificati; TypeScript, 29 test e build riusciti.",
+      "blocker": ""
+    },
+    {
+      "id": "CAT-001",
+      "title": "Rendere formati e ingredienti liberi per locale e prodotto",
+      "milestone": "M1",
+      "status": "done",
+      "dependsOn": [
+        "DEV-001",
+        "DES-002"
+      ],
+      "acceptance": [
+        "Formato unico oppure formati con nomi, numero di scelte e prezzi del locale",
+        "Carne unica inclusa senza selettore; gruppi disattivabili e ingredienti aggiungibili",
+        "Extra assenti o gratuiti, limiti e preselezioni modificabili",
+        "Opzioni persistenti dopo salvataggio e ricarica, anche sui prodotti liberi",
+        "Prezzi e configurazione validati sul server; allergeni delle nuove opzioni conservati",
+        "Controlli automatici e percorso mobile verificati"
+      ],
+      "evidence": "docs/07-verifica-catalogo.md; webapp/lib/option-config.ts; webapp/lib/domain.ts; webapp/app/option-settings.tsx; webapp/tests/domain.test.mts. Due formati salvati e riletti; ricetta con carne unica, cipolla rossa e mais; extra gratuiti e disattivabili; ordine A0B830 da 600 centesimi in cucina; editor a 360 px senza overflow. TypeScript, 28 test, build e npm run verifica riusciti.",
+      "blocker": ""
+    },
+    {
+      "id": "DEV-002",
+      "title": "Realizzare catalogo configurabile per locale",
+      "milestone": "M1",
+      "status": "todo",
+      "dependsOn": [
+        "DEV-001"
+      ],
+      "acceptance": [
+        "Categorie, prezzi e disponibilità letti dalla configurazione",
+        "Stati vuoto ed esaurito gestiti",
+        "Fixture sintetiche riconoscibili e allergeni dimostrativi indicati"
+      ],
+      "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "DEV-003",
+      "title": "Realizzare personalizzazione prodotto",
+      "milestone": "M1",
+      "status": "todo",
+      "dependsOn": [
+        "DEV-002"
+      ],
+      "acceptance": [
+        "Carne obbligatoria, verdure e salse multiple con limiti",
+        "Extra e quantità aggiornano il totale",
+        "Classico con formaggio costa 650 centesimi; opzioni mancanti o estranee respinte"
+      ],
+      "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "DEV-004",
+      "title": "Realizzare carrello e ritiro dimostrativo",
+      "milestone": "M1",
+      "status": "todo",
+      "dependsOn": [
+        "DEV-003"
+      ],
+      "acceptance": [
+        "Righe con configurazioni diverse restano distinguibili e modificabili",
+        "Carrello vuoto non confermabile",
+        "Ritiro e dati essenziali gestiti; pagamento al ritiro indicato come demo"
+      ],
+      "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "DEV-005",
+      "title": "Centralizzare prezzi e creazione ordini",
+      "milestone": "M1",
+      "status": "todo",
+      "dependsOn": [
+        "DEV-004"
+      ],
+      "acceptance": [
+        "Servizio ricalcola prezzi da catalogo e copia il dettaglio nell'ordine",
+        "Ordine conservato dopo ricarica e cambio pagina",
+        "Doppia conferma con stessa chiave non crea duplicati",
+        "Ordini demo distinguibili da ordini reali"
+      ],
+      "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "DEV-006",
+      "title": "Collegare cucina e monitoraggio cliente",
+      "milestone": "M1",
+      "status": "todo",
+      "dependsOn": [
+        "DEV-005"
+      ],
+      "acceptance": [
+        "Ricevuto, in preparazione, pronto e consegnato si aggiornano nelle due viste",
+        "Varianti e rimozioni leggibili nello staff",
+        "Transizioni non valide respinte e pagamento separato dalla preparazione",
+        "Stato recuperato dopo ricarica"
+      ],
+      "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "DEV-007",
+      "title": "Aggiungere gestione menu ed esauriti",
+      "milestone": "M1",
+      "status": "todo",
+      "dependsOn": [
+        "DEV-006"
+      ],
+      "acceptance": [
+        "Modifica prezzo e disponibilità dalla vista proprietario",
+        "Prodotto diventato esaurito nel carrello non ordinabile",
+        "Pausa del locale impedisce nuovi ordini senza nascondere quelli attivi"
+      ],
+      "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "QA-001",
+      "title": "Collaudare demo completa e layout",
+      "milestone": "M1",
+      "status": "todo",
+      "dependsOn": [
+        "DEV-007"
+      ],
+      "acceptance": [
+        "Scenario Classico pollo, senza cipolla, con formaggio completato a 6,50 euro",
+        "Ordine passa da cliente a cucina e torna pronto al cliente",
+        "Verifiche a 360, 390, 768 e 1440 px, tastiera e focus",
+        "Limiti della demo e istruzioni di avvio documentati"
+      ],
+      "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "DEV-008",
+      "title": "Introdurre persistenza centrale e accessi per locale",
+      "milestone": "M2",
+      "status": "todo",
+      "dependsOn": [
+        "QA-001"
+      ],
+      "acceptance": [
+        "Archivio centrale e migrazioni riproducibili",
+        "Proprietario e cucina con permessi distinti",
+        "Due locali non leggono né modificano dati reciproci anche tramite richieste dirette",
+        "Collegamento cliente privato limitato al singolo ordine"
+      ],
+      "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "DEV-009",
+      "title": "Gestire orari, fasce e capacità di ritiro",
+      "milestone": "M2",
+      "status": "todo",
+      "dependsOn": [
+        "DEV-008"
+      ],
+      "acceptance": [
+        "Orari, eccezioni e tempo minimo validati dal server nel fuso del locale",
+        "Due conferme simultanee non superano la capacità della fascia",
+        "Chiusure notturne e scadenza prenotazioni collaudate"
+      ],
+      "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "PAY-001",
+      "title": "Definire e integrare pagamento online di test",
+      "milestone": "M2",
+      "status": "todo",
+      "dependsOn": [
+        "DEV-008",
+        "DEV-009"
+      ],
+      "acceptance": [
+        "Scelta Connect, conto destinatario, rimborsi e onboarding registrati",
+        "Checkout di test e webhook con firma verificata",
+        "Importo, valuta e locale confrontati con ordine server",
+        "Nessuna indicazione pagato dal solo ritorno del browser"
+      ],
+      "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "PAY-002",
+      "title": "Gestire errori, ripetizioni e rimborsi",
+      "milestone": "M2",
+      "status": "todo",
+      "dependsOn": [
+        "PAY-001"
+      ],
+      "acceptance": [
+        "Evento duplicato o fuori ordine non duplica acquisto o rimborso",
+        "Pagamento fallito non produce ordine da preparare",
+        "Rifiuto di ordine pagato apre rimborso tracciato fino a conferma",
+        "Pagamento tardivo e fascia scaduta hanno un esito riconciliabile"
+      ],
+      "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "DEV-010",
+      "title": "Rendere affidabili aggiornamenti e riepilogo",
+      "milestone": "M2",
+      "status": "todo",
+      "dependsOn": [
+        "DEV-008"
+      ],
+      "acceptance": [
+        "Ordine e cambi stato visibili su due dispositivi distinti",
+        "Suono attivabile e avviso visivo disponibili",
+        "Rete interrotta e ultimo aggiornamento evidenti; stato recuperato alla riconnessione",
+        "Riepilogo distingue ordini, incassato, da incassare e rimborsi"
+      ],
+      "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "QA-002",
+      "title": "Collaudare condizioni reali del pilota",
+      "milestone": "M2",
+      "status": "todo",
+      "dependsOn": [
+        "PAY-002",
+        "DEV-010"
+      ],
+      "acceptance": [
+        "Test su due locali, due dispositivi e permessi diversi completati",
+        "Rete persa, concorrenza, esauriti e pagamenti collaudati",
+        "Backup e ripristino provati nell'ambiente del pilota",
+        "Nessun problema P0 o P1 aperto nel percorso ordini"
+      ],
+      "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "OPS-001",
+      "title": "Definire offerta e condizioni della prova",
+      "milestone": "M3",
+      "status": "todo",
+      "dependsOn": [
+        "PLAN-002"
+      ],
+      "acceptance": [
+        "Nome commerciale, incasso dei 250 euro, IVA e inclusioni definiti",
+        "Procedura di fine prova e prosecuzione esplicita pronta",
+        "Proposta economica e messaggio commerciale coerenti"
+      ],
+      "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "OPS-002",
+      "title": "Presentare demo e raccogliere tre adesioni pilota",
+      "milestone": "M3",
+      "status": "todo",
+      "dependsOn": [
+        "QA-001",
+        "OPS-001"
+      ],
+      "acceptance": [
+        "Registro delle presentazioni e delle risposte compilato",
+        "Obiettivo di 10–15 presentazioni valutato con esito reale",
+        "Tre locali interessati identificati oppure motivi del mancato raggiungimento registrati",
+        "Menu, dispositivi e capacità raccolti per i locali da attivare"
+      ],
+      "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "OPS-003",
+      "title": "Preparare condizioni operative per gli ordini reali",
+      "milestone": "M3",
+      "status": "todo",
+      "dependsOn": [
+        "OPS-001"
+      ],
+      "acceptance": [
+        "Allergeni, privacy, termini e flusso fiscale verificati con i referenti competenti",
+        "Procedure per rifiuti, mancati ritiri, assistenza e fine prova definite",
+        "Onboarding e configurazione live del fornitore pagamenti completati per i locali che useranno pagamenti online"
+      ],
+      "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "OPS-004",
+      "title": "Attivare e osservare i primi servizi",
+      "milestone": "M3",
+      "status": "todo",
+      "dependsOn": [
+        "QA-002",
+        "OPS-002",
+        "OPS-003"
+      ],
+      "acceptance": [
+        "Controlli della scheda locale completati per ogni attivazione",
+        "Personale formato e flusso provato sul dispositivo effettivo",
+        "Date di inizio e fine prova individuali registrate",
+        "Primo servizio osservato e problemi classificati"
+      ],
+      "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "OPS-005",
+      "title": "Valutare utilizzo e prosecuzione dopo la prova",
+      "milestone": "M4",
+      "status": "todo",
+      "dependsOn": [
+        "OPS-004"
+      ],
+      "acceptance": [
+        "Controlli al giorno 7, 21 e fine prova registrati",
+        "Ordini reali, errori e tempo di assistenza separati dai test",
+        "Scelta di ogni locale raccolta dopo 30 giorni completi",
+        "Esito rispetto all'obiettivo di due prosecuzioni registrato senza presumere conversioni"
+      ],
+      "evidence": "",
+      "blocker": ""
+    }
+  ]
+}

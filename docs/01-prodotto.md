@@ -1,0 +1,63 @@
+# Prodotto e prima versione
+
+Il servizio permette a un cliente di scegliere e personalizzare il cibo dal sito del locale, ordinare per il ritiro e seguire la preparazione. Il personale riceve un ordine leggibile e aggiorna lo stato con pochi tocchi. Il proprietario controlla menu, disponibilità e apertura degli ordini.
+
+## Offerta di riferimento
+
+| Elemento | Impostazione iniziale |
+| --- | --- |
+| Sito e configurazione | 250 € una tantum |
+| Sistema ordini | 30 € al mese |
+| Prova | 30 giorni dall'attivazione del singolo locale |
+| Target iniziale | Tre kebab shop indipendenti |
+| Commissione della piattaforma per ordine | Nessuna nel modello proposto |
+| Costi del pagamento | Separati dal canone; condizioni del fornitore da verificare prima della proposta definitiva |
+
+Il momento dell'incasso dei 250 €, il trattamento IVA e l'inclusione di dominio, fotografie e assistenza sono ancora da definire. L'ipotesi operativa della chat strutturata è far pagare il sito quando il locale decide di proseguire: va confermata prima di presentare l'offerta. Il proseguimento dopo la prova richiede una scelta esplicita del locale.
+
+## Percorso cliente
+
+1. Entra nel sito del singolo locale e vede se gli ordini sono aperti, tempi indicativi e orari.
+2. Sfoglia le categorie e apre un prodotto con foto, descrizione, prezzo e allergeni forniti dal locale.
+3. Seleziona carne, verdure, salse ed extra. Le scelte obbligatorie e i supplementi sono visibili prima di aggiungere al carrello.
+4. Controlla quantità, varianti e totale. Sceglie un orario disponibile per il ritiro e inserisce i dati essenziali.
+5. Conferma con pagamento al ritiro oppure online, quando l'integrazione sarà pronta.
+6. Riceve una pagina privata con codice ordine, dettaglio, stato del pagamento e aggiornamento della preparazione.
+
+Il primo percorso non richiede la creazione di un account cliente. Un codice ordine breve serve al banco; l'accesso ai dettagli richiede un collegamento non prevedibile.
+
+## Percorso cucina
+
+La schermata mostra gli ordini nuovi, in preparazione e pronti, con codice, ritiro previsto, tempo trascorso, varianti e pagamento separato. Il personale accetta, prepara, segna pronto e consegna. Per rifiutare serve una motivazione; se il pagamento è online, lo stato del rimborso deve rimanere visibile finché non è confermato.
+
+Il locale può sospendere gli ordini e modificare il tempo indicativo. L'avviso sonoro richiede una prima attivazione esplicita sul dispositivo e deve avere un equivalente visivo. La perdita di connessione deve essere evidente.
+
+## Percorso proprietario
+
+Il proprietario modifica prodotti, prezzi, opzioni e disponibilità, configura orari e capacità di ritiro, vede cronologia e riepilogo del giorno. Il riepilogo distingue totale ordini, importi da incassare, pagamenti confermati e rimborsi. Non va chiamato utile o rendicontazione fiscale.
+
+### Catalogo deciso dal locale
+
+I modelli di partenza non impongono ricette o formati. Il gestore può vendere Kebab Normale e Kebab Maxi come due prodotti distinti, ciascuno a formato unico e con il nome usato dal personale. In alternativa può offrire un solo prodotto con due o più formati, chiamarli liberamente e stabilire i supplementi. Nessuna scelta Piccolo/Medio/Grande è obbligatoria.
+
+Ogni prodotto ha i propri gruppi: formati, carne, verdure, salse, extra, contorni e bevande. Il gestore aggiunge, rinomina, attiva o disattiva le opzioni, sceglie icone, allergeni, prezzi in centesimi, preselezioni e limiti. Può disattivare un intero gruppo. Una carne obbligatoria con una sola opzione disponibile entra nella ricetta senza chiedere una selezione al cliente. Un gruppo di extra può essere assente oppure avere supplementi pari a zero. Anche i prodotti creati liberamente supportano questi gruppi.
+
+Il cliente vede solo i gruppi offerti e le opzioni disponibili. Le scelte fisse restano riconoscibili nella ricetta, nel carrello e in cucina. Gli allergeni aggiunti agli ingredienti valgono anche quando il supplemento è gratuito.
+
+## Perimetro
+
+| Nella prima versione pilota | Dopo il test dei piloti |
+| --- | --- |
+| Sito responsive con identità del locale | App native e totem |
+| Catalogo e personalizzazione | Fattorini e gestione consegne |
+| Carrello e ritiro programmato | Fedeltà e campagne marketing |
+| Pagamento al ritiro e integrazione online collaudata | Integrazioni POS e registratore telematico |
+| Cucina e monitoraggio ordine | Stampanti termiche e display pubblico |
+| Prodotti esauriti, orari e pausa ordini | Promozioni e codici sconto complessi |
+| Accessi staff e isolamento dei locali | Organizzazioni con più sedi |
+
+## Primo risultato dimostrabile
+
+**Scenario:** il cliente ordina un Kebab Classico da 6 €, con pollo e formaggio da 0,50 €, senza cipolla. Il totale è 6,50 €. In cucina compaiono esattamente queste scelte. Il personale accetta, segna pronto e consegnato; il cliente vede gli aggiornamenti anche ricaricando la pagina.
+
+La demo usa dati sintetici e pagamento al ritiro simulato. Il collaudo del pilota aggiunge due dispositivi distinti, autenticazione staff, persistenza centrale, gestione degli errori e pagamento online in ambiente di test. La lista delle attività in planning/backlog.json specifica le evidenze richieste.

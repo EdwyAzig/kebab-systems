@@ -1,0 +1,62 @@
+{
+  "demo": true,
+  "notice": "Dati sintetici per sviluppo. Ingredienti e allergeni non validati per un locale reale.",
+  "restaurant": {
+    "id": "demo-istanbul", "slug": "istanbul-kebab", "name": "Istanbul Kebab",
+    "timezone": "Europe/Rome", "currency": "EUR", "acceptingOrders": true,
+    "preparationMinutes": 15, "slotMinutes": 10, "ordersPerSlot": 4,
+    "brandColor": "#c2410c"
+  },
+  "categories": [
+    { "id": "kebab", "name": "Kebab" },
+    { "id": "panini", "name": "Panini" },
+    { "id": "patatine", "name": "Patatine" },
+    { "id": "bibite", "name": "Bibite" }
+  ],
+  "products": [
+    {
+      "id": "kebab-classico", "categoryId": "kebab", "name": "Kebab Classico",
+      "description": "Carne, verdure e salse a scelta in piadina.",
+      "basePriceCents": 600, "available": true, "allergenInformationStatus": "demo_unverified",
+      "allergens": ["glutine"],
+      "optionGroups": [
+        { "id": "meat", "name": "Scegli la carne", "min": 1, "max": 1,
+          "options": [
+            { "id": "chicken", "name": "Pollo", "priceCents": 0, "allergens": [] },
+            { "id": "veal", "name": "Vitello", "priceCents": 0, "allergens": [] },
+            { "id": "mixed", "name": "Misto", "priceCents": 0, "allergens": [] }
+          ]
+        },
+        { "id": "vegetables", "name": "Verdure", "min": 0, "max": 5,
+          "options": [
+            { "id": "lettuce", "name": "Insalata", "priceCents": 0, "allergens": [] },
+            { "id": "tomato", "name": "Pomodoro", "priceCents": 0, "allergens": [] },
+            { "id": "onion", "name": "Cipolla", "priceCents": 0, "allergens": [] },
+            { "id": "cabbage", "name": "Cavolo rosso", "priceCents": 0, "allergens": [] },
+            { "id": "cucumber", "name": "Cetriolo", "priceCents": 0, "allergens": [] }
+          ]
+        },
+        { "id": "sauces", "name": "Salse", "min": 0, "max": 2,
+          "options": [
+            { "id": "yogurt", "name": "Salsa yogurt", "priceCents": 0, "allergens": ["latte"] },
+            { "id": "hot", "name": "Salsa piccante", "priceCents": 0, "allergens": [] }
+          ]
+        },
+        { "id": "extras", "name": "Extra", "min": 0, "max": 2,
+          "options": [
+            { "id": "cheese", "name": "Formaggio", "priceCents": 50, "allergens": ["latte"] },
+            { "id": "double-meat", "name": "Doppia carne", "priceCents": 200, "allergens": [] }
+          ]
+        }
+      ]
+    },
+    { "id": "fries", "categoryId": "patatine", "name": "Patatine", "description": "Porzione di patatine.", "basePriceCents": 300, "available": true, "allergenInformationStatus": "demo_unverified", "allergens": [], "optionGroups": [] },
+    { "id": "drink", "categoryId": "bibite", "name": "Bibita in lattina", "description": "Lattina da 330 ml.", "basePriceCents": 250, "available": true, "allergenInformationStatus": "demo_unverified", "allergens": [], "optionGroups": [] }
+  ],
+  "acceptanceScenario": {
+    "productId": "kebab-classico", "quantity": 1,
+    "selections": { "meat": ["chicken"], "vegetables": ["lettuce", "tomato"], "sauces": ["yogurt"], "extras": ["cheese"] },
+    "expectedTotalCents": 650,
+    "expectedPreparationNote": "Senza cipolla; con formaggio"
+  }
+}

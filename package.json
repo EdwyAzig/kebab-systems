@@ -1,0 +1,12 @@
+{
+  "name": "kebab-project-workflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pianificazione e materiali iniziali del sistema ordini per kebab shop",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "stato": "node scripts/project.mjs status",
+    "verifica": "node scripts/project.mjs check"
+  }
+}

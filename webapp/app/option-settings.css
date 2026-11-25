@@ -1,0 +1,61 @@
+.editor-modal>.modal-surface{height:min(820px,88dvh)}
+.editor-modal .modal-content{flex:1;overflow:hidden}
+.editor-modal .editor-product-summary{flex-shrink:0}
+.editor-modal .editor-tab-panel{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.editor-modal .editor-actions{position:relative;bottom:auto}
+.fixed-recipe{display:flex;flex-wrap:wrap;gap:8px;margin:-7px 0 24px}
+.fixed-recipe>span{display:flex;align-items:center;gap:8px;background:#f0f8f3;border:1px solid #dcefe3;border-radius:12px;padding:8px 11px;color:#367553;font-size:.875rem}
+.fixed-recipe>span>svg:first-child{color:#658269}.fixed-recipe small{font-size:.8125rem}
+.flexible-options>.panel-hint{margin-bottom:7px;line-height:1.65}
+.flexible-options .group-disabled>summary{opacity:.65}
+.flexible-options .option-setting-group>div{padding:0 16px 16px}
+.flexible-options .group-enabled{display:flex;align-items:center;gap:10px;font-size:.9375rem;font-weight:600;padding:17px 0;line-height:1.5}
+.flexible-options input[type=checkbox],.flexible-options input[type=radio]{accent-color:var(--orange);width:18px;height:18px;flex-shrink:0}
+.flexible-options .format-shortcuts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.flexible-options .format-shortcuts .secondary{min-height:42px;padding:9px 12px;font-size:.875rem}
+.flexible-options .format-shortcuts button[aria-pressed=true]{border-color:#eac6b1;background:var(--orange-soft);color:var(--orange)}
+.flexible-options .group-name-field{margin:0 0 14px;font-size:.875rem;gap:7px}
+.flexible-options .group-name-field input{padding:10px 12px;font-size:1rem}
+.flexible-options .fixed-recipe-hint{display:flex;align-items:center;gap:7px;font-size:.875rem;color:var(--green);margin:4px 0 14px}
+.flexible-options .group-rules{border:1px solid var(--line);border-radius:11px;margin:0 0 15px}
+.flexible-options .group-rules>summary{display:flex;align-items:center;gap:8px;padding:11px 12px;cursor:pointer;font-size:.875rem;list-style:none;color:#666b76}
+.flexible-options .group-rules>summary>svg:last-child{margin-left:auto}
+.flexible-options .group-rules>div{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 12px}
+.flexible-options .group-rules label{display:flex;flex-direction:column;gap:6px;font-size:.875rem;color:var(--muted)}
+.flexible-options .group-rules input{border:1px solid var(--line);border-radius:8px;font-size:1rem;padding:8px;width:100%}
+.flexible-options .free-extras{margin:0 0 8px;font-size:.875rem}
+.flexible-options .option-column-labels{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);padding:8px 35px 0 0}
+.flexible-options .setting-option{padding:15px 0}
+.flexible-options .setting-option-row{display:grid;grid-template-columns:24px minmax(0,1fr) 96px 34px;gap:9px}
+.flexible-options .setting-option-name{font-size:1rem;color:var(--text);padding:10px;width:100%}
+.flexible-options .option-price{width:100%;color:var(--muted)}
+.flexible-options .option-price input{font-size:1rem;color:var(--text);padding:10px 5px}
+.flexible-options .remove-option{height:35px;width:34px;border-radius:10px}
+.flexible-options .remove-option:not(:disabled):hover{color:#bd423c;background:#fff1ef}
+.flexible-options .option-tools{display:flex;align-items:flex-start;gap:15px;margin:11px 0 0 33px;flex-wrap:wrap}
+.flexible-options .option-icon-picker{flex:1;min-width:100px}
+.flexible-options .option-icon-picker>summary{display:flex;align-items:center;gap:5px;cursor:pointer;list-style:none;font-size:.8125rem;color:#79756e;min-height:34px}
+.flexible-options .option-icon-picker>summary>svg:first-child{color:var(--orange)}
+.flexible-options .option-icon-picker[open]{flex-basis:100%;order:2}
+.flexible-options .option-icon-picker>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:12px 0}
+.flexible-options .option-icon-picker button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:63px;border:1px solid var(--line);border-radius:10px;font-size:.75rem;padding:8px 3px;color:#716d66}
+.flexible-options .option-icon-picker button[aria-pressed=true]{background:var(--orange-soft);border-color:#ebbea2;color:var(--orange)}
+.flexible-options .option-default{display:flex;align-items:center;gap:6px;font-size:.8125rem;min-height:34px;color:#666b76;white-space:nowrap}
+.flexible-options .option-allergens{margin:5px 0 0 33px}
+.flexible-options .option-allergens>summary{font-size:.8125rem;color:#73757e}
+.flexible-options .option-allergens label{font-size:.875rem;color:#626773;line-height:1.5}
+.flexible-options .option-availability input:focus-visible+span{outline:3px solid #3879cf;outline-offset:3px}
+.flexible-options .add-option{width:100%;justify-content:center;margin-top:12px;min-height:44px;border-style:dashed;font-size:.875rem}
+.flexible-options .group-off-hint{margin:0;font-size:.875rem;padding-bottom:4px;line-height:1.6}
+.add-option-group{margin-top:14px;border-top:1px solid var(--line);padding-top:22px}.add-option-group h3{font-size:.9375rem;margin-bottom:14px}.add-option-group>div{display:flex;flex-wrap:wrap;gap:8px}.add-option-group .secondary{padding:9px 12px;font-size:.875rem;min-height:44px;gap:7px}.add-option-group p{font-size:.875rem;color:var(--muted)}
+.editor-option-error{padding:12px 22px;background:#fff5ef;margin:0;font-size:.875rem}
+@media(max-width:650px){
+  .editor-modal>.modal-surface{height:94dvh}
+  .flexible-options .option-setting-group>div{padding:0 11px 13px}
+  .flexible-options .setting-option-row{grid-template-columns:21px minmax(0,1fr) 76px 28px;gap:6px}
+  .flexible-options .setting-option-name{padding:10px 7px}.flexible-options .option-price{padding-left:6px}.flexible-options .option-price input{padding-inline:3px}
+  .flexible-options .remove-option{width:28px;height:34px}.flexible-options .option-tools,.flexible-options .option-allergens{margin-left:27px}
+  .flexible-options .option-column-labels{font-size:.75rem;padding-right:33px;gap:10px}.flexible-options .option-column-labels>span:last-child{width:76px;line-height:1.4}
+  .flexible-options .option-icon-picker>div{grid-template-columns:repeat(4,minmax(0,1fr))}.flexible-options .option-icon-picker button{min-height:65px;font-size:.75rem}
+  .flexible-options .format-shortcuts{gap:7px}.flexible-options .format-shortcuts .secondary{font-size:.8125rem;padding:9px 10px}
+}
