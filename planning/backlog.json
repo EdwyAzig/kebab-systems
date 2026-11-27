@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-11-27",
   "milestones": [
     {
       "id": "M0",
@@ -127,6 +127,25 @@
       "blocker": ""
     },
     {
+      "id": "BLD-002",
+      "title": "Comporre anteprime fotografiche per tutti i prodotti e menù",
+      "milestone": "M1",
+      "status": "done",
+      "dependsOn": [
+        "BLD-001",
+        "CAT-001"
+      ],
+      "acceptance": [
+        "Anteprima comune per schede, configuratore e carrello, mantenendo la foto di ogni prodotto",
+        "Pizza e menù pizza su fondo chiaro, foto intera senza tagli",
+        "Patatine e bibita selezionate compaiono e cambiano nella composizione anche per falafel, pizza e hamburger",
+        "Foto del locale e gruppi disattivati rispettati; selezioni e prezzi coerenti con il servizio esistente",
+        "Browser responsive, modifica carrello, TypeScript, test, build e verifica del piano documentati"
+      ],
+      "evidence": "docs/09-verifica-composizioni-menu.md; webapp/app/product-preview.tsx; webapp/app/product-preview.css; webapp/lib/product-preview.ts. Schede, configuratore e carrello usano la stessa composizione con foto propria e accompagnamenti. Pizze su fondo chiaro; falafel riallineato al riferimento; Menù Kebap entro la cornice a 360/390/768/1440 px. Cambio Fanta 50 cl da 850 centesimi e modifica a Zero 33 cl da 800 centesimi verificati nel carrello. TypeScript, 43 test e build riusciti; crediti e prompt delle immagini derivate registrati.",
+      "blocker": ""
+    },
+    {
       "id": "CAT-001",
       "title": "Rendere formati e ingredienti liberi per locale e prodotto",
       "milestone": "M1",
@@ -144,6 +163,57 @@
         "Controlli automatici e percorso mobile verificati"
       ],
       "evidence": "docs/07-verifica-catalogo.md; webapp/lib/option-config.ts; webapp/lib/domain.ts; webapp/app/option-settings.tsx; webapp/tests/domain.test.mts. Due formati salvati e riletti; ricetta con carne unica, cipolla rossa e mais; extra gratuiti e disattivabili; ordine A0B830 da 600 centesimi in cucina; editor a 360 px senza overflow. TypeScript, 28 test, build e npm run verifica riusciti.",
+      "blocker": ""
+    },
+    {
+      "id": "CAT-002",
+      "title": "Semplificare inserimento menù con ricerca e schede fotografiche",
+      "milestone": "M1",
+      "status": "done",
+      "dependsOn": [
+        "CAT-001"
+      ],
+      "acceptance": [
+        "Categorie a icone e prodotti a schede fotografiche nella vista proprietario",
+        "Ricerca pizza alla diavola, nome parziale e ingredienti con filtri categoria e menù",
+        "Modifica del modello senza perdere personalizzazioni, attivazione e disattivazione prodotti",
+        "Prodotto libero dal nome cercato e accesso diretto al caricamento foto esistente",
+        "Verifiche responsive, salvataggio e ricarica; controlli automatici ed evidenze annotate"
+      ],
+      "evidence": "docs/08-verifica-inserimento-menu.md; webapp/app/menu-manager.tsx; webapp/app/menu-manager.css; webapp/lib/menu-search.ts; webapp/tests/menu-search.test.mts. Browser: ricerca pizza alla diavola, accesso diretto a Foto, creazione libera con PNG caricato, prezzo 750 centesimi, salvataggio e ricarica riusciti; voce sintetica disattivata. Filtri, tastiera e 360/390/768/1440 px verificati senza overflow. TypeScript, 37 test e build riusciti usando le dipendenze già collegate da Download.",
+      "blocker": ""
+    },
+    {
+      "id": "CAT-003",
+      "title": "Rifare la scheda prodotto come spazio di lavoro visivo",
+      "milestone": "M1",
+      "status": "done",
+      "dependsOn": [
+        "CAT-002"
+      ],
+      "acceptance": [
+        "Navigazione tra prodotto, opzioni, allergeni e foto con comandi sempre raggiungibili",
+        "Sezioni di opzioni selezionabili, ricerca ingredienti, modifica rapida di nomi e prezzi, duplicazione e riordino",
+        "Anteprima con foto, nome, prezzo e scelte di base aggiornata durante la modifica",
+        "Ricerca foto, upload, stato allergeni e ripristino della bozza senza perdita delle personalizzazioni salvate",
+        "Browser desktop e mobile, tastiera, applicazione della bozza e persistenza al salvataggio menù verificati; controlli automatici documentati"
+      ],
+      "evidence": "docs/10-verifica-editor-prodotto.md; webapp/app/product-editor-workspace.tsx; webapp/app/option-workbench.tsx; webapp/app/product-editor.css. Browser: ricerca trasversale, nomi e prezzi diretti con virgola, duplicazione e ripristino, nuova sezione, riordino, icone e allergeni, libreria e upload foto, Ctrl+Invio, Escape e focus. Dati della voce sintetica conservati dopo salvataggio e ricarica; voce disattivata. 360/390/768/1440 px senza overflow e footer dentro la finestra. TypeScript, 43 test, build e verifica del piano riusciti. Nessuna installazione.",
+      "blocker": ""
+    },
+    {
+      "id": "CAT-004",
+      "title": "Gestire confezioni del locale e scelte fotografiche riutilizzabili",
+      "milestone": "M1",
+      "status": "doing",
+      "dependsOn": ["CAT-003"],
+      "acceptance": [
+        "Bevande e formati modificabili da foto, Sì/No e prezzo, con dettagli testuali secondari",
+        "Confezione patatine persistita per locale e coerente in schede, menù, configuratore e preventivo server",
+        "Scelte copiabili su destinazioni esplicite senza alterare ricette o addebitare nuovamente gli inclusi",
+        "Ripristino, salvataggio e ricarica, desktop e telefono verificati con evidenza"
+      ],
+      "evidence": "",
       "blocker": ""
     },
     {

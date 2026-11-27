@@ -1,6 +1,7 @@
 import { allergens, categories, configuredProduct, defaultSettings, catalogProducts } from './catalog.ts';
 import type { AllergenId, Settings } from './catalog.ts';
 import { optionIcons } from './option-config.ts';
+import { resolveFriesGroup } from './menu-editing.ts';
 export class DomainError extends Error { status: number; constructor(message: string, status = 400) { super(message); this.status = status; } }
 export type CartLine = { productId: string; quantity: number; selections: Record<string, string[]>; note: string };
 export type OrderLine = CartLine & { name: string; unitPriceCents: number; totalCents: number; choices: string[]; omitted: string[]; allergens: AllergenId[]; mayContain: AllergenId[]; allergensConfirmed: boolean };
@@ -49,6 +50,7 @@ export function validateSettings(input: Settings): Settings {
   fail(typeof input.acceptingOrders === 'boolean' && [10, 15, 20, 30].includes(input.preparationMinutes), 'Impostazioni servizio non valide.');
   fail(Array.isArray(input.enabledCategories) && new Set(input.enabledCategories).size === input.enabledCategories.length && input.enabledCategories.every((id) => categories.some((c) => c.id === id)), 'Categorie non valide.');
   fail(input.products && typeof input.products === 'object', 'Prodotti mancanti.');
+  fail(input.friesPackaging === undefined || ['box', 'plastic', 'both'].includes(input.friesPackaging), 'Confezione patatine non valida.');
   const clean = defaultSettings();
   const custom = input.customProducts ?? [];
   fail(Array.isArray(custom) && custom.length <= 100 && custom.every((p) => p && typeof p === 'object') && new Set(custom.map((p) => p.id)).size === custom.length, 'Prodotti personalizzati non validi.');
@@ -90,7 +92,8 @@ export function validateSettings(input: Settings): Settings {
       return { id: group.id, name: group.name.trim(), enabled: group.enabled !== false, min: group.min, max: group.max, options, defaults };
     });
     let minimumPrice = p.priceCents;
-    for (const group of optionGroups.filter((item) => item.enabled)) {
+    for (const group of optionGroups.map(item => resolveFriesGroup(item, input.friesPackaging)).filter((item) => item.enabled)) {
+      fail(group.options.filter(option => option.enabled !== false).length >= Math.max(1, group.min), `Controlla la confezione delle patatine in ${p.name}.`);
       const prices = group.options.filter((option) => option.enabled).map((option) => option.priceCents).sort((a, b) => a - b);
       const count = Math.min(group.max, Math.max(group.min, prices.filter((price) => price < 0).length));
       minimumPrice += prices.slice(0, count).reduce((sum, price) => sum + price, 0);
@@ -98,7 +101,7 @@ export function validateSettings(input: Settings): Settings {
     fail(minimumPrice >= 50, `I formati di ${p.name} devono costare almeno 0,50 €.`);
     clean.products[product.id] = { enabled: p.enabled, name: p.name.trim(), description: p.description, ingredients: p.ingredients, priceCents: p.priceCents, photoId: p.photoId, allergens: p.allergens, mayContain: p.mayContain, allergensConfirmed: p.allergensConfirmed, optionGroups };
   }
-  return { ...clean, name: input.name.trim(), tagline: input.tagline, acceptingOrders: input.acceptingOrders, preparationMinutes: input.preparationMinutes, enabledCategories: input.enabledCategories };
+  return { ...clean, friesPackaging: input.friesPackaging ?? 'both', name: input.name.trim(), tagline: input.tagline, acceptingOrders: input.acceptingOrders, preparationMinutes: input.preparationMinutes, enabledCategories: input.enabledCategories };
 }
 export function nextStatusAllowed(current: OrderStatus, next: OrderStatus) {
   return ({ received: ['preparing', 'rejected'], preparing: ['ready'], ready: ['collected'], collected: [], rejected: [] } as Record<OrderStatus, OrderStatus[]>)[current]?.includes(next) ?? false;

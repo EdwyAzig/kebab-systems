@@ -40,3 +40,7 @@ Le larghezze sono state verificate con viewport del browser sul PC, non su dispo
 - `npm run verifica` dalla radice: riuscito, 23 attività, 5 milestone, 23 link locali e fixture da 650 centesimi coerenti.
 
 Il collaudo completo di QA-001 e i requisiti del pilota restano attività distinte. Questo registro documenta la grafica e la regressione del percorso usato, non una certificazione di tutte le integrazioni.
+
+## Aggiornamento navigazione menu (27 novembre 2026)
+
+Ritocco UX post DES-002 (decisione D21): all’apertura il cliente vede la prima categoria attiva invece di «Tutto il menu»; le tab categorie restano sticky su telefono e computer; `plates` si chiama «Piatti alla griglia»; Falafel → Panino Falafel e Misto → Kebap Misto via catalogo v12 se non personalizzati; hero più compatto e griglia a una colonna sotto 650 px. Controlli: `npm test` in `webapp` (51 test) e `npm run verifica` dalla radice.

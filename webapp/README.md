@@ -8,9 +8,15 @@ Il menu è diviso in sezioni. Il catalogo di partenza comprende 50 proposte keba
 
 La scelta del prodotto usa passaggi visivi: formato, ingredienti e completamento con patatine e bevanda quando previsti. Il carrello invia un ordine di prova al server e la cucina avanza ricevuto, in preparazione, pronto e consegnato. Un rifiuto conserva il motivo.
 
-Il **kebab builder** mostra `kebab_2` e passa a `kebab_1` con l’extra patatine dentro. Patatine a parte e bibite restano accompagnamenti. Le immagini sono illustrative, non fotografie del locale.
+Il **kebab builder** distingue i formati. L’arrotolato mostra `kebab_2` e passa a `kebab_1` con l’extra patatine dentro. Il panino mostra `sandwich_2` e passa a `sandwich_1` con lo stesso extra. Patatine a parte e bibite restano accompagnamenti. Le immagini sono illustrative, non fotografie del locale.
 
 ## Gestione
+
+La **scheda prodotto** è uno spazio di lavoro con anteprima cliente e comandi fissi. In Opzioni selezioni il gruppo a icone oppure cerchi un ingrediente; nome e supplemento sono modificabili subito. Dettagli contiene disponibilità, scelta di base, icona e allergeni, oltre a Duplica ed Elimina. Puoi riordinare le sezioni, ripristinare la scheda e cercare le foto. Su telefono l'anteprima si apre quando serve. `Ctrl+Invio` applica la scheda alla bozza; **Salva modifiche** nel menù conserva i dati sul server.
+
+La composizione fotografica cliente è condivisa tra schede, configuratore e carrello: pizza, falafel, hamburger e foto personali mantengono la propria immagine, mentre patatine e bibita compaiono secondo le scelte. Nei menù le patatine incluse sono già mostrate; cambiando bibita o formato cambia anche la foto dell'accompagnamento. Le pizze usano un fondo chiaro e restano intere. Gli extra selezionati sono indicati con icona e nome; le foto sono illustrative.
+
+In **Gestione → Il mio menu** scegli una categoria a icone e cerca il prodotto (per esempio «pizza alla diavola»). La libreria mostra tutte le schede della categoria, con foto e prezzo, anche quelle non attive. Con la spunta aggiungi o togli un prodotto; Modifica apre la ricetta e la fotocamera apre direttamente la scelta o il caricamento della foto. Il filtro Nel mio menù mostra soltanto i prodotti visibili ai clienti. Prodotto tuo crea una voce libera partendo anche dal nome cercato. Premi **Salva modifiche** per conservare la bozza sul server.
 
 Il gestore attiva categorie e prodotti, aggiunge schede libere, modifica nomi, prezzi, ingredienti e allergeni, configura le opzioni dei modelli e carica fotografie JPG, PNG o WebP fino a 5 MB. Le foto caricate rimangono nello spazio privato dell'utente. Le immagini di esempio hanno i crediti in `data/credits.json`, consultabili dal footer.
 

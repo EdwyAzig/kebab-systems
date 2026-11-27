@@ -17,8 +17,25 @@
 | D11 | Banco e cliente inviano alla stessa coda, con canale dell'ordine distinto; nessun pagamento reale | Richiesta sul lavoro del banco e percorso demo verificato |
 | D12 | Formati, nomi, numero e composizione delle opzioni dipendono dal singolo prodotto del locale; gruppi disattivabili, extra anche gratuiti e ricetta fissa senza selettori superflui | Chiarimento dell'utente del 25 novembre 2026; CAT-001 |
 | D13 | Catalogo versione 3: il caricamento conserva i gruppi salvati; dalla v2 alla v3 si aggiornano solo le bevande del modello demo | Persistenza delle personalizzazioni del locale; aggiornamento bibite del 25 novembre 2026 |
-| D13 | Builder cliente: `kebab_2` di base, `kebab_1` con extra patatine dentro; accompagnamenti a parte | Correzione dell’utente del 25 novembre 2026: due foto fisse al posto del set combinazioni |
+| D13 | Builder cliente: arrotolato `kebab_2` / `kebab_1`, panino `sandwich_2` / `sandwich_1`; il passaggio avviene con l’extra patatine dentro. Accompagnamenti a parte | Correzione dell’utente del 26 novembre 2026: foto distinte per panino e arrotolato |
 | D14 | Bevande demo: bibite 33/50 cl (Coca-Cola, Zero, Fanta, Sprite, Pepsi, Estathé), succhi, acqua, ayran e birre classiche 33/66 cl | Richiesta dell’utente del 25 novembre 2026 |
+| D15 | Catalogo versione 4: le schede kebab usano le foto del builder; due menu (arrotolato e panino) con patatine medie e bibita; il succo ha una bottiglia propria | Richiesta dell’utente del 26 novembre 2026 |
+| D16 | Catalogo versione 5: il menu di partenza è quello di una kebabberia classica (panini e arrotolati, menù con patatine e bibita, pizze, pide e lahmacun, grill, tacos, dolci, bevande). Non è il menu di un locale preciso. Le varianti generate non fanno più parte del catalogo. Chi non ha rinominato o cambiato prezzo riceve il nuovo modello; una scheda già personalizzata resta | Richiesta dell’utente del 26 novembre 2026 |
+| D17 | Catalogo versioni 6–8: foto dedicate per le pizze del modello (incluse americana, valdostana, bismarck, salsiccia e friarielli, tonno/cipolla/olive, vegetariana), farinata, falafel e grill; il falafel (prodotto e menù) non usa l’anteprima kebab anche dopo la scelta arrotolato/panino: restano le foto falafel dedicate | Foto prodotto e correzione anteprima menù falafel, 27 novembre 2026 |
+| D20 | Catalogo versioni 9–11: Bevande con foto dedicate (bibite, succo, `natural-water`/`sparkling-water`, birre); Fritti con porzioni; dolci con baklava, söbiyet, künefe e kadayıf; lattina/bottiglia 33/50 cl | Foto Bevande, Fritti e Dolci, 27 novembre 2026 |
+| D21 | Menu cliente: default sulla prima categoria, tab sticky ovunque, categoria `plates` etichettata «Piatti alla griglia»; catalogo v12 rinomina Falafel→Panino Falafel e Misto→Kebap Misto se il gestore non li ha già cambiati; griglia a una colonna sui telefoni piccoli | Feedback UX scroll/menu del 27 novembre 2026 |
+
+### D18 — Inserimento visivo del menù (27 novembre 2026)
+
+La gestione del menù parte da categorie con icone e da una libreria di schede fotografiche. La ricerca riconosce parole parziali e formule come «pizza alla diavola», conserva la ricerca sul nome del modello anche dopo una personalizzazione e comprende i prodotti creati dal gestore. Il gestore sceglie i prodotti, adatta prezzo e ricetta oppure crea una voce propria. La fotocamera sulla scheda apre direttamente Foto, con caricamento nell'archivio privato esistente. Le immagini di esempio restano indicate come illustrative. Le modifiche si applicano alla bozza e diventano persistenti con Salva modifiche.
+
+### D19 — Composizione fotografica di tutti i prodotti (27 novembre 2026)
+
+Schede cliente, configuratore e carrello condividono la stessa composizione, derivata dalla foto del prodotto e dalle opzioni del locale. Le pizze hanno un fondo chiaro e restano visibili intere; i menù pizza, falafel e hamburger mostrano anche patatine e bibita. Gli accompagnamenti compaiono, cambiano o spariscono con le selezioni; nei menù gli elementi inclusi seguono i gruppi obbligatori del catalogo. Gli extra selezionati sono indicati con icona e nome: la fotografia base rimane illustrativa e non simula una ricetta diversa. Le foto caricate dal locale sono conservate anche scegliendo il pane. Nessuna nuova integrazione o modifica al calcolo dei prezzi.
+
+### D20 — Scheda prodotto come spazio di lavoro (27 novembre 2026)
+
+L'editor del proprietario ha navigazione e azioni sempre raggiungibili, contenuto scorrevole e anteprima laterale su desktop, apribile su telefono. Una sezione di opzioni alla volta sostituisce l'elenco di gruppi chiusi: ricerca trasversale, nomi e supplementi modificabili direttamente, strumenti aggiuntivi sotto Dettagli. Sono disponibili duplicazione delle scelte e riordino delle sezioni. L'anteprima segue scelte di base, nome, prezzo, foto e supplementi inclusi. Foto ricercabili e filtrabili, caricamento esistente e verifica allergeni rimangono nello stesso editor. Ripristina annulla le modifiche della scheda; Applica modifiche aggiorna la bozza del menù. La persistenza resta sul comando Salva modifiche del menù, indicato nel footer.
 
 ## Scelte operative proposte
 

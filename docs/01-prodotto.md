@@ -38,6 +38,8 @@ Il proprietario modifica prodotti, prezzi, opzioni e disponibilità, configura o
 
 ### Catalogo deciso dal locale
 
+Per inserire il proprio menù il gestore sfoglia categorie con icone e schede fotografiche oppure cerca il nome scritto sul listino, per esempio «pizza alla diavola». Può partire dal modello trovato, modificare prezzo e ricetta, scegliere una foto illustrativa o caricare la propria. Se il prodotto manca, crea una scheda libera nella categoria scelta. La ricerca comprende anche le schede personali; aggiunte e modifiche restano in bozza fino al salvataggio.
+
 I modelli di partenza non impongono ricette o formati. Il gestore può vendere Kebab Normale e Kebab Maxi come due prodotti distinti, ciascuno a formato unico e con il nome usato dal personale. In alternativa può offrire un solo prodotto con due o più formati, chiamarli liberamente e stabilire i supplementi. Nessuna scelta Piccolo/Medio/Grande è obbligatoria.
 
 Ogni prodotto ha i propri gruppi: formati, carne, verdure, salse, extra, contorni e bevande. Il gestore aggiunge, rinomina, attiva o disattiva le opzioni, sceglie icone, allergeni, prezzi in centesimi, preselezioni e limiti. Può disattivare un intero gruppo. Una carne obbligatoria con una sola opzione disponibile entra nella ricetta senza chiedere una selezione al cliente. Un gruppo di extra può essere assente oppure avere supplementi pari a zero. Anche i prodotti creati liberamente supportano questi gruppi.
@@ -58,6 +60,6 @@ Il cliente vede solo i gruppi offerti e le opzioni disponibili. Le scelte fisse 
 
 ## Primo risultato dimostrabile
 
-**Scenario:** il cliente ordina un Kebab Classico da 6 €, con pollo e formaggio da 0,50 €, senza cipolla. Il totale è 6,50 €. In cucina compaiono esattamente queste scelte. Il personale accetta, segna pronto e consegnato; il cliente vede gli aggiornamenti anche ricaricando la pagina.
+**Scenario:** il cliente ordina un Kebap da 5 €, con pollo e formaggio da 0,50 €, senza cipolla. Il totale è 5,50 €. In cucina compaiono esattamente queste scelte. Il personale accetta, segna pronto e consegnato; il cliente vede gli aggiornamenti anche ricaricando la pagina.
 
 La demo usa dati sintetici e pagamento al ritiro simulato. Il collaudo del pilota aggiunge due dispositivi distinti, autenticazione staff, persistenza centrale, gestione degli errori e pagamento online in ambiente di test. La lista delle attività in planning/backlog.json specifica le evidenze richieste.
