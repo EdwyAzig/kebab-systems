@@ -15,6 +15,7 @@
 | D09 | Animazioni brevi per dialoghi, schede, selezioni, passaggi e prezzi; disattivate con movimento ridotto | Richiesta di animazioni e accessibilità dell'interfaccia |
 | D10 | Demo React/TypeScript su Vinext e Workers, D1 per dati, R2 per foto, identità fornita dal runtime Sites | Implementazione in webapp; ambiente ospitato non distribuito |
 | D29 | Demo pubblica su Netlify con `next build`, Netlify Blobs per ordini/impostazioni/foto e auth demo riconoscibile; il percorso Vinext/D1/R2 resta per lo sviluppo locale | Richiesta di pubblicazione Netlify del 30 novembre 2026; docs/20-netlify.md |
+| D30 | Il seed demo scrive il menù Istanbul curato (~56 prodotti), non il catalogo di partenza D16 «tutto aperto»; ordini seed restano allineati a quel menù | Feedback utente sul menù Netlify del 30 novembre 2026; docs/21-demo-ordini-standard.md |
 | D11 | Banco e cliente inviano alla stessa coda, con canale dell'ordine distinto; nessun pagamento reale | Richiesta sul lavoro del banco e percorso demo verificato |
 | D12 | Formati, nomi, numero e composizione delle opzioni dipendono dal singolo prodotto del locale; gruppi disattivabili, extra anche gratuiti e ricetta fissa senza selettori superflui | Chiarimento dell'utente del 25 novembre 2026; CAT-001 |
 | D13 | Catalogo versione 3: il caricamento conserva i gruppi salvati; dalla v2 alla v3 si aggiornano solo le bevande del modello demo | Persistenza delle personalizzazioni del locale; aggiornamento bibite del 25 novembre 2026 |

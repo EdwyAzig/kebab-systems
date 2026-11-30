@@ -43,9 +43,13 @@ Non inserire chiavi di clienti reali né credenziali di locali piloti.
 - Il percorso Cloudflare/Sites resta valido per lo sviluppo locale con D1 e R2.
 - Non collaudare pagamenti reali né attivare locali su questo host.
 
+## Menù demo
+
+Con Blobs vuoti (o con il catalogo starter completo ancora salvato) la demo scrive il menù Istanbul curato (~56 prodotti), non pide/tacos/grill. Dettaglio in `docs/21-demo-ordini-standard.md`. Per ripartire da zero si può cambiare `KEBAB_DEMO_OWNER_ID` o cancellare la chiave impostazioni nello store Blobs.
+
 ## Controlli consigliati dopo il deploy
 
-1. Aprire Cliente, aggiungere un prodotto, completare il checkout di prova.
+1. Aprire Cliente: il menù deve assomigliare al localhost (senza pide/tacos/grill aperti). Aggiungere un prodotto e completare il checkout di prova.
 2. In Cucina accettare e segnare pronto; verificare il numero di ritiro.
 3. In Gestione salvare una modifica al nome del locale e ricaricare.
 4. Controllare telefono e computer; confermare che «Modalità demo» / badge DEMO restano visibili.

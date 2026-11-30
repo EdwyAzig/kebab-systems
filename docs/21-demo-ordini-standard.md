@@ -1,8 +1,12 @@
-# Ordini standard della demo kebabberia
+# Ordini e menù standard della demo kebabberia
 
 Derivati dal D1 locale di Istanbul Kebab (6 comande reali: Kebap, Falafel, Menù Pizza Margherita, Pizza Kebap).
 
-## Contenuto seed (`webapp/lib/demo-seed.ts`)
+## Menù seed
+
+La demo pubblica non usa il catalogo di partenza «tutto aperto» (pide, tacos, grill, calzone). All’avvio con impostazioni vuote (o con il menu starter completo su Netlify Blobs) viene scritto il menù curato di Istanbul: circa 56 prodotti, categorie in `webapp/data/demo-menu-enablement.json`, tramite `buildDemoSeedSettings()`.
+
+## Contenuto seed ordini (`webapp/lib/demo-seed.ts`)
 
 | Stato | Cliente | Contenuto tipico |
 | --- | --- | --- |

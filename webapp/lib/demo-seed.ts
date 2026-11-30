@@ -1,4 +1,7 @@
+import type { FriesPackaging, Settings } from './catalog';
+import { defaultSettings } from './catalog';
 import type { Order, OrderLine } from './domain';
+import demoMenuEnablement from '../data/demo-menu-enablement.json';
 
 /** Linee tipiche viste nella demo locale Istanbul Kebab. */
 function line(partial: Partial<OrderLine> & Pick<OrderLine, 'productId' | 'name' | 'unitPriceCents' | 'choices'>): OrderLine {
@@ -251,4 +254,30 @@ export function buildDemoSeedOrders(now = Date.now()): Order[] {
 
 export function isDemoSeedOrderId(id: string) {
   return id.startsWith('demo-seed-');
+}
+
+/**
+ * Menù demo allineato al locale Istanbul su D1 (~56 prodotti), non al catalogo
+ * di partenza «tutto aperto» (pide, tacos, grill, calzone, panini extra).
+ */
+export function buildDemoSeedSettings(): Settings {
+  const base = defaultSettings();
+  const enabled = new Set(demoMenuEnablement.enabledProductIds);
+  const products = Object.fromEntries(
+    Object.entries(base.products).map(([id, product]) => [id, { ...product, enabled: enabled.has(id) }]),
+  );
+  return {
+    ...base,
+    friesPackaging: demoMenuEnablement.friesPackaging as FriesPackaging,
+    enabledCategories: [...demoMenuEnablement.enabledCategories],
+    customProducts: [],
+    products,
+  };
+}
+
+/** Il menu di partenza D16 include calzone/tacos e le pide: la demo curata no. */
+export function looksLikeFullStarterMenu(settings: Settings): boolean {
+  const cats = settings.enabledCategories ?? [];
+  if (!cats.includes('tacos') && !cats.includes('calzone')) return false;
+  return Boolean(settings.products['pide-cheese']?.enabled || settings.products['lahmacun']?.enabled);
 }

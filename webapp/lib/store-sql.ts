@@ -1,7 +1,7 @@
 import { eq, and, desc } from 'drizzle-orm';
 import { getDb } from '../db/d1';
 import { demoOrders, restaurantSettings } from '../db/schema';
-import { defaultSettings, mergeStoredSettings } from './catalog';
+import { mergeStoredSettings } from './catalog';
 import type { Settings } from './catalog';
 import { DomainError, nextStatusAllowed, quote } from './domain';
 import type { CartLine, Order, OrderStatus, PaymentStatus } from './domain';
@@ -10,9 +10,13 @@ import { validatePickupChoice } from './pickup-slots';
 
 export async function loadSettings(ownerId: string): Promise<Settings> {
   const rows = await getDb().select().from(restaurantSettings).where(eq(restaurantSettings.ownerId, ownerId)).limit(1);
-  if (!rows[0]) return defaultSettings();
-  const stored = JSON.parse(rows[0].value) as Settings;
-  return mergeStoredSettings(stored);
+  if (!rows[0]) {
+    const { buildDemoSeedSettings } = await import('./demo-seed');
+    const seeded = buildDemoSeedSettings();
+    await saveSettings(ownerId, seeded);
+    return seeded;
+  }
+  return mergeStoredSettings(JSON.parse(rows[0].value) as Settings);
 }
 
 export async function saveSettings(ownerId: string, value: Settings) {

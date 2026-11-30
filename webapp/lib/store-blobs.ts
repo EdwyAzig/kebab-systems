@@ -1,5 +1,5 @@
 import { getStore } from '@netlify/blobs';
-import { defaultSettings, mergeStoredSettings } from './catalog';
+import { mergeStoredSettings } from './catalog';
 import type { Settings } from './catalog';
 import { DomainError, nextStatusAllowed, quote } from './domain';
 import type { CartLine, Order, OrderStatus, PaymentStatus } from './domain';
@@ -48,8 +48,20 @@ function hydrateOrder(row: StoredOrder): Order {
 
 export async function loadSettings(ownerId: string): Promise<Settings> {
   const raw = await settingsStore().get(ownerId, { type: 'text' });
-  if (!raw) return defaultSettings();
-  return mergeStoredSettings(JSON.parse(raw) as Settings);
+  if (!raw) {
+    const { buildDemoSeedSettings } = await import('./demo-seed');
+    const seeded = buildDemoSeedSettings();
+    await saveSettings(ownerId, seeded);
+    return seeded;
+  }
+  const settings = mergeStoredSettings(JSON.parse(raw) as Settings);
+  const { looksLikeFullStarterMenu, buildDemoSeedSettings } = await import('./demo-seed');
+  if (looksLikeFullStarterMenu(settings)) {
+    const seeded = buildDemoSeedSettings();
+    await saveSettings(ownerId, seeded);
+    return seeded;
+  }
+  return settings;
 }
 
 export async function saveSettings(ownerId: string, value: Settings) {
