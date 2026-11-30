@@ -1,6 +1,7 @@
-import type { FriesPackaging, Settings } from './catalog';
+import type { Settings } from './catalog';
 import { defaultSettings } from './catalog';
 import type { Order, OrderLine } from './domain';
+import type { FriesPackaging } from './menu-editing';
 import demoMenuEnablement from '../data/demo-menu-enablement.json';
 
 /** Linee tipiche viste nella demo locale Istanbul Kebab. */
