@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { CalendarClock, Check, Clock3, Zap } from 'lucide-react';
 import type { Settings } from '../lib/catalog';
 import type { Order } from '../lib/domain';
@@ -29,6 +30,8 @@ export default function PickupSelector({
   const slots = listAvailableSlots(settings, orders);
   const dayLabel = slots[0] ? formatSlotDayLabel(slots[0].startIso) : 'Oggi';
   const scheduledEnabled = settings.scheduledPickupEnabled;
+  const [showAllSlots, setShowAllSlots] = useState(false);
+  const visibleSlots = showAllSlots ? slots : slots.slice(0, 6);
 
   return (
     <div className="pickup-selector">
@@ -87,7 +90,7 @@ export default function PickupSelector({
             <p className="pickup-slot-empty">Nessuna fascia disponibile per oggi. Scegli «Appena possibile» oppure riprova più tardi.</p>
           ) : (
             <div className="pickup-slot-grid" role="listbox" aria-label="Orari disponibili">
-              {slots.map((slot) => (
+              {visibleSlots.map((slot) => (
                 <SlotButton
                   key={slot.startIso}
                   slot={slot}
@@ -97,8 +100,9 @@ export default function PickupSelector({
               ))}
             </div>
           )}
-          {selectedSlot && (
-            <div className="pickup-slot-summary">
+          {slots.length > 6 && <button type="button" className="text-button pickup-show-slots" aria-expanded={showAllSlots} onClick={() => setShowAllSlots(value => !value)}>{showAllSlots ? 'Mostra meno orari' : 'Vedi tutti gli orari'}</button>}
+          {selectedSlot && slots.some(slot => slot.startIso === selectedSlot) && (
+            <div className="pickup-slot-summary" aria-live="polite">
               <span>Ritiro selezionato</span>
               <strong>Oggi alle {slots.find((s) => s.startIso === selectedSlot)?.label ?? ''}</strong>
             </div>
@@ -127,6 +131,7 @@ function SlotButton({
       onClick={onSelect}
     >
       {slot.label}
+      {selected && <Check size={14} aria-hidden="true" />}
     </button>
   );
 }

@@ -619,7 +619,7 @@
     },
     {
       "id": "DES-007",
-      "title": "Tenere l’avviso ordine sopra il menù e rimuovere la barra carrello sul tablet",
+      "title": "Rifinire avviso ordine, carrello tablet e riepilogo laterale",
       "milestone": "M1",
       "status": "done",
       "dependsOn": [
@@ -628,9 +628,27 @@
       "acceptance": [
         "Avviso ordine in corso sopra il catalogo, senza sovrapporsi a prodotti e carrello",
         "Su tablet da 651 a 1199 px nessuna barra arancione inferiore; carrello accessibile nell’intestazione",
-        "Annullati i restanti ritocchi grafici su richiesta del proprietario"
+        "Annullati i restanti ritocchi grafici su richiesta del proprietario",
+        "Riepilogo laterale con nome e prezzo distinti e controlli allineati senza overflow"
       ],
-      "evidence": "docs/19-verifica-ritocchi-menu.md; controllo browser a 768 px: barra inferiore nascosta e pulsante carrello in alto visibile; componenti di checkout e cucina confrontati con lo ZIP precedente e ripristinati.",
+      "evidence": "docs/19-verifica-ritocchi-menu.md; controllo browser a 768 px: barra inferiore nascosta e pulsante carrello in alto visibile; componenti di checkout e cucina confrontati con lo ZIP precedente e ripristinati. Riepilogo laterale verificato a 1440 px: riga 139 px, senza overflow, carrello conservato.",
+      "blocker": ""
+    },
+    {
+      "id": "DES-008",
+      "title": "Rendere il checkout più guidato e facile da completare",
+      "milestone": "M1",
+      "status": "doing",
+      "dependsOn": [
+        "REC-001"
+      ],
+      "acceptance": [
+        "Il riepilogo separa nomi, prezzi e comandi e mostra il ritiro scelto con modifica diretta",
+        "Il pulsante guida verso nome o orario mancanti e conferma solo un ordine completo",
+        "Orari progressivi, selezione riconoscibile e note facoltative espandibili",
+        "Verificare telefono e computer senza inviare ordini o modificare dati del locale"
+      ],
+      "evidence": "",
       "blocker": ""
     }
   ]

@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
+  ChevronDown,
+  Clock3,
   Info,
   MapPin,
   ShoppingBag,
@@ -16,6 +18,7 @@ import type { Settings } from '../lib/catalog';
 import { priceLine } from '../lib/domain';
 import type { CartLine, Order } from '../lib/domain';
 import { loadRememberedName, persistPickupName } from '../lib/cart-storage';
+import { formatSlotDayLabel, formatSlotLabel, listAvailableSlots } from '../lib/pickup-slots';
 import CartContents from './cart-contents';
 import PickupSelector, { type PickupMode } from './pickup-selector';
 
@@ -61,6 +64,9 @@ export default function CheckoutPage({
   const [error, setError] = useState('');
   const [nameError, setNameError] = useState('');
   const key = useRef(crypto.randomUUID());
+  const nameRef = useRef<HTMLInputElement>(null);
+  const pickupRef = useRef<HTMLElement>(null);
+  const summaryRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!settings.scheduledPickupEnabled && mode !== 'asap') {
@@ -84,13 +90,29 @@ export default function CheckoutPage({
   const total = lines.reduce((sum, line) => sum + (line?.totalCents ?? 0), 0);
   const productCount = cart.reduce((sum, line) => sum + line.quantity, 0);
   const unavailable = lines.some((line) => !line);
+  const nameValid = name.trim().length > 0 && name.trim().length <= 50;
+  const slotValid = mode === 'asap' || listAvailableSlots(settings, orders).some(slot => slot.startIso === selectedSlot);
+  const nextRequired = unavailable ? 'cart' : !slotValid ? 'pickup' : !nameValid ? 'name' : null;
   const canConfirm =
     cart.length > 0 &&
-    name.trim().length > 0 &&
-    !unavailable &&
+    !nextRequired &&
     settings.acceptingOrders &&
-    (mode === 'asap' || Boolean(selectedSlot)) &&
     !busy;
+  const actionLabel = busy ? 'Conferma in corso…' : !settings.acceptingOrders ? 'Ordini in pausa' : nextRequired === 'cart' ? 'Controlla i prodotti' : nextRequired === 'pickup' ? 'Scegli l’orario' : nextRequired === 'name' ? 'Inserisci il nome' : 'Conferma ordine';
+  const actionHint = nextRequired === 'cart' ? 'Rimuovi o modifica i prodotti non disponibili.' : nextRequired === 'pickup' ? 'Seleziona un orario disponibile per il ritiro.' : nextRequired === 'name' ? 'Serve un nome per chiamarti al banco.' : 'Ordine di prova · pagamento al ritiro.';
+
+  function reveal(target: 'name' | 'pickup' | 'cart') {
+    const element = target === 'name' ? nameRef.current : target === 'pickup' ? pickupRef.current : summaryRef.current;
+    element?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    if (target === 'name') nameRef.current?.focus({ preventScroll: true });
+    else if (target === 'pickup') pickupRef.current?.querySelector<HTMLButtonElement>('[role="option"], [role="radio"]')?.focus({ preventScroll: true });
+    else summaryRef.current?.focus({ preventScroll: true });
+  }
+
+  function continueCheckout() {
+    if (nextRequired === 'name') validateName(name);
+    if (nextRequired) reveal(nextRequired);
+  }
 
   function validateName(value: string) {
     const trimmed = value.trim();
@@ -108,11 +130,15 @@ export default function CheckoutPage({
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!validateName(name)) return;
-    if (mode === 'scheduled' && !selectedSlot) {
-      setError('Scegli un orario di ritiro.');
+    if (busy) return;
+    if (!settings.acceptingOrders) { setError('Il locale ha messo in pausa gli ordini.'); return; }
+    if (unavailable) { setError('Controlla i prodotti non più disponibili.'); reveal('cart'); return; }
+    if (!slotValid) {
+      setError(selectedSlot ? 'Questo orario non è più disponibile. Scegline un altro.' : 'Scegli un orario di ritiro.');
+      reveal('pickup');
       return;
     }
+    if (!validateName(name)) { reveal('name'); return; }
     setBusy(true);
     setError('');
     try {
@@ -166,6 +192,11 @@ export default function CheckoutPage({
           {productCount} {productCount === 1 ? 'prodotto' : 'prodotti'}
         </span>
       </div>
+      <div className="checkout-pickup-review">
+        <Clock3 size={17} aria-hidden="true" />
+        <span><strong>{mode === 'asap' ? 'Appena possibile' : slotValid && selectedSlot ? `Ritiro alle ${formatSlotLabel(selectedSlot)}` : 'Scegli l’orario di ritiro'}</strong><small>{mode === 'asap' ? `Circa ${settings.preparationMinutes} minuti · ${settings.name}` : slotValid && selectedSlot ? formatSlotDayLabel(selectedSlot) : 'Seleziona una fascia disponibile'}</small></span>
+        <button type="button" className="text-button" onClick={() => reveal('pickup')}>Cambia</button>
+      </div>
       <CartContents
         cart={cart}
         settings={settings}
@@ -195,14 +226,15 @@ export default function CheckoutPage({
       )}
       <button
         className="primary full checkout-confirm desktop-only"
-        type="submit"
+        type={canConfirm ? 'submit' : 'button'}
         form="checkout-form"
-        disabled={!canConfirm}
+        disabled={busy || !settings.acceptingOrders}
+        onClick={canConfirm ? undefined : continueCheckout}
       >
-        {busy ? 'Conferma in corso…' : `Conferma ordine · ${euro(total)}`}
+        {canConfirm ? `${actionLabel} · ${euro(total)}` : actionLabel}
       </button>
-      <p className="checkout-pay-note desktop-only">
-        <Info size={14} /> Pagherai direttamente al locale.
+      <p className="checkout-pay-note desktop-only" role="status">
+        <Info size={14} /> {actionHint}
       </p>
     </div>
   );
@@ -225,7 +257,7 @@ export default function CheckoutPage({
 
       <form id="checkout-form" className="checkout-layout" onSubmit={submit}>
         <div className="checkout-main">
-          <section className="checkout-section">
+          <section className="checkout-section" ref={pickupRef}>
             <h2 className="checkout-section-title">
               <Store size={18} aria-hidden="true" />
               Modalità di ritiro
@@ -261,6 +293,7 @@ export default function CheckoutPage({
             <label className="field">
               <span className="field-label">Nome per il ritiro</span>
               <input
+                ref={nameRef}
                 required
                 maxLength={50}
                 value={name}
@@ -294,7 +327,9 @@ export default function CheckoutPage({
                 <span>Ricorda il nome su questo dispositivo</span>
               </label>
             )}
-            <label className="field">
+            <details className="checkout-notes">
+              <summary><span>Note per il locale <small>Facoltativo</small></span><ChevronDown size={17} /></summary>
+              <label className="field">
               <span className="field-label">Note per il locale (facoltativo)</span>
               <textarea
                 maxLength={160}
@@ -304,6 +339,7 @@ export default function CheckoutPage({
                 rows={3}
               />
             </label>
+            </details>
           </section>
 
           <section className="checkout-section">
@@ -323,7 +359,7 @@ export default function CheckoutPage({
 
         </div>
 
-        <aside className="checkout-aside">{summaryBlock}</aside>
+        <aside className="checkout-aside" ref={summaryRef} tabIndex={-1} aria-label="Riepilogo del tuo ordine">{summaryBlock}</aside>
       </form>
 
       <div className="checkout-mobile-bar" role="region" aria-label="Conferma ordine">
@@ -331,8 +367,8 @@ export default function CheckoutPage({
           <span>Totale ordine</span>
           <strong>{euro(total)}</strong>
         </div>
-        <button className="primary" type="submit" form="checkout-form" disabled={!canConfirm}>
-          {busy ? 'Conferma…' : 'Conferma ordine'}
+        <button className="primary" type={canConfirm ? 'submit' : 'button'} form="checkout-form" disabled={busy || !settings.acceptingOrders} onClick={canConfirm ? undefined : continueCheckout}>
+          {actionLabel}
         </button>
       </div>
     </section>
