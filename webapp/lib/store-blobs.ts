@@ -1,0 +1,299 @@
+import { getStore } from '@netlify/blobs';
+import { defaultSettings, mergeStoredSettings } from './catalog';
+import type { Settings } from './catalog';
+import { DomainError, nextStatusAllowed, quote } from './domain';
+import type { CartLine, Order, OrderStatus, PaymentStatus } from './domain';
+import { romeDayKey } from './order-display';
+import { validatePickupChoice } from './pickup-slots';
+
+type StoredOrder = {
+  id: string;
+  idempotencyKey: string;
+  requestHash: string;
+  payload: Order;
+  status: OrderStatus;
+  version: number;
+  createdAt: string;
+};
+
+function settingsStore() {
+  return getStore('restaurant-settings');
+}
+
+function ordersStore() {
+  return getStore('demo-orders');
+}
+
+async function readOrders(ownerId: string): Promise<StoredOrder[]> {
+  const raw = await ordersStore().get(ownerId, { type: 'text' });
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw) as StoredOrder[];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+async function writeOrders(ownerId: string, rows: StoredOrder[]) {
+  const trimmed = [...rows]
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .slice(0, 100);
+  await ordersStore().set(ownerId, JSON.stringify(trimmed));
+}
+
+function hydrateOrder(row: StoredOrder): Order {
+  return { ...row.payload, status: row.status, version: row.version };
+}
+
+export async function loadSettings(ownerId: string): Promise<Settings> {
+  const raw = await settingsStore().get(ownerId, { type: 'text' });
+  if (!raw) return defaultSettings();
+  return mergeStoredSettings(JSON.parse(raw) as Settings);
+}
+
+export async function saveSettings(ownerId: string, value: Settings) {
+  await settingsStore().set(ownerId, JSON.stringify(value));
+}
+
+function repairPickupNumbers(orders: Order[]): Order[] {
+  const byDay = new Map<string, Order[]>();
+  for (const order of orders) {
+    const day = romeDayKey(order.createdAt);
+    const list = byDay.get(day) ?? [];
+    list.push(order);
+    byDay.set(day, list);
+  }
+  for (const dayOrders of byDay.values()) {
+    const chronological = [...dayOrders].sort(
+      (a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id),
+    );
+    const seen = new Set<number>();
+    let max = chronological.reduce(
+      (m, o) => (typeof o.pickupNumber === 'number' ? Math.max(m, o.pickupNumber) : m),
+      0,
+    );
+    for (const order of chronological) {
+      const n = order.pickupNumber;
+      if (typeof n === 'number' && n > 0 && !seen.has(n)) {
+        seen.add(n);
+        continue;
+      }
+      max += 1;
+      order.pickupNumber = max;
+      seen.add(max);
+    }
+  }
+  return orders;
+}
+
+export async function listOrders(ownerId: string): Promise<Order[]> {
+  const rows = await readOrders(ownerId);
+  const orders = repairPickupNumbers(rows.map(hydrateOrder));
+  let dirty = false;
+  for (const order of orders) {
+    const row = rows.find((item) => item.id === order.id);
+    if (!row) continue;
+    if (row.payload.pickupNumber !== order.pickupNumber) {
+      row.payload = { ...row.payload, pickupNumber: order.pickupNumber };
+      dirty = true;
+    }
+  }
+  if (dirty) await writeOrders(ownerId, rows);
+  return orders;
+}
+
+async function nextPickupNumber(ownerId: string, createdAt: string): Promise<number> {
+  const day = romeDayKey(createdAt);
+  const orders = await listOrders(ownerId);
+  const used = new Set<number>();
+  let max = 0;
+  for (const order of orders) {
+    if (romeDayKey(order.createdAt) !== day) continue;
+    if (typeof order.pickupNumber === 'number' && order.pickupNumber > 0) {
+      used.add(order.pickupNumber);
+      if (order.pickupNumber > max) max = order.pickupNumber;
+    }
+  }
+  let candidate = max + 1;
+  while (used.has(candidate)) candidate += 1;
+  return candidate;
+}
+
+export async function createOrder(
+  ownerId: string,
+  data: {
+    lines: CartLine[];
+    customerName: string;
+    pickup: string;
+    expectedTotalCents: number;
+    key: string;
+    channel?: 'web' | 'counter';
+    customerNote?: string;
+  },
+): Promise<Order> {
+  if (typeof data.key !== 'string' || !/^[a-zA-Z0-9-]{16,80}$/.test(data.key)) throw new DomainError('Chiave ordine non valida.');
+  if (typeof data.customerName !== 'string' || !data.customerName.trim() || data.customerName.length > 50) {
+    throw new DomainError('Inserisci un nome fino a 50 caratteri.');
+  }
+  if (data.customerNote !== undefined && (typeof data.customerNote !== 'string' || data.customerNote.length > 160)) {
+    throw new DomainError('La nota può contenere al massimo 160 caratteri.');
+  }
+  if (typeof data.pickup !== 'string' || !(data.pickup === 'asap' || !Number.isNaN(Date.parse(data.pickup)))) {
+    throw new DomainError('Orario di ritiro non valido.');
+  }
+  if (data.channel !== undefined && !['web', 'counter'].includes(data.channel)) throw new DomainError('Canale ordine non valido.');
+  const customerNote = data.customerNote?.trim() ? data.customerNote.trim() : undefined;
+  const hashBuffer = await crypto.subtle.digest(
+    'SHA-256',
+    new TextEncoder().encode(
+      JSON.stringify({
+        lines: data.lines,
+        customerName: data.customerName.trim(),
+        customerNote: customerNote ?? '',
+        pickup: data.pickup,
+        expectedTotalCents: data.expectedTotalCents,
+        channel: data.channel ?? 'web',
+      }),
+    ),
+  );
+  const requestHash = [...new Uint8Array(hashBuffer)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  const rows = await readOrders(ownerId);
+  const existing = rows.find((row) => row.idempotencyKey === data.key);
+  if (existing) {
+    if (existing.requestHash !== requestHash) throw new DomainError('Questa conferma è già associata a un altro ordine.', 409);
+    return hydrateOrder(existing);
+  }
+  const settings = await loadSettings(ownerId);
+  const priced = quote(settings, data.lines);
+  if (data.expectedTotalCents !== priced.totalCents) {
+    throw new DomainError('Il menu è cambiato: aggiorna il carrello prima di confermare.', 409);
+  }
+  const orders = rows.map(hydrateOrder);
+  let pickupAt: string;
+  try {
+    pickupAt = validatePickupChoice(settings, data.pickup, orders);
+  } catch (error) {
+    throw new DomainError(error instanceof Error ? error.message : 'Orario di ritiro non valido.', 409);
+  }
+  const createdAt = new Date().toISOString();
+  const pickupNumber = await nextPickupNumber(ownerId, createdAt);
+  const order: Order = {
+    id: crypto.randomUUID(),
+    code: `A${crypto.randomUUID().slice(0, 5).toUpperCase()}`,
+    pickupNumber,
+    createdAt,
+    status: 'received',
+    paymentStatus: 'unpaid',
+    statusAt: { received: createdAt },
+    ...priced,
+    customerName: data.customerName.trim(),
+    ...(customerNote ? { customerNote } : {}),
+    pickup: pickupAt,
+    version: 1,
+    channel: data.channel ?? 'web',
+  };
+  if (rows.some((row) => row.idempotencyKey === data.key)) {
+    throw new DomainError('Conferma in conflitto: controlla gli ordini prima di riprovare.', 409);
+  }
+  rows.unshift({
+    id: order.id,
+    idempotencyKey: data.key,
+    requestHash,
+    payload: order,
+    status: order.status,
+    version: 1,
+    createdAt,
+  });
+  await writeOrders(ownerId, rows);
+  return order;
+}
+
+async function mutateOrder(
+  ownerId: string,
+  id: string,
+  version: number,
+  mutate: (order: Order, status: OrderStatus) => Order | void,
+) {
+  const rows = await readOrders(ownerId);
+  const index = rows.findIndex((row) => row.id === id);
+  if (index < 0) throw new DomainError('Ordine non trovato.', 404);
+  const row = rows[index]!;
+  if (row.version !== version) throw new DomainError('Ordine aggiornato da un altro dispositivo. Ricarica la schermata.', 409);
+  const order = { ...row.payload, status: row.status, version: row.version };
+  const result = mutate(order, row.status) ?? order;
+  rows[index] = {
+    ...row,
+    status: result.status,
+    version: version + 1,
+    payload: { ...result, version: version + 1 },
+  };
+  await writeOrders(ownerId, rows);
+}
+
+export async function updateOrder(
+  ownerId: string,
+  id: string,
+  next: OrderStatus,
+  version: number,
+  rejectionReason?: string,
+) {
+  await mutateOrder(ownerId, id, version, (order, previous) => {
+    if (!nextStatusAllowed(previous, next)) throw new DomainError('Questo cambio di stato non è consentito.', 409);
+    if (next === 'rejected') {
+      if (typeof rejectionReason !== 'string' || rejectionReason.trim().length < 3 || rejectionReason.length > 160) {
+        throw new DomainError('Inserisci il motivo del rifiuto.');
+      }
+      order.rejectionReason = rejectionReason.trim();
+    }
+    const at = new Date().toISOString();
+    if (next === 'received' && previous === 'preparing') {
+      const { preparing: _p, ready: _r, collected: _c, ...keep } = order.statusAt ?? {};
+      order.statusAt = { ...keep, received: keep.received ?? at };
+    } else if (next === 'preparing' && previous === 'ready') {
+      const { ready: _r, collected: _c, ...keep } = order.statusAt ?? {};
+      order.statusAt = { ...keep, preparing: keep.preparing ?? at };
+    } else {
+      order.statusAt = { ...(order.statusAt ?? {}), [next]: at };
+    }
+    order.status = next;
+    return order;
+  });
+}
+
+export async function updateOrderPickup(ownerId: string, id: string, version: number, pickup: string) {
+  if (typeof pickup !== 'string' || Number.isNaN(Date.parse(pickup))) throw new DomainError('Orario di ritiro non valido.');
+  const pickupTime = new Date(pickup).getTime();
+  const now = Date.now();
+  if (pickupTime < now - 5 * 60_000 || pickupTime > now + 6 * 60 * 60_000) {
+    throw new DomainError('Scegli un orario di ritiro entro le prossime sei ore.');
+  }
+  await mutateOrder(ownerId, id, version, (order, status) => {
+    if (['collected', 'rejected'].includes(status)) throw new DomainError('Non puoi modificare il ritiro di un ordine chiuso.', 409);
+    order.pickup = new Date(pickup).toISOString();
+    return order;
+  });
+}
+
+export async function updatePaymentStatus(ownerId: string, id: string, version: number, paymentStatus: PaymentStatus) {
+  if (!['unpaid', 'paid', 'refunded'].includes(paymentStatus)) throw new DomainError('Stato pagamento non valido.');
+  await mutateOrder(ownerId, id, version, (order) => {
+    order.paymentStatus = paymentStatus;
+    return order;
+  });
+}
+
+export async function updatePrepDone(ownerId: string, id: string, version: number, prepDone: number[]) {
+  if (!Array.isArray(prepDone) || prepDone.length > 40 || !prepDone.every((n) => Number.isInteger(n) && n >= 0 && n < 40)) {
+    throw new DomainError('Progresso preparazione non valido.');
+  }
+  const unique = [...new Set(prepDone)].sort((a, b) => a - b);
+  await mutateOrder(ownerId, id, version, (order, status) => {
+    if (!['received', 'preparing'].includes(status)) {
+      throw new DomainError('Puoi aggiornare i prodotti solo mentre l’ordine è in lavorazione.', 409);
+    }
+    if (unique.some((index) => index >= order.lines.length)) throw new DomainError('Prodotto non presente nell’ordine.');
+    order.prepDone = unique;
+    return order;
+  });
+}

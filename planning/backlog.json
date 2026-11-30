@@ -650,6 +650,22 @@
       ],
       "evidence": "",
       "blocker": ""
+    },
+    {
+      "id": "OPS-006",
+      "title": "Preparare la demo pubblica su Netlify",
+      "milestone": "M1",
+      "status": "done",
+      "dependsOn": [
+        "REC-001"
+      ],
+      "acceptance": [
+        "netlify.toml e build Next.js dedicata senza Vinext",
+        "Persistenza e foto su Netlify Blobs; auth demo pubblica riconoscibile",
+        "Documentazione di collegamento repository e limiti della demo"
+      ],
+      "evidence": "docs/20-netlify.md; D29; netlify.toml; adapter store-blobs e photo-store; build:netlify",
+      "blocker": ""
     }
   ]
 }

@@ -6,7 +6,7 @@ Costruiamo un servizio di ordinazione diretta per piccoli locali: sito con il ma
 
 Il 30 novembre 2026 il progetto è stato recuperato dalle due chat locali e dai file rimasti leggibili. Il [registro di recupero](docs/18-recupero-progetto.md) distingue i sorgenti ritrovati dalle ricostruzioni necessarie e descrive lo ZIP completo da conservare.
 
-Al 28 novembre 2026 è disponibile la [web app dimostrativa](webapp/README.md): menù continuo con categorie sincronizzate, configuratore visivo, carrello, ordini al banco e online, cucina e gestione di prodotti, opzioni, allergeni e foto. Gli ordini e le impostazioni usano D1; le fotografie caricate usano R2. Il selettore delle tre viste simula i ruoli all'interno dello spazio privato del proprietario. Non ci sono pagamenti reali né locali attivati. La distribuzione online non è stata eseguita.
+Al 28 novembre 2026 è disponibile la [web app dimostrativa](webapp/README.md): menù continuo con categorie sincronizzate, configuratore visivo, carrello, ordini al banco e online, cucina e gestione di prodotti, opzioni, allergeni e foto. In locale gli ordini e le impostazioni usano D1 e le fotografie caricate usano R2. Su Netlify la stessa demo usa Netlify Blobs e un’identità demo pubblica ([guida](docs/20-netlify.md)). Il selettore delle tre viste simula i ruoli nello stesso spazio. Non ci sono pagamenti reali né locali attivati.
 
 Il menù cliente ha un indice laterale su tablet e computer e un selettore categorie dedicato sul telefono. Piatti di carne e vegetariani condividono la sezione Piatti; farinata e focacce precedono piatti, dolci e bevande. Risultati e controlli sono nel [collaudo del menù cliente](docs/11-verifica-menu-cliente.md).
 
@@ -40,6 +40,7 @@ Per avviare la demo su questo PC eseguire `./Start-WebApp.ps1` da PowerShell, po
 | [Dati demo](fixtures/istanbul-kebab.json) | Esempio sintetico per il configuratore |
 | [Token grafici](src/styles/tokens.css) | Base riutilizzabile dei colori e delle dimensioni |
 | [Web app](webapp/README.md) | Avvio, funzioni disponibili e limiti della demo |
+| [Netlify](docs/20-netlify.md) | Build, variabili e limiti della demo pubblica |
 | [Verifica grafica](docs/06-verifica-grafica.md) | Evidenze del rifacimento dell'interfaccia |
 | [Dispositivi](operations/dispositivi.md) | Configurazione del banco e della cucina |
 

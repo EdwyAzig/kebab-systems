@@ -1,0 +1,48 @@
+# Pubblicazione demo su Netlify
+
+Data: 30 novembre 2026. Decisione D29.
+
+## Cosa fa questa configurazione
+
+La demo può essere distribuita su Netlify come applicazione Next.js, separata dal percorso locale Vinext/Cloudflare Workers.
+
+| Aspetto | Netlify | Locale (Vinext) |
+| --- | --- | --- |
+| Build | `npm run build:netlify` (`next build`) | `npm run build` (Vinext/Workers) |
+| Dati e ordini | Netlify Blobs | Cloudflare D1 |
+| Foto caricate | Netlify Blobs | Cloudflare R2 |
+| Identità | Demo pubblica condivisa, riconoscibile | Header Sites / loopback simulato |
+
+Non è un servizio multi-locale di produzione: resta una demo con pagamento al ritiro simulato e selettore di viste nello stesso spazio.
+
+## Collegare il repository
+
+1. Su Netlify: Add new site → Import from Git → repository `kebab-systems`.
+2. Netlify legge `netlify.toml` alla radice: base `webapp`, comando `npm run build:netlify`, publish `.next`.
+3. Node 22 è richiesto (`NODE_VERSION=22`).
+4. Dopo il primo deploy, aprire l’URL del sito: la demo si apre senza login ChatGPT, con badge DEMO invariato.
+
+## Variabili
+
+Impostate in `netlify.toml` (modificabili dalla UI Netlify se serve):
+
+- `KEBAB_HOST=netlify`
+- `KEBAB_DEMO_MODE=public`
+- `KEBAB_PERSISTENCE=blobs`
+- `KEBAB_DEMO_OWNER_ID` (opzionale) per isolare i dati di un deploy
+
+Non inserire chiavi di clienti reali né credenziali di locali piloti.
+
+## Limiti
+
+- Tutti i visitatori del sito pubblico condividono lo stesso spazio demo, salvo `KEBAB_DEMO_OWNER_ID` dedicato.
+- Netlify Blobs non sostituisce un database relazionale per isolation multi-locale (DEV-008).
+- Il percorso Cloudflare/Sites resta valido per lo sviluppo locale con D1 e R2.
+- Non collaudare pagamenti reali né attivare locali su questo host.
+
+## Controlli consigliati dopo il deploy
+
+1. Aprire Cliente, aggiungere un prodotto, completare il checkout di prova.
+2. In Cucina accettare e segnare pronto; verificare il numero di ritiro.
+3. In Gestione salvare una modifica al nome del locale e ricaricare.
+4. Controllare telefono e computer; confermare che «Modalità demo» / badge DEMO restano visibili.

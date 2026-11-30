@@ -14,6 +14,7 @@
 | D08 | Configuratore per passaggi, carrello e informazioni in dialoghi coerenti; editor proprietario con quattro schede | Implementazione grafica verificata il 25 novembre 2026 |
 | D09 | Animazioni brevi per dialoghi, schede, selezioni, passaggi e prezzi; disattivate con movimento ridotto | Richiesta di animazioni e accessibilità dell'interfaccia |
 | D10 | Demo React/TypeScript su Vinext e Workers, D1 per dati, R2 per foto, identità fornita dal runtime Sites | Implementazione in webapp; ambiente ospitato non distribuito |
+| D29 | Demo pubblica su Netlify con `next build`, Netlify Blobs per ordini/impostazioni/foto e auth demo riconoscibile; il percorso Vinext/D1/R2 resta per lo sviluppo locale | Richiesta di pubblicazione Netlify del 30 novembre 2026; docs/20-netlify.md |
 | D11 | Banco e cliente inviano alla stessa coda, con canale dell'ordine distinto; nessun pagamento reale | Richiesta sul lavoro del banco e percorso demo verificato |
 | D12 | Formati, nomi, numero e composizione delle opzioni dipendono dal singolo prodotto del locale; gruppi disattivabili, extra anche gratuiti e ricetta fissa senza selettori superflui | Chiarimento dell'utente del 25 novembre 2026; CAT-001 |
 | D13 | Catalogo versione 3: il caricamento conserva i gruppi salvati; dalla v2 alla v3 si aggiornano solo le bevande del modello demo | Persistenza delle personalizzazioni del locale; aggiornamento bibite del 25 novembre 2026 |
@@ -102,7 +103,7 @@ Queste proposte guidano il lavoro reversibile iniziale e possono essere adattate
 | Q02 | Pagamento dei 250 € all'avvio o dopo la prova; eventuale acconto | Prima di proporre il test ai locali | OPS-001 |
 | Q03 | Prezzi con IVA inclusa o esclusa e modalità di fatturazione | Prima della proposta economica | OPS-001 |
 | Q04 | Dominio, hosting, fotografie, inserimento menu e assistenza inclusi nei 250 € e nei 30 € | Prima della proposta economica | OPS-001 |
-| Q05 | Infrastruttura demo scelta in D10; restano da definire distribuzione di produzione e ruoli per locale | Prima del servizio pubblico | DEV-008 |
+| Q05 | Infrastruttura demo: D10 locale e D29 Netlify per la demo pubblica; restano produzione multi-locale e ruoli | Prima del servizio pubblico | DEV-008 |
 | Q06 | Account del fornitore pagamenti, tipo di addebito e responsabilità operative | Prima di integrare i pagamenti | PAY-001 |
 | Q07 | Gestione fiscale, allergeni, privacy, conservazione dati e termini | Prima degli ordini reali | OPS-003 |
 | Q08 | Capacità, orari, dispositivi e recapiti per ogni locale | Attivazione del singolo pilota | OPS-002 |

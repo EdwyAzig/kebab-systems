@@ -28,8 +28,10 @@ yarn-error.log*
 
 # Local environment and keys
 .env*
+!.env.example
 .dev.vars*
 *.pem
+/node_modules_trash_*/
 
 # Checkout-local tool state
 /.wrangler/

@@ -1,0 +1,24 @@
+# Demo pubblica Kebab Studio su Netlify (Next.js App Router).
+# Base directory = webapp. Persistenza: Netlify Blobs. Auth: demo pubblica riconoscibile.
+
+[build]
+  base = "webapp"
+  command = "npm run build:netlify"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  KEBAB_HOST = "netlify"
+  KEBAB_DEMO_MODE = "public"
+  KEBAB_PERSISTENCE = "blobs"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# OpenNext adapter: Netlify lo applica automaticamente ai progetti Next.js.
+# Non pinniamo @netlify/plugin-nextjs per ricevere gli aggiornamenti dell’adapter.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

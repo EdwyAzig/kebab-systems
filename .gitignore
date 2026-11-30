@@ -20,3 +20,4 @@ pizze - lavorazione.svg
 webapp/.wrangler-bad-disk/
 webapp/lib-partial/
 webapp/scripts/*-damaged/
+webapp/node_modules_trash_*/

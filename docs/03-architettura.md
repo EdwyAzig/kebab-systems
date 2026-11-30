@@ -4,7 +4,7 @@ Una sola applicazione serve più locali. La configurazione del ristorante determ
 
 ## Scelta di partenza
 
-La demo in `webapp/` usa React 19, TypeScript e Vinext con Vite. Le API server sono eseguite nel runtime Cloudflare Workers; D1 conserva impostazioni e ordini, R2 le fotografie caricate. Il runtime Sites fornisce l'identità dell'utente: in locale viene simulata solo su loopback. Il progetto Sites è registrato ma non distribuito online.
+La demo in `webapp/` usa React 19 e TypeScript. In locale lo sviluppo passa da Vinext/Vite e Cloudflare Workers: D1 conserva impostazioni e ordini, R2 le fotografie, il runtime Sites fornisce l'identità (simulata su loopback). La demo pubblica su Netlify usa `next build`, Netlify Blobs per gli stessi dati e un proprietario demo condiviso, sempre etichettato come demo (D29). Non è ancora l'isolamento multi-locale di produzione.
 
 Ogni richiesta della demo controlla l'identità sul server. I dati appartengono all'utente autenticato e le foto caricate sono lette attraverso un'API che verifica il proprietario. L'archivio D1 dell'anteprima locale resta sul PC ed è separato dall'ambiente ospitato. I tre ruoli non sono ancora account staff distinti: il selettore delle viste serve a provare il flusso nello stesso spazio privato. L'isolamento per locale e ruolo previsto sotto resta un requisito del servizio pubblico. Nessuna chiave privata o autorità sul prezzo risiede nel client.
 

@@ -38,6 +38,10 @@ Per un altro ambiente compatibile, installare con `npm run install:ci`, poi `npm
 
 Il database D1 locale è separato da quello ospitato. La migrazione iniziale è in `drizzle/0000_yielding_shaman.sql`. Applicarla una sola volta a un database locale vuoto con Wrangler usando la configurazione generata da una build. Per i dettagli del runtime vedere i riferimenti della skill Sites e gli script inclusi.
 
+## Demo su Netlify
+
+La pubblicazione pubblica usa Next.js su Netlify (`npm run build:netlify`), con persistenza su Netlify Blobs e accesso demo senza login Sites. Configurazione in `../netlify.toml` e istruzioni in [docs/20-netlify.md](../docs/20-netlify.md). Non sostituisce l’anteprima locale con D1/R2.
+
 ## Controlli
 
 ```text

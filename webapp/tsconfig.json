@@ -26,6 +26,9 @@
     "paths": {
       "@/*": [
         "./*"
+      ],
+      "cloudflare:workers": [
+        "./stubs/cloudflare-workers.ts"
       ]
     },
     "types": [

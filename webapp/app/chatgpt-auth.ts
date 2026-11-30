@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { isPublicDemoAuth, publicDemoUser } from "../lib/runtime";
 
 export type ChatGPTUser = {
   userId: string;
@@ -22,7 +23,9 @@ export async function getChatGPTUser(): Promise<ChatGPTUser | null> {
   const requestHeaders = await headers();
   const userId = requestHeaders.get(USER_ID_HEADER);
   const email = requestHeaders.get(USER_EMAIL_HEADER);
-  if (!userId || !email) return null;
+  if (!userId || !email) {
+    return isPublicDemoAuth() ? publicDemoUser() : null;
+  }
 
   const encodedFullName = requestHeaders.get(USER_FULL_NAME_HEADER);
   const fullName =
@@ -46,6 +49,7 @@ export async function requireChatGPTUser(
   if (user) return user;
 
   redirect(chatGPTSignInPath(returnTo));
+  return publicDemoUser();
 }
 
 export function chatGPTSignInPath(returnTo: string): string {
