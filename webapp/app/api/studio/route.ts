@@ -1,5 +1,5 @@
 import { getChatGPTUser } from '../../chatgpt-auth';
-import { loadSettings, listOrders, saveSettings, createOrder, updateOrder } from '../../../lib/store';
+import { loadSettings, listOrders, saveSettings, createOrder, updateOrder, updateOrderPickup, updatePaymentStatus, updatePrepDone } from '../../../lib/store';
 import { DomainError, validateSettings } from '../../../lib/domain';
 export const dynamic = 'force-dynamic';
 function response(body: unknown, status = 200) { return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } }); }
@@ -26,6 +26,9 @@ export async function POST(request: Request) {
       case 'settings': await saveSettings(user.userId, validateSettings(body.settings)); return response({ ok: true });
       case 'order': return response({ order: await createOrder(user.userId, body.order) });
       case 'status': await updateOrder(user.userId, body.id, body.status, body.version, body.rejectionReason); return response({ ok: true });
+      case 'pickup': await updateOrderPickup(user.userId, body.id, body.version, body.pickup); return response({ ok: true });
+      case 'payment': await updatePaymentStatus(user.userId, body.id, body.version, body.paymentStatus); return response({ ok: true });
+      case 'prep': await updatePrepDone(user.userId, body.id, body.version, body.prepDone); return response({ ok: true });
       default: return response({ error: 'Operazione non valida.' }, 400);
     }
   } catch (e) {

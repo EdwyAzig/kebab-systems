@@ -4,13 +4,21 @@ Demo web responsive con catalogo per locale, configuratore visivo, ordini online
 
 ## Percorso cliente
 
-Il menu è diviso in sezioni. Il catalogo di partenza comprende 50 proposte kebab, 15 pizze, 10 fritti, falafel e bevande, oltre a categorie facoltative. Sono modelli commerciali con ricette e prezzi dimostrativi, non copie dei listini dei locali ricercati.
+Il menù è continuo: su tablet e computer le categorie a sinistra seguono lo scorrimento e portano direttamente alla sezione scelta. Sul telefono una barra indica la categoria corrente e apre il selettore completo, con prodotti a piena larghezza. Piatti di carne e vegetariani condividono la sezione Piatti; farinate e focacce seguono le pizze e le proposte al forno, prima delle bevande. La ricerca trova nomi e ingredienti in tutto il menù, anche con accenti e parole parziali. Verifiche in [docs/11-verifica-menu-cliente.md](../docs/11-verifica-menu-cliente.md).
+
+Il catalogo di partenza comprende panini e arrotolati, menù combinati, pizze, pide e lahmacun, piatti, tacos, fritti, dolci e bevande, oltre a categorie facoltative. Sono modelli commerciali con ricette e prezzi dimostrativi, non copie dei listini dei locali ricercati.
 
 La scelta del prodotto usa passaggi visivi: formato, ingredienti e completamento con patatine e bevanda quando previsti. Il carrello invia un ordine di prova al server e la cucina avanza ricevuto, in preparazione, pronto e consegnato. Un rifiuto conserva il motivo.
 
 Il **kebab builder** distingue i formati. L’arrotolato mostra `kebab_2` e passa a `kebab_1` con l’extra patatine dentro. Il panino mostra `sandwich_2` e passa a `sandwich_1` con lo stesso extra. Patatine a parte e bibite restano accompagnamenti. Le immagini sono illustrative, non fotografie del locale.
 
 ## Gestione
+
+**No** sulla scheda di una bevanda la nasconde sia come articolo singolo sia tra gli abbinamenti di tutti i prodotti. Le scelte e i prezzi specifici dei prodotti vengono conservati: riattivare la bevanda non riattiva un'opzione che il gestore ha spento per un prodotto. Applica modifiche aggiorna la bozza; Salva modifiche conserva la scelta. Nella libreria Tutti i prodotti le schede spente rimangono visibili per poterle riattivare; il cliente non le vede. Collaudo in [docs/13-verifica-disponibilita-bevande.md](../docs/13-verifica-disponibilita-bevande.md).
+
+**Consenti menù**, sulla scheda del prodotto e nell'editor Prodotto, permette al cliente di aggiungere contorno e bevanda allo stesso articolo. Ogni abbinamento parte da No grazie e mantiene il proprio supplemento. In Opzioni il gestore configura scelte e prezzi; spegnendo il comando si nasconde il passaggio senza perdere la configurazione. Vale per pizze, piatti e prodotti liberi. Nessuna nuova voce duplicata. La scelta si conserva con Salva modifiche. Pizza Kebap e piatti del modello offrono anche insalata, pomodoro, cipolla, cavolo rosso e salse. Le ricette personalizzate sono conservate.
+
+Il configuratore usa una cornice fotografica comune: bevande e contorni vicini al prodotto, bottiglie e succhi interi, nessun Apri e nessun salto della foto quando si selezionano gli extra. Riferimenti, collaudo e limiti in [docs/12-verifica-configuratore.md](../docs/12-verifica-configuratore.md).
 
 La **scheda prodotto** è uno spazio di lavoro con anteprima cliente e comandi fissi. In Opzioni selezioni il gruppo a icone oppure cerchi un ingrediente; nome e supplemento sono modificabili subito. Dettagli contiene disponibilità, scelta di base, icona e allergeni, oltre a Duplica ed Elimina. Puoi riordinare le sezioni, ripristinare la scheda e cercare le foto. Su telefono l'anteprima si apre quando serve. `Ctrl+Invio` applica la scheda alla bozza; **Salva modifiche** nel menù conserva i dati sul server.
 
@@ -51,3 +59,9 @@ I riepiloghi sono importi di prova, non incassi o documenti fiscali. La stampa, 
 ## Ricerca Torino
 
 `data/torino.json` è generato dai file in `../research/` con `python ../scripts/sync-research.py`. Le schede contengono URL, prodotti osservati e limiti. Le voci della directory OSM hanno un audit separato per evitare di contare omonimi e menu delivery come sedi fisiche certe. Nessuna attività è stata contattata.
+
+## Creare un menù da un prodotto
+
+In Gestione premi **Aggiungi menù**, scegli il prodotto, seleziona contorni e bevande consentiti, poi componi la foto. Puoi includere solo una Fanta e nessun contorno. La foto della scheda è indipendente dalle scelte del cliente. Il prezzo completo è modificabile; i formati più cari hanno solo il supplemento, proposto dai prezzi già configurati. Applica alla bozza e premi **Salva modifiche**. La nuova voce compare in Menù e mantiene una copia della ricetta originale. In **Foto** puoi cambiare la composizione anche in seguito.
+
+Le bevande e i formati non venduti dal locale non compaiono nell’editor degli abbinamenti. Riattivali nella scheda generale della bevanda; i No specifici e i supplementi dei singoli menù vengono conservati. Nei formati, il campo è il supplemento: base 2,00 € e +0,50 € danno 2,50 € totali. Vedi il [collaudo](../docs/14-verifica-creazione-menu.md).

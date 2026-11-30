@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-11-30",
   "milestones": [
     {
       "id": "M0",
@@ -89,6 +89,46 @@
         "Percorso ordine e editor verificati dopo il rifacimento"
       ],
       "evidence": "docs/06-verifica-grafica.md; webapp/app/globals.css; webapp/app/ui/animated-dialog.tsx; webapp/app/ui/food-icon.tsx; webapp/app/product-flow.tsx; webapp/app/product-editor.tsx. Browser 360/390/768/1440 px, ordine A71764 da 1550 centesimi, TypeScript e 16 test riusciti, build riuscita.",
+      "blocker": ""
+    },
+    {
+      "id": "DES-003",
+      "title": "Riorganizzare il menù cliente con categorie laterali su telefono e desktop",
+      "milestone": "M1",
+      "status": "done",
+      "dependsOn": [
+        "DES-002",
+        "CAT-001"
+      ],
+      "acceptance": [
+        "Menù continuo: categorie laterali su tablet e desktop con scorrimento alla sezione e categoria attiva sincronizzata; senza overflow a 360, 390, 768 e 1440 px",
+        "Telefono con prodotti a piena larghezza e selettore categorie in finestra; ricerca globale di nomi e ingredienti",
+        "Piatti di carne e vegetariani nella stessa sezione con sottogruppi; farinata tra le proposte al forno, prima delle bevande; disponibilità e configurazione rispettate",
+        "Configuratore, aggiunta e modifica carrello, navigazione da tastiera e movimento ridotto verificati",
+        "TypeScript, test, build e verifica del piano con evidenze annotate"
+      ],
+      "evidence": "docs/11-verifica-menu-cliente.md; webapp/app/customer-menu.tsx; webapp/app/customer-menu.css; webapp/lib/customer-menu.ts; webapp/tests/customer-menu.test.mts. Menù continuo con indice sincronizzato su tablet/desktop e selettore a schede su telefono. Piatti di carne e vegetariani riuniti; farinata prima dei piatti e delle bevande. Browser a 360/390/768/1440 px senza overflow; salto a Dolci, aggiornamento a Bevande e auto-scorrimento sidebar verificati. Farinata aggiunta a 350 centesimi e modificata a quantità 2 per 700 centesimi, poi rimossa. Tastiera, ricerca globale e stato vuoto verificati. TypeScript, 57 test e build riusciti; npm run verifica riuscito. Nessuna pubblicazione o modifica dei dati del locale.",
+      "blocker": ""
+    },
+    {
+      "id": "BLD-003",
+      "title": "Rifare il configuratore e consentire abbinamenti facoltativi decisi dal gestore",
+      "milestone": "M1",
+      "status": "done",
+      "dependsOn": [
+        "BLD-002",
+        "CAT-003",
+        "DES-003"
+      ],
+      "acceptance": [
+        "Anteprima coerente per kebab, pizza, piatti e menù, senza tagli di foto o comandi a 360, 390, 768 e 1440 px; succhi e bottiglie interi",
+        "Pulsante Apri rimosso; passaggi, selezioni e footer del configuratore accessibili su telefono e computer",
+        "Pizza Kebap e piatti con insalata, pomodoro, cipolla, cavolo rosso e salse; ricette del gestore conservate nella migrazione",
+        "Gestore abilita o disabilita Consenti menù sullo stesso prodotto, scegliendo contorni, bevande e supplementi; cliente può dire No grazie a entrambi",
+        "Scelta del gestore persistente dopo ricarica; stesso prodotto e prezzo base, supplementi validati sul server e verifica del carrello",
+        "TypeScript, test, build e controllo del piano con evidenze aggiornate; intestazione cliente priva di slogan"
+      ],
+      "evidence": "docs/12-verifica-configuratore.md; webapp/app/product-configurator.css; webapp/app/product-preview.tsx; webapp/lib/product-meal.ts; webapp/tests/product-meal.test.mts. Anteprima comune e raccolta, succhi e bottiglie interi; Apri rimosso e coordinate immagine identiche selezionando gli extra. Viewport 360/390/768/1440 px e comandi verificati. Consenti menù su scheda ed editor, persistito dopo salvataggio e ricarica; Piatto Kebap con Cipolla/Cavolo rosso e doppio No grazie a 1200 centesimi, poi patatine e succo a 1800 centesimi. Riga rimossa e permesso del piatto ripristinato a non consentito. Pizza Prosciutto con soli extra e abbinamenti facoltativi a prezzo base. Catalogo v14 conserva ricette personali. TypeScript, 62 test, build e npm run verifica riusciti.",
       "blocker": ""
     },
     {
@@ -206,7 +246,9 @@
       "title": "Gestire confezioni del locale e scelte fotografiche riutilizzabili",
       "milestone": "M1",
       "status": "doing",
-      "dependsOn": ["CAT-003"],
+      "dependsOn": [
+        "CAT-003"
+      ],
       "acceptance": [
         "Bevande e formati modificabili da foto, Sì/No e prezzo, con dettagli testuali secondari",
         "Confezione patatine persistita per locale e coerente in schede, menù, configuratore e preventivo server",
@@ -214,6 +256,43 @@
         "Ripristino, salvataggio e ricarica, desktop e telefono verificati con evidenza"
       ],
       "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "CAT-005",
+      "title": "Applicare la disponibilità delle bevande anche agli abbinamenti",
+      "milestone": "M1",
+      "status": "done",
+      "dependsOn": [
+        "CAT-003",
+        "BLD-003"
+      ],
+      "acceptance": [
+        "Ayran impostato su No nascosto sia come prodotto singolo sia come bevanda dei menù",
+        "Disponibilità dei formati e scelte per prodotto rispettate senza sovrascrivere configurazioni o prezzi",
+        "Il server rifiuta bevande disattivate anche in carrelli precedenti e menù obbligatori senza bevande disponibili",
+        "Salvataggio, ricarica e riattivazione verificati; TypeScript, test, build e piano con evidenze"
+      ],
+      "evidence": "docs/13-verifica-disponibilita-bevande.md; webapp/lib/drink-availability.ts; webapp/tests/drink-availability.test.mts. Riprodotto Ayran già salvato su No ma proposto come abbinamento. Dopo la correzione, ricerca cliente senza Ayran e zero radio Ayran nel Menù Kebap, anche dopo ricarica; altre 18 famiglie bevanda disponibili. Preferenza dell'utente conservata. Test su riattivazione, formati, prezzi, carrelli precedenti, gruppi obbligatori esauriti e bevande personalizzate. TypeScript, 67 test, build e npm run verifica riusciti.",
+      "blocker": ""
+    },
+    {
+      "id": "CAT-006",
+      "title": "Creare menù da prodotti esistenti con composizione fotografica e supplementi chiari",
+      "milestone": "M1",
+      "status": "done",
+      "dependsOn": [
+        "CAT-005",
+        "BLD-003"
+      ],
+      "acceptance": [
+        "Creazione guidata di una voce Menù distinta copiando un prodotto esistente senza modificarlo",
+        "Scelta indipendente degli abbinamenti consentiti e degli elementi nella foto della scheda",
+        "Bevande non vendute assenti anche nell’editor, con No locali e prezzi conservati",
+        "Supplementi e totale espliciti; bottiglia con sola differenza rispetto al prezzo incluso",
+        "Salvataggio e ricarica, server, desktop e telefono verificati e documentati"
+      ],
+      "evidence": "docs/14-verifica-creazione-menu.md; webapp/lib/meal-builder.ts; webapp/tests/meal-builder.test.mts. Creazione da Pizza di Pollo con soli Fanta 33/50 cl, foto indipendente, salvataggio e ricarica; bottiglia a +50 centesimi e totale 950 nel carrello. Ayran assente anche da Foto e Dettagli dell’editor; prezzo bottiglia distinto dal supplemento. 360/390/768/1440 px verificati. Voce sintetica disattivata, carrello ripulito, nessun ordine. TypeScript, 76 test e build riusciti.",
       "blocker": ""
     },
     {
@@ -518,6 +597,40 @@
         "Esito rispetto all'obiettivo di due prosecuzioni registrato senza presumere conversioni"
       ],
       "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "REC-001",
+      "title": "Recuperare il progetto danneggiato dalle due chat e creare una copia completa verificata",
+      "milestone": "M1",
+      "status": "done",
+      "dependsOn": [
+        "CAT-006"
+      ],
+      "acceptance": [
+        "Incrociare cronologicamente gli interventi delle due chat indicate e conservare gli originali danneggiati",
+        "Ripristinare menù, gestione, disponibilità e composizioni senza perdere i dati locali leggibili",
+        "Conservare e ricollegare i moduli ordini, checkout e cucina rimasti nella cartella; documentare le ricostruzioni necessarie",
+        "Eseguire controlli del prodotto e del piano e verificare l’anteprima",
+        "Creare uno ZIP con file reali, database e manifest verificabile; indicare i file originali non recuperabili"
+      ],
+      "evidence": "docs/18-recupero-progetto.md; cronologia di 110 interventi delle due chat e originali conservati; 89 test di comportamento riusciti (90 esiti runner incluso il file vuoto documentato), TypeScript e build completati, verifiche browser telefono e desktop; recovery/kebab-systems-recuperato-2026-11-30.zip con dipendenze reali, dati locali e manifest SHA-256; recovery/backup-verificato.json registra verifica CRC e SHA-256 di tutti i file.",
+      "blocker": ""
+    },
+    {
+      "id": "DES-007",
+      "title": "Tenere l’avviso ordine sopra il menù e rimuovere la barra carrello sul tablet",
+      "milestone": "M1",
+      "status": "done",
+      "dependsOn": [
+        "REC-001"
+      ],
+      "acceptance": [
+        "Avviso ordine in corso sopra il catalogo, senza sovrapporsi a prodotti e carrello",
+        "Su tablet da 651 a 1199 px nessuna barra arancione inferiore; carrello accessibile nell’intestazione",
+        "Annullati i restanti ritocchi grafici su richiesta del proprietario"
+      ],
+      "evidence": "docs/19-verifica-ritocchi-menu.md; controllo browser a 768 px: barra inferiore nascosta e pulsante carrello in alto visibile; componenti di checkout e cucina confrontati con lo ZIP precedente e ripristinati.",
       "blocker": ""
     }
   ]

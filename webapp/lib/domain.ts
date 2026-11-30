@@ -2,11 +2,42 @@ import { allergens, categories, configuredProduct, defaultSettings, catalogProdu
 import type { AllergenId, Settings } from './catalog.ts';
 import { optionIcons } from './option-config.ts';
 import { resolveFriesGroup } from './menu-editing.ts';
+import { isValidServiceTime, parseServiceMinutes } from './pickup-slots.ts';
 export class DomainError extends Error { status: number; constructor(message: string, status = 400) { super(message); this.status = status; } }
 export type CartLine = { productId: string; quantity: number; selections: Record<string, string[]>; note: string };
 export type OrderLine = CartLine & { name: string; unitPriceCents: number; totalCents: number; choices: string[]; omitted: string[]; allergens: AllergenId[]; mayContain: AllergenId[]; allergensConfirmed: boolean };
 export type OrderStatus = 'received' | 'preparing' | 'ready' | 'collected' | 'rejected';
-export type Order = { id: string; code: string; createdAt: string; status: OrderStatus; paymentStatus: 'unpaid' | 'paid'; totalCents: number; lines: OrderLine[]; customerName: string; pickup: string; rejectionReason?: string; version: number; channel?: 'web' | 'counter' };
+export type PaymentStatus = 'unpaid' | 'paid' | 'refunded';
+/** Customer order. Preparation (`status`) and payment (`paymentStatus`) stay independent. */
+export type Order = {
+  id: string;
+  /** Internal unique demo code, e.g. AFA95D — not shown as the pickup number. */
+  code: string;
+  /** Daily per-venue pickup sequence, shown as #001. */
+  pickupNumber?: number;
+  createdAt: string;
+  status: OrderStatus;
+  paymentStatus: PaymentStatus;
+  /** Timestamps for each preparation step (customer timeline). */
+  statusAt?: Partial<Record<OrderStatus, string>>;
+  totalCents: number;
+  lines: OrderLine[];
+  customerName: string;
+  /** Optional general note for the whole order (not a line note). */
+  customerNote?: string;
+  pickup: string;
+  rejectionReason?: string;
+  version: number;
+  channel?: 'web' | 'counter';
+  /** Line indexes marked ready on the kitchen ticket (synced across stations). */
+  prepDone?: number[];
+  /**
+   * Reserved for later customer features (not implemented in this delivery):
+   * qrPayload, digitalReceiptUrl, reviewScore, loyaltyPointsEarned, pushSubscriptionId.
+   */
+};
+/** Active payment method for the demo. Card/wallet remain future union members. */
+export type PaymentMethod = 'pay_at_pickup';
 function fail(condition: unknown, message: string, status = 400): asserts condition { if (!condition) throw new DomainError(message, status); }
 export function priceLine(settings: Settings, input: CartLine): OrderLine {
   fail(input && typeof input.productId === 'string', 'Prodotto non valido.');
@@ -48,6 +79,19 @@ export function validateSettings(input: Settings): Settings {
   fail(typeof input.name === 'string' && input.name.trim().length > 0 && input.name.length <= 60, 'Inserisci un nome fino a 60 caratteri.');
   fail(typeof input.tagline === 'string' && input.tagline.length <= 120, 'Descrizione del locale troppo lunga.');
   fail(typeof input.acceptingOrders === 'boolean' && [10, 15, 20, 30].includes(input.preparationMinutes), 'Impostazioni servizio non valide.');
+  const scheduledPickupEnabled = input.scheduledPickupEnabled ?? true;
+  const slotMinutes = input.slotMinutes ?? 15;
+  const ordersPerSlot = input.ordersPerSlot ?? 4;
+  const serviceHours = input.serviceHours ?? { open: '11:00', close: '22:30' };
+  fail(typeof scheduledPickupEnabled === 'boolean', 'Preferenza ritiro programmato non valida.');
+  fail(slotMinutes === 10 || slotMinutes === 15, 'Durata fascia non valida.');
+  fail(Number.isInteger(ordersPerSlot) && ordersPerSlot >= 1 && ordersPerSlot <= 20, 'Capacità per fascia non valida.');
+  fail(
+    serviceHours && typeof serviceHours === 'object' &&
+    isValidServiceTime(serviceHours.open) && isValidServiceTime(serviceHours.close) &&
+    parseServiceMinutes(serviceHours.close) - parseServiceMinutes(serviceHours.open) >= slotMinutes,
+    'Orario di servizio non valido.',
+  );
   fail(Array.isArray(input.enabledCategories) && new Set(input.enabledCategories).size === input.enabledCategories.length && input.enabledCategories.every((id) => categories.some((c) => c.id === id)), 'Categorie non valide.');
   fail(input.products && typeof input.products === 'object', 'Prodotti mancanti.');
   fail(input.friesPackaging === undefined || ['box', 'plastic', 'both'].includes(input.friesPackaging), 'Confezione patatine non valida.');
@@ -82,7 +126,8 @@ export function validateSettings(input: Settings): Settings {
         fail(option.enabled === undefined || typeof option.enabled === 'boolean', 'Disponibilità opzione non valida.');
         fail(Array.isArray(option.allergens) && option.allergens.length <= 14 && option.allergens.every((id) => validAllergens.has(id)), 'Allergeni opzione non validi.');
         fail(option.icon === undefined || optionIcons.some(([id]) => id === option.icon), 'Icona opzione non valida.');
-        return { id: option.id, name: option.name.trim(), priceCents: option.priceCents, allergens: [...new Set(option.allergens)], enabled: option.enabled !== false, ...(option.icon ? { icon: option.icon } : {}) };
+        fail(option.photoId === undefined || typeof option.photoId === 'string' && /^[a-z0-9-]{1,80}$/.test(option.photoId), 'Foto opzione non valida.');
+        return { id: option.id, name: option.name.trim(), priceCents: option.priceCents, allergens: [...new Set(option.allergens)], enabled: option.enabled !== false, ...(option.icon ? { icon: option.icon } : {}), ...(option.photoId ? { photoId: option.photoId } : {}) };
       });
       const available = options.filter((option) => option.enabled);
       fail(group.enabled === false || (available.length > 0 && available.length >= group.min), 'Lascia disponibile almeno una scelta per i gruppi attivi e rispetta il minimo.');
@@ -99,10 +144,42 @@ export function validateSettings(input: Settings): Settings {
       minimumPrice += prices.slice(0, count).reduce((sum, price) => sum + price, 0);
     }
     fail(minimumPrice >= 50, `I formati di ${p.name} devono costare almeno 0,50 €.`);
-    clean.products[product.id] = { enabled: p.enabled, name: p.name.trim(), description: p.description, ingredients: p.ingredients, priceCents: p.priceCents, photoId: p.photoId, allergens: p.allergens, mayContain: p.mayContain, allergensConfirmed: p.allergensConfirmed, optionGroups };
+    if (p.menuPhoto !== undefined) {
+      fail(p.menuPhoto && typeof p.menuPhoto === 'object' && !Array.isArray(p.menuPhoto) && Object.keys(p.menuPhoto).every(key => ['side', 'drink'].includes(key)), 'Composizione della foto non valida.');
+      for (const groupId of ['side', 'drink'] as const) {
+        const choice = p.menuPhoto[groupId];
+        fail(choice === null || typeof choice === 'string' && optionGroups.some(group => group.id === groupId && group.options.some(option => option.id === choice)), 'Scelta della foto non valida.');
+      }
+    }
+    if (p.menuPhoto !== undefined) {
+      fail(p.menuPhoto && typeof p.menuPhoto === 'object' && !Array.isArray(p.menuPhoto) && Object.keys(p.menuPhoto).every(key => ['side', 'drink'].includes(key)), 'Composizione della foto non valida.');
+      for (const groupId of ['side', 'drink'] as const) {
+        const choice = p.menuPhoto[groupId];
+        fail(choice === null || typeof choice === 'string' && optionGroups.some(group => group.id === groupId && group.options.some(option => option.id === choice)), 'Scelta della foto non valida.');
+      }
+    }
+    clean.products[product.id] = { enabled: p.enabled, name: p.name.trim(), description: p.description, ingredients: p.ingredients, priceCents: p.priceCents, photoId: p.photoId, allergens: p.allergens, mayContain: p.mayContain, allergensConfirmed: p.allergensConfirmed, optionGroups, ...(p.menuPhoto ? { menuPhoto: { side: p.menuPhoto.side, drink: p.menuPhoto.drink } } : {}) };
   }
-  return { ...clean, friesPackaging: input.friesPackaging ?? 'both', name: input.name.trim(), tagline: input.tagline, acceptingOrders: input.acceptingOrders, preparationMinutes: input.preparationMinutes, enabledCategories: input.enabledCategories };
+  return {
+    ...clean,
+    friesPackaging: input.friesPackaging ?? 'both',
+    name: input.name.trim(),
+    tagline: input.tagline,
+    acceptingOrders: input.acceptingOrders,
+    preparationMinutes: input.preparationMinutes,
+    scheduledPickupEnabled,
+    slotMinutes,
+    ordersPerSlot,
+    serviceHours: { open: serviceHours.open, close: serviceHours.close },
+    enabledCategories: input.enabledCategories,
+  };
 }
 export function nextStatusAllowed(current: OrderStatus, next: OrderStatus) {
-  return ({ received: ['preparing', 'rejected'], preparing: ['ready'], ready: ['collected'], collected: [], rejected: [] } as Record<OrderStatus, OrderStatus[]>)[current]?.includes(next) ?? false;
+  return ({
+    received: ['preparing', 'rejected'],
+    preparing: ['ready', 'received'],
+    ready: ['collected', 'preparing'],
+    collected: [],
+    rejected: [],
+  } as Record<OrderStatus, OrderStatus[]>)[current]?.includes(next) ?? false;
 }

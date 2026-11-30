@@ -1,0 +1,31 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { Check, ChefHat, Clock3, RotateCcw, ShoppingBag, Smartphone, Store, Wallet } from 'lucide-react';
+import type { Order } from '../lib/domain';
+import { channelLabel, kitchenPickupLabel, kitchenTimer, prepProgress, structureLineChoices } from '../lib/kitchen';
+import { formatOrderTime } from '../lib/order-display';
+
+export default function KitchenTicket({ order, busy, compact, onAccept, onReject, onReady, onCollect, onPay, onUndo, onBumpPickup, onToggleLine }: {
+  order: Order; busy: boolean; compact?: boolean;
+  onAccept: () => void; onReject: () => void; onReady: () => void; onCollect: () => void;
+  onPay: () => void; onUndo: () => void; onBumpPickup: (minutes: number) => void; onToggleLine: (index: number) => void;
+}) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => { const timer = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(timer); }, []);
+  const timer = kitchenTimer(order, 5, now);
+  const progress = prepProgress(order);
+  const active = ['received', 'preparing'].includes(order.status);
+  return <article className={`kds-ticket ${timer.tone === 'late' ? 'is-late' : ''} ${compact ? 'compact' : ''}`} aria-label={`Ordine ${kitchenPickupLabel(order)}`}>
+    <header className={`kds-ticket-head tone-${timer.tone}`}><div><strong className="kds-ticket-number">{kitchenPickupLabel(order)}</strong><span className="kds-ticket-channel">{order.channel === 'counter' ? <Store size={14} /> : <Smartphone size={14} />}{channelLabel(order)} · {order.customerName}</span></div><div className="kds-ticket-timer"><em>{timer.label}</em><small>{timer.detail}</small><small>Ritiro {formatOrderTime(order.pickup)}</small></div></header>
+    <div className="kds-ticket-lines">{order.lines.map((line, index) => {
+      const done = order.prepDone?.includes(index) ?? false;
+      return <section className={`kds-line ${done ? 'done' : ''}`} key={index}><div className="kds-line-main"><strong>{line.quantity}× {line.name}</strong>{active && <button type="button" className={`kds-line-check ${done ? 'checked' : ''}`} aria-label={`Pronto ${line.name}`} aria-pressed={done} disabled={busy} onClick={() => onToggleLine(index)}>{done && <Check size={17} />}</button>}</div><ul className="kds-line-meta">{structureLineChoices(line).map((choice, i) => <li key={i} className={`kds-choice-${choice.kind}`}>{choice.value ? <><span>{choice.label}</span>{choice.value}</> : choice.label}</li>)}</ul>{line.note && <p className="kds-line-note">{line.note}</p>}</section>;
+    })}</div>
+    {order.customerNote && <div className="kds-customer-note"><span>Nota per il locale</span><p>{order.customerNote}</p></div>}
+    {active && <div className="kds-progress"><span>{progress.complete} di {progress.total} prodotti pronti</span><div className="kds-progress-bar"><i style={{ width: `${progress.ratio * 100}%` }} /></div></div>}
+    <div className={`kds-payment ${order.paymentStatus}`}><Wallet size={17} /><span>{order.paymentStatus === 'paid' ? 'Pagato · demo' : order.paymentStatus === 'refunded' ? 'Rimborsato · demo' : 'Da pagare al ritiro · demo'}</span>{order.paymentStatus === 'unpaid' && <button className="text-button" disabled={busy} onClick={onPay}>Segna pagato</button>}</div>
+    {!['collected', 'rejected'].includes(order.status) && <div className="kds-pickup-tools"><Clock3 size={16} /><button className="secondary" disabled={busy} onClick={() => onBumpPickup(5)}>+5 min</button><button className="secondary" disabled={busy} onClick={() => onBumpPickup(10)}>+10 min</button>{order.status !== 'received' && <button className="kds-icon-btn" aria-label="Annulla ultimo passaggio" disabled={busy} onClick={onUndo}><RotateCcw size={16} /></button>}</div>}
+    <div className="kds-ticket-actions">{order.status === 'received' && <><button className="secondary" disabled={busy} onClick={onReject}>Rifiuta</button><button className="primary" disabled={busy} onClick={onAccept}><ChefHat size={17} />Accetta e prepara</button></>}{order.status === 'preparing' && <button className="primary full" disabled={busy} onClick={onReady}><Check size={17} />Segna pronto</button>}{order.status === 'ready' && <button className="primary full" disabled={busy} onClick={onCollect}><ShoppingBag size={17} />Consegnato</button>}{order.status === 'rejected' && <p className="error-text">{order.rejectionReason}</p>}</div>
+  </article>;
+}

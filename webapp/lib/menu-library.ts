@@ -12,7 +12,7 @@ const vegetables: OptionGroup = { id: 'vegetables', name: 'Le tue verdure', min:
   { id: 'lettuce', name: 'Insalata', priceCents: 0, allergens: [], icon: 'lettuce' },
   { id: 'tomato', name: 'Pomodoro', priceCents: 0, allergens: [], icon: 'tomato' },
   { id: 'onion', name: 'Cipolla', priceCents: 0, allergens: [], icon: 'onion' },
-  { id: 'cabbage', name: 'Cavolo', priceCents: 0, allergens: [], icon: 'lettuce' },
+  { id: 'cabbage', name: 'Cavolo rosso', priceCents: 0, allergens: [], icon: 'lettuce' },
   { id: 'cucumber', name: 'Cetriolo', priceCents: 0, allergens: [], icon: 'cucumber' },
 ] };
 const grilledVegetables: OptionGroup = { id: 'vegetables', name: 'Verdure grigliate', min: 0, max: 3, defaults: ['zucchini', 'eggplant', 'pepper'], options: [
@@ -25,6 +25,9 @@ const sauces: OptionGroup = { id: 'sauces', name: 'Le salse', min: 0, max: 2, de
   { id: 'hot', name: 'Salsa piccante', priceCents: 0, allergens: [], icon: 'hot' },
   { id: 'mayo', name: 'Maionese', priceCents: 0, allergens: ['eggs'], icon: 'eggs' },
 ] };
+const pizzaKebabVegetables: OptionGroup = { ...structuredClone(vegetables), name: 'Verdure fresche', defaults: [], max: 4, options: vegetables.options.filter(option => ['lettuce', 'tomato', 'onion', 'cabbage'].includes(option.id)) };
+const plateVegetables: OptionGroup = { ...structuredClone(vegetables), name: 'Verdure del piatto', defaults: [] };
+const pizzaKebabSauces: OptionGroup = { ...structuredClone(sauces), defaults: [], options: sauces.options.map(option => option.id === 'yogurt' ? { ...option, name: 'Salsa bianca' } : option) };
 const extras: OptionGroup = { id: 'extras', name: 'Qualcosa in più?', min: 0, max: 3, defaults: [], options: [
   { id: 'cheese', name: 'Formaggio', priceCents: 50, allergens: ['milk'], icon: 'cheese' },
   { id: 'double-meat', name: 'Doppia carne', priceCents: 200, allergens: [], icon: 'mixed' },
@@ -128,7 +131,7 @@ function menuDrink(beerCents: number): OptionGroup {
 
 type Spec = {
   id: string; categoryId: string; name: string; ingredients: string; priceCents: number; photoId: string; allergens: AllergenId[];
-  bread?: boolean; format?: OptionGroup; meat?: 'choice' | OptionGroup; vegetables?: OptionGroup | false; sauces?: boolean;
+  bread?: boolean; format?: OptionGroup; meat?: 'choice' | OptionGroup; vegetables?: OptionGroup | false; sauces?: boolean | OptionGroup;
   extras?: OptionGroup | false; menuBeer?: number; withMeal?: boolean;
 };
 
@@ -139,7 +142,7 @@ function item(spec: Spec): Product {
   if (spec.meat === 'choice') groups.push(structuredClone(meat));
   else if (spec.meat) groups.push(structuredClone(spec.meat));
   if (spec.vegetables) groups.push(structuredClone(spec.vegetables));
-  if (spec.sauces) groups.push(structuredClone(sauces));
+  if (spec.sauces) groups.push(structuredClone(spec.sauces === true ? sauces : spec.sauces));
   if (spec.extras) groups.push(structuredClone(spec.extras));
   if (spec.menuBeer !== undefined) {
     groups.push(includedFries());
@@ -210,22 +213,23 @@ const pides: Array<[string, string, string, number, AllergenId[]]> = [
 function oven(categoryId: string, rows: Array<[string, string, string, number, AllergenId[], string?]>, photoId: string): Spec[] {
   return rows.map(([id, name, ingredients, priceCents, allergens, dedicatedPhoto]) => ({
     id, categoryId, name, ingredients, priceCents, photoId: dedicatedPhoto ?? photoId, allergens, extras: pizzaExtras, withMeal: true,
+    ...(id === 'pizza-kebab' ? { vegetables: pizzaKebabVegetables, sauces: pizzaKebabSauces } : {}),
   }));
 }
 
 export function buildMenuLibrary(): { products: Product[]; starterIds: string[] } {
   const sandwiches: Spec[] = [
-    house({ id: 'wrap-classic', name: 'Kebap', ingredients: `Carne kebab, ${salad}. In piadina arrotolata o nel panino.`, priceCents: 500, photoId: 'kebab-wrap', allergens: ['gluten'], bread: true, meat: 'choice' }),
+    house({ id: 'wrap-classic', name: 'Kebap', ingredients: `Carne kebab, ${salad}.`, priceCents: 500, photoId: 'kebab-wrap', allergens: ['gluten'], bread: true, meat: 'choice' }),
     house({ id: 'kebab-mozzarella', name: 'Kebap Mozzarella', ingredients: `Carne kebab, mozzarella, ${salad}.`, priceCents: 600, photoId: 'kebab-wrap', allergens: ['gluten', 'milk'], bread: true, meat: 'choice', extras: extrasWith({ mozzarella: true }) }),
     house({ id: 'kebab-max', name: 'Kebap Max', ingredients: `Carne kebab in più, ${salad}.`, priceCents: 700, photoId: 'kebab-wrap', allergens: ['gluten'], bread: true, meat: 'choice', extras: extrasWith({ extraMeat: true }) }),
     house({ id: 'kebab-mixed', name: 'Kebap Misto', ingredients: `Carne kebab, falafel, ${salad}.`, priceCents: 600, photoId: 'kebab-wrap', allergens: ['gluten'], bread: true, meat: fixed('meat', 'Ripieno', 'kebab-falafel', 'Kebap e falafel', 'kebab') }),
     house({ id: 'sandwich-veal', name: 'Panino Vitello', ingredients: `Spiedini di vitello, ${salad}.`, priceCents: 600, photoId: 'kebab-sandwich', allergens: ['gluten', 'sesame'], meat: fixed('meat', 'Carne', 'veal-skewer', 'Spiedini di vitello', 'veal') }),
     house({ id: 'cheeseburger', name: 'Cheeseburger', ingredients: `Hamburger, formaggio, ${salad}.`, priceCents: 500, photoId: 'burger', allergens: ['gluten', 'sesame', 'milk'], meat: fixed('meat', 'Carne', 'patty', 'Hamburger', 'mixed'), extras: extrasWith({ mozzarella: true }) }),
-    house({ id: 'falafel-wrap', name: 'Panino Falafel', ingredients: `Falafel, ${salad}. In piadina arrotolata o nel panino.`, priceCents: 500, photoId: 'falafel-wrap', allergens: ['gluten'], bread: true, meat: fixed('meat', 'Ripieno', 'falafel', 'Falafel', 'kebab') }),
+    house({ id: 'falafel-wrap', name: 'Falafel', ingredients: `Falafel, ${salad}.`, priceCents: 500, photoId: 'falafel-wrap', allergens: ['gluten'], bread: true, meat: fixed('meat', 'Ripieno', 'falafel', 'Falafel', 'kebab') }),
     house({ id: 'sandwich-kofte', name: 'Panino Köfte', ingredients: `Köfte, ${salad}.`, priceCents: 600, photoId: 'kebab-sandwich', allergens: ['gluten', 'sesame'], meat: fixed('meat', 'Carne', 'kofte', 'Köfte', 'mixed') }),
     house({ id: 'sandwich-chicken', name: 'Panino Pollo', ingredients: `Spiedini di pollo, ${salad}.`, priceCents: 600, photoId: 'kebab-sandwich', allergens: ['gluten', 'sesame'], meat: fixed('meat', 'Carne', 'chicken-skewer', 'Spiedini di pollo', 'chicken') }),
     house({ id: 'sandwich-lamb', name: 'Panino Agnello', ingredients: `Spiedini di agnello, ${salad}.`, priceCents: 600, photoId: 'kebab-sandwich', allergens: ['gluten', 'sesame'], meat: fixed('meat', 'Carne', 'lamb-skewer', 'Spiedini di agnello', 'veal') }),
-    house({ id: 'wurstel', name: 'Würstel', ingredients: `Würstel, ${salad}. In piadina arrotolata o nel panino.`, priceCents: 500, photoId: 'kebab-wrap', allergens: ['gluten'], bread: true, meat: fixed('meat', 'Ripieno', 'wurstel', 'Würstel', 'mixed') }),
+    house({ id: 'wurstel', name: 'Würstel', ingredients: `Würstel, ${salad}.`, priceCents: 500, photoId: 'kebab-wrap', allergens: ['gluten'], bread: true, meat: fixed('meat', 'Ripieno', 'wurstel', 'Würstel', 'mixed') }),
     house({ id: 'sandwich-tuna', name: 'Panino Tonno', ingredients: `Tonno, ${salad}.`, priceCents: 500, photoId: 'kebab-sandwich', allergens: ['gluten', 'sesame', 'fish'], meat: fixed('meat', 'Ripieno', 'tuna', 'Tonno', 'mixed', ['fish']) }),
     house({ id: 'sandwich-cutlet', name: 'Panino Cotoletta', ingredients: `Cotoletta, ${salad}.`, priceCents: 500, photoId: 'kebab-sandwich', allergens: ['gluten', 'sesame', 'eggs'], meat: fixed('meat', 'Ripieno', 'cutlet', 'Cotoletta', 'chicken', ['gluten', 'eggs']) }),
     house({ id: 'hamburger', name: 'Hamburger', ingredients: `Hamburger, ${salad}.`, priceCents: 500, photoId: 'burger', allergens: ['gluten', 'sesame'], meat: fixed('meat', 'Carne', 'patty', 'Hamburger', 'mixed') }),
@@ -246,7 +250,7 @@ export function buildMenuLibrary(): { products: Product[]; starterIds: string[] 
   });
   const pizzaMenus: Spec[] = [
     { id: 'menu-pizza-margherita', categoryId: 'menus', name: 'Menù Pizza Margherita', ingredients: 'Pizza margherita, patatine fritte e lattina da 33 cl. Con la birra, 10 €.', priceCents: 800, photoId: 'pizza-margherita', allergens: ['gluten', 'milk'], menuBeer: 200 },
-    { id: 'menu-pizza-kebab', categoryId: 'menus', name: 'Menù Pizza Kebap', ingredients: 'Pizza kebap, patatine fritte e lattina da 33 cl.', priceCents: 1200, photoId: 'pizza-kebab', allergens: ['gluten', 'milk'], menuBeer: 200 },
+    { id: 'menu-pizza-kebab', categoryId: 'menus', name: 'Menù Pizza Kebap', ingredients: 'Pizza kebap, patatine fritte e lattina da 33 cl.', priceCents: 1200, photoId: 'pizza-kebab', allergens: ['gluten', 'milk'], vegetables: pizzaKebabVegetables, sauces: pizzaKebabSauces, menuBeer: 200 },
   ];
   const grill: Spec[] = ([
     ['grill-mixed', 'Grigliata Mista', 'Selezione di carni alla griglia.', 1400],
@@ -260,7 +264,7 @@ export function buildMenuLibrary(): { products: Product[]; starterIds: string[] 
     ['grill-wings', 'Alette di Pollo', 'Alette di pollo alla griglia.', 1000],
     ['grill-lamb-skewers', 'Spiedini di Agnello', 'Spiedini di agnello alla griglia.', 1200],
     ['grill-lamb-chops', 'Costolette di Agnello', 'Costolette di agnello alla griglia.', 1400],
-  ] as Array<[string, string, string, number]>).map(([id, name, ingredients, priceCents]) => ({ id, categoryId: 'plates', name, ingredients, priceCents, photoId: 'kebab-plate-grill', allergens: [] as AllergenId[], sauces: true }));
+  ] as Array<[string, string, string, number]>).map(([id, name, ingredients, priceCents]) => ({ id, categoryId: 'plates', name, ingredients, priceCents, photoId: 'kebab-plate-grill', allergens: [] as AllergenId[], vegetables: plateVegetables, sauces: true }));
   const tacos: Spec[] = [
     ['tacos-kebab', 'Tacos Kebap', 'Tacos con carne kebab, patatine e bibita.'],
     ['tacos-falafel', 'Tacos Falafel', 'Tacos con falafel, patatine e bibita.'],

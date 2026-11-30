@@ -100,7 +100,7 @@ async function checkLinks(directory = root) {
   let checked = 0;
   const entries = await readdir(directory, { withFileTypes: true });
   for (const entry of entries) {
-    if (entry.name.startsWith('.') || ['node_modules', 'locali-reali', 'webapp', 'asset-staging'].includes(entry.name)) continue;
+    if (entry.name.startsWith('.') || ['node_modules', 'locali-reali', 'webapp', 'asset-staging', 'recovery'].includes(entry.name)) continue;
     const filename = path.join(directory, entry.name);
     if (entry.isDirectory()) checked += await checkLinks(filename);
     if (!entry.isFile() || !entry.name.endsWith('.md')) continue;

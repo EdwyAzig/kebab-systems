@@ -14,6 +14,12 @@ Il catalogo versione 5 parte dal menu di una kebabberia classica. Il catalogo ve
 
 ## Moduli
 
+`meal-builder.ts` ricava gli abbinamenti venduti dal catalogo del locale e prepara una nuova scheda personalizzata in Menù. Copia la ricetta di partenza e converte i prezzi degli abbinamenti in supplementi rispetto alla scelta meno cara. La persistenza usa il consueto salvataggio autenticato delle impostazioni. `menuPhoto` conserva gli identificatori di contorno e bevanda da mostrare sulla scheda (oppure null), validati sul server contro le opzioni del prodotto. `menuPhotoSelections` si usa solo nella presentazione del catalogo e non cambia preselezioni o prezzi. Le opzioni possono conservare un `photoId` validato per mantenere la fotografia della bevanda del locale. `restaurantDrinkAvailable` è condiviso dal risolutore cliente/server e dall'editor: nasconde i prodotti non venduti senza riscrivere le scelte memorizzate o impedirne la riattivazione nella scheda bevanda.
+
+`resolveDrinkAvailability` collega gli identificatori delle opzioni bevanda alla relativa scheda del catalogo e ai suoi formati. `configuredProduct` combina disponibilità della bevanda e della scelta specifica prima di costruire configuratore, anteprime e preventivo. La risoluzione non modifica i dati memorizzati. I gruppi obbligatori privi di scelte rendono il prodotto non ordinabile; i gruppi facoltativi vuoti vengono omessi. `priceLine` usa la stessa risoluzione sul server e respinge selezioni non più disponibili.
+
+La possibilità di aggiungere un menù al prodotto singolo usa i gruppi `side` e `drink` del prodotto, con minimo zero, massimo uno e preselezioni vuote. Disabilitare l'offerta spegne i gruppi conservando scelte e prezzi. Nessun nuovo prodotto o collegamento duplicato: `configuredProduct` filtra i gruppi spenti e `priceLine` respinge selezioni estranee o disabilitate sul server. Il gestore configura la stessa bozza e salva tramite le API autenticate esistenti. Il catalogo 14 integra verdure e salse solo dove la ricetta precedente corrisponde ancora al modello, senza sovrascrivere gruppi personalizzati.
+
 | Modulo | Responsabilità |
 | --- | --- |
 | Identità del locale | Nome, logo, tema, contatti e dominio |

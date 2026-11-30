@@ -35,11 +35,18 @@
   },
   "include": [
     "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    "cloudflare-env.d.ts",
+    "app/**/*.ts",
+    "app/**/*.tsx",
+    "components/**/*.tsx",
+    "hooks/**/*.ts",
+    "db/**/*.ts",
+    "lib/**/*.ts",
+    "lib/**/*.mts",
+    "worker/**/*.ts",
+    "tests/**/*.mts",
+    "scripts/vite/**/*.ts",
+    "*.config.ts"
   ],
   "exclude": [
     "node_modules",
@@ -49,6 +56,14 @@
     ".wrangler",
     ".sites-runtime",
     "outputs",
-    "work"
+    "work",
+    "lib-partial",
+    "scripts/vite-damaged",
+    "scripts/connector-preview-damaged",
+    ".wrangler-bad-disk",
+    "node_modules-installazione-incompleta",
+    "node_modules-pre-recupero",
+    "node_modules-copia-parziale",
+    "node_modules-*"
   ]
 }

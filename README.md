@@ -4,11 +4,17 @@ Costruiamo un servizio di ordinazione diretta per piccoli locali: sito con il ma
 
 ## Stato attuale
 
-Al 25 novembre 2026 è disponibile la [web app dimostrativa](webapp/README.md): menu per categorie, configuratore visivo, carrello, ordini al banco e online, cucina e gestione di prodotti, opzioni, allergeni e foto. Gli ordini e le impostazioni usano D1; le fotografie caricate usano R2. Il selettore delle tre viste simula i ruoli all'interno dello spazio privato del proprietario. Non ci sono pagamenti reali né locali attivati. La distribuzione online non è stata eseguita.
+Il 30 novembre 2026 il progetto è stato recuperato dalle due chat locali e dai file rimasti leggibili. Il [registro di recupero](docs/18-recupero-progetto.md) distingue i sorgenti ritrovati dalle ricostruzioni necessarie e descrive lo ZIP completo da conservare.
+
+Al 28 novembre 2026 è disponibile la [web app dimostrativa](webapp/README.md): menù continuo con categorie sincronizzate, configuratore visivo, carrello, ordini al banco e online, cucina e gestione di prodotti, opzioni, allergeni e foto. Gli ordini e le impostazioni usano D1; le fotografie caricate usano R2. Il selettore delle tre viste simula i ruoli all'interno dello spazio privato del proprietario. Non ci sono pagamenti reali né locali attivati. La distribuzione online non è stata eseguita.
+
+Il menù cliente ha un indice laterale su tablet e computer e un selettore categorie dedicato sul telefono. Piatti di carne e vegetariani condividono la sezione Piatti; farinata e focacce precedono piatti, dolci e bevande. Risultati e controlli sono nel [collaudo del menù cliente](docs/11-verifica-menu-cliente.md).
 
 La grafica è stata rifatta con icone SVG, dialoghi animati, editor a schede e layout responsive. Le verifiche sono riportate nel [registro grafico](docs/06-verifica-grafica.md). La ricerca contiene 59 schede di fonti menu e 578 prodotti osservati, con un audit distinto delle 77 voci della directory: non è un censimento ufficiale dei locali aperti.
 
 ## Da dove partire
+
+La Gestione comprende **Aggiungi menù**: crea una proposta da un prodotto esistente, scegli gli abbinamenti venduti dal locale, i supplementi e la composizione della foto. Percorso, salvataggio e controlli sono documentati nel [collaudo della creazione menù](docs/14-verifica-creazione-menu.md).
 
 1. Leggere [prodotto e perimetro](docs/01-prodotto.md).
 2. Consultare [stile e schermate](docs/02-design.md), insieme al [mockup originale](assets/references/istanbul-kebab-concept.png).

@@ -154,13 +154,13 @@ test('il menu base è quello di una kebabberia, senza varianti generate', () => 
   assert.equal(products.find((p) => p.id === 'pizza-americana')?.photoId, 'pizza-americana');
   assert.equal(products.find((p) => p.id === 'pizza-tuna')?.name, 'Pizza Tonno e Cipolla');
   assert.equal(products.find((p) => p.id === 'falafel-wrap')?.photoId, 'falafel-wrap');
-  assert.equal(products.find((p) => p.id === 'falafel-wrap')?.name, 'Panino Falafel');
+  assert.equal(products.find((p) => p.id === 'falafel-wrap')?.name, 'Falafel');
   assert.equal(products.find((p) => p.id === 'kebab-mixed')?.name, 'Kebap Misto');
   assert.equal(products.find((p) => p.id === 'farinata')?.photoId, 'farinata');
   assert.equal(products.some((p) => p.name.includes('Tradizionale')), false);
   assert.equal(new Set(products.map((p) => p.id)).size, products.length);
   const settings = defaultSettings();
-  assert.equal(settings.catalogVersion, 12);
+  assert.equal(settings.catalogVersion, 15);
   assert.equal(products.find((p) => p.id === 'baklava')?.photoId, 'baklava');
   assert.equal(products.find((p) => p.id === 'sobiyet')?.photoId, 'sobiyet');
   assert.equal(products.find((p) => p.id === 'kunefe')?.photoId, 'kunefe');
@@ -252,7 +252,7 @@ test('un catalogo ancora originale diventa il menu classico e una scheda rinomin
   stored.products['wrap-classic'].priceCents = 600;
   stored.products['kebab-piadina-traditional'] = structuredClone(stored.products['wrap-classic']);
   const merged = mergeStoredSettings(stored);
-  assert.equal(merged.catalogVersion, 12);
+  assert.equal(merged.catalogVersion, 15);
   assert.equal(merged.products['wrap-classic'].name, 'Kebap');
   assert.equal(merged.products['wrap-classic'].priceCents, 500);
   assert.equal(merged.products['kebab-piadina-traditional'], undefined);
@@ -270,7 +270,7 @@ test('il catalogo 8 sostituisce le foto generiche senza toccare gli upload', () 
   stored.products['pizza-marinara'].photoId = 'upload-11111111-1111-1111-1111-111111111111';
   stored.products['pizza-tuna'].name = 'Pizza Tonno';
   const merged = mergeStoredSettings(stored);
-  assert.equal(merged.catalogVersion, 12);
+  assert.equal(merged.catalogVersion, 15);
   assert.equal(merged.products['pizza-salsiccia'].photoId, 'pizza-salsiccia');
   assert.equal(merged.products['pizza-wurstel'].photoId, 'pizza-wurstel');
   assert.equal(merged.products['falafel-wrap'].photoId, 'falafel-wrap');
@@ -289,7 +289,7 @@ test('il catalogo 9 assegna le foto di bibite, succo e patatine già disponibili
   delete stored.products['fries-medium'];
   delete stored.products['fries-large'];
   const merged = mergeStoredSettings(stored);
-  assert.equal(merged.catalogVersion, 12);
+  assert.equal(merged.catalogVersion, 15);
   assert.equal(merged.products['fanta'].photoId, 'fanta');
   assert.equal(merged.products['sprite'].photoId, 'sprite');
   assert.equal(merged.products['orange-juice'].photoId, 'orange-juice');
@@ -305,7 +305,7 @@ test('il catalogo 10 assegna natural-water e sparkling-water', () => {
   stored.products['water'].photoId = 'water';
   stored.products['sparkling-water'].photoId = 'water';
   const merged = mergeStoredSettings(stored);
-  assert.equal(merged.catalogVersion, 12);
+  assert.equal(merged.catalogVersion, 15);
   assert.equal(merged.products['water'].photoId, 'natural-water');
   assert.equal(merged.products['sparkling-water'].photoId, 'sparkling-water');
 });
@@ -316,21 +316,21 @@ test('il catalogo 11 assegna le foto dedicate dei dolci', () => {
   stored.products['kunefe'].photoId = 'baklava';
   stored.products['kadayif'].photoId = 'baklava';
   const merged = mergeStoredSettings(stored);
-  assert.equal(merged.catalogVersion, 12);
+  assert.equal(merged.catalogVersion, 15);
   assert.equal(merged.products['baklava'].photoId, 'baklava');
   assert.equal(merged.products['sobiyet'].photoId, 'sobiyet');
   assert.equal(merged.products['kunefe'].photoId, 'kunefe');
   assert.equal(merged.products['kadayif'].photoId, 'kadayif');
 });
 test('il catalogo 12 chiarisce panino falafel e kebap misto senza toccare i nomi personalizzati', () => {
-  assert.equal(categories.find((category) => category.id === 'plates')?.name, 'Piatti alla griglia');
+  assert.equal(categories.find((category) => category.id === 'plates')?.name, 'Piatti');
   const stored = defaultSettings();
   stored.catalogVersion = 11;
   stored.products['falafel-wrap'].name = 'Falafel';
   stored.products['kebab-mixed'].name = 'Misto';
   const merged = mergeStoredSettings(stored);
-  assert.equal(merged.catalogVersion, 12);
-  assert.equal(merged.products['falafel-wrap'].name, 'Panino Falafel');
+  assert.equal(merged.catalogVersion, 15);
+  assert.equal(merged.products['falafel-wrap'].name, 'Falafel');
   assert.equal(merged.products['kebab-mixed'].name, 'Kebap Misto');
   stored.products['falafel-wrap'].name = 'Falafel della casa';
   const kept = mergeStoredSettings(stored);

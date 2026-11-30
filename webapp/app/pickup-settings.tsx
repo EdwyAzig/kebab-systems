@@ -1,0 +1,7 @@
+'use client';
+
+import type { Settings } from '../lib/catalog';
+
+export default function PickupSettings({ value, onChange }: { value: Settings; onChange: (value: Settings) => void }) {
+  return <section className="settings-card"><h2>Ritiro programmato</h2><label className="switch-row"><span><strong>Consenti di scegliere un orario</strong><small>Le fasce rispettano tempi di preparazione e capacità del locale.</small></span><input type="checkbox" role="switch" checked={value.scheduledPickupEnabled} onChange={event => onChange({ ...value, scheduledPickupEnabled: event.target.checked })} /></label>{value.scheduledPickupEnabled && <><label className="field">Durata delle fasce<select value={value.slotMinutes} onChange={event => onChange({ ...value, slotMinutes: Number(event.target.value) as 10 | 15 })}><option value={10}>10 minuti</option><option value={15}>15 minuti</option></select></label><label className="field">Ordini per fascia<input type="number" min={1} max={20} value={value.ordersPerSlot} onChange={event => onChange({ ...value, ordersPerSlot: Number(event.target.value) })} /></label><label className="field">Inizio servizio<input type="time" value={value.serviceHours.open} onChange={event => onChange({ ...value, serviceHours: { ...value.serviceHours, open: event.target.value } })} /></label><label className="field">Fine servizio<input type="time" value={value.serviceHours.close} onChange={event => onChange({ ...value, serviceHours: { ...value.serviceHours, close: event.target.value } })} /></label></>}</section>;
+}

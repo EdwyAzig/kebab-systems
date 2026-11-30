@@ -12,7 +12,6 @@ import { initialSelections, isFixedGroup, groupChoiceHint } from '../lib/option-
 import { drinkFormatPhotoId, optionThumb, productPhotoSrc } from '../lib/kebab-preview';
 import { productPreview } from '../lib/product-preview';
 import { drinkShelves, drinkSizeLabel } from '../lib/drink-shelves';
-import KebabPreview from './kebab-preview';
 import ProductBoard from './product-preview';
 
 type FlowProduct = Product & { available: boolean; mayContain: string[]; allergensConfirmed: boolean };
@@ -31,8 +30,8 @@ export default function ProductFlow({ product, settings, initial, onClose, onAdd
   const choosingBread = sizeGroups.some((group) => group.options.some((option) => option.id === 'wrap' || option.id === 'sandwich'));
   const steps = [
     ...(sizeGroups.length ? [{ id: 'size', label: choosingBread ? 'Pane' : 'Formato', title: choosingBread ? 'Arrotolato o panino.' : 'Scegli la tua misura.', groups: sizeGroups }] : []),
-    ...(ingredientGroups.length ? [{ id: 'ingredients', label: 'Ingredienti', title: 'Come piace a te.', groups: ingredientGroups }] : []),
-    ...(mealGroups.length ? [{ id: 'meal', label: mealGroups.some((group) => group.min > 0) ? 'Menù' : 'Il menu', title: mealGroups.some((group) => group.id === 'drink' && group.min > 0) ? 'Patatine comprese. Scegli la bibita.' : 'Ci mettiamo qualcosa?', groups: mealGroups }] : []),
+    ...(ingredientGroups.length ? [{ id: 'ingredients', label: 'Ingredienti', title: 'Personalizza la ricetta', groups: ingredientGroups }] : []),
+    ...(mealGroups.length ? [{ id: 'meal', label: 'Abbinamenti', title: mealGroups.some((group) => group.id === 'drink' && group.min > 0) ? 'La bevanda del tuo menù' : 'Contorno e bevanda', groups: mealGroups }] : []),
   ];
   if (!steps.length) steps.push({ id: 'simple', label: 'La tua scelta', title: 'Pronto da aggiungere.', groups: [] });
   const current = steps[Math.min(step, steps.length - 1)];
@@ -52,15 +51,15 @@ export default function ProductFlow({ product, settings, initial, onClose, onAdd
   const preview = productPreview(product, line.selections);
   const photoId = preview.photoId;
   const selectedCount = Object.values(line.selections).flat().length;
-  const shape = preview.shape;
+
   const isPizza = preview.isPizza;
 
-  return <AnimatedDialog titleId="product-flow-name" onClose={onClose} className={`product-flow ${shape ? 'kebab-builder' : 'composition-builder'}`}>
+  return <AnimatedDialog titleId="product-flow-name" onClose={onClose} className="product-flow product-configurator">
     {(close) => <div className="flow-shell">
       <aside className={`flow-visual${isPizza ? ' is-pizza' : ''}`}>
-        {shape ? <KebabPreview shape={shape} groups={product.optionGroups} selections={line.selections} /> : <ProductBoard product={product} selections={line.selections} details />}
+        <ProductBoard product={product} selections={line.selections} details />
         <button className="flow-close icon-button" aria-label="Chiudi prodotto" onClick={close}><X size={20} /></button>
-        {!shape && <span className="flow-photo-label"><ImageIcon size={12} />{photoId.startsWith('upload-') ? 'Foto del locale' : 'Foto illustrativa'}</span>}
+        <span className="flow-photo-label"><ImageIcon size={12} />{photoId.startsWith('upload-') ? 'Foto del locale' : 'Foto illustrativa'}</span>
         <div className="flow-product-name"><span className="flow-product-category">{isPizza ? 'APPENA SFORNATA' : 'LA TUA SCELTA'}</span><h1 id="product-flow-name">{product.name}</h1><div className="flow-image-price"><span>Da personalizzare</span><strong>{euro(product.priceCents)}</strong></div></div>
       </aside>
       <div className="flow-panel">
@@ -70,7 +69,7 @@ export default function ProductFlow({ product, settings, initial, onClose, onAdd
           </button>)}
         </nav>
         <div className="flow-scroll" key={current.id} data-direction={direction}>
-          <header className="flow-step-heading"><div><span className="flow-step-caption">{step + 1} di {steps.length}{shape ? ' · Kebab builder' : ''}</span><h2>{current.title}</h2>{shape && <><p className="builder-product-caption">{product.name}</p><p className="builder-step-hint">Scegli qui. Guardalo prendere forma accanto.</p></>}</div>{step > 0 && <button className="icon-button back-step" aria-label="Passaggio precedente" onClick={() => goTo(step - 1)}><ChevronLeft size={19} /></button>}</header>
+          <header className="flow-step-heading"><div><span className="flow-step-caption">{step + 1} di {steps.length}</span><h2>{current.title}</h2></div>{step > 0 && <button className="icon-button back-step" aria-label="Passaggio precedente" onClick={() => goTo(step - 1)}><ChevronLeft size={19} /></button>}</header>
           {step === 0 && fixedGroups.length > 0 && <div className="fixed-recipe" aria-label="Incluso nella ricetta">{fixedGroups.map((group) => { const option = group.options.find((item) => item.enabled !== false)!; return <span key={group.id}><FoodIcon id={option.icon ?? option.id} size={24} /><strong>{option.name}</strong>{option.priceCents !== 0 && <small>{option.priceCents > 0 ? '+' : ''}{euro(option.priceCents)}</small>}<Check size={14} /></span>; })}</div>}
           {current.groups.map((group) => <fieldset className={`visual-group group-${group.id}`} key={group.id}>
             <legend>{group.name}<small>{groupChoiceHint(group)}</small></legend>

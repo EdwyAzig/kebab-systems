@@ -1,0 +1,90 @@
+.product-flow.product-configurator{width:min(1160px,calc(100vw - 48px));height:min(820px,calc(100dvh - 48px));max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:28px;overflow:hidden}
+.product-configurator .flow-shell{display:grid;grid-template-columns:46% 54%;width:100%;height:100%;min-height:0;max-height:none;overflow:hidden}
+.product-configurator .flow-visual{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;overflow:hidden;background:linear-gradient(155deg,#fbfaf8,#f1efea);color:var(--text);border-right:1px solid #e8e6e2}
+.product-configurator .flow-visual:after,.product-configurator .flow-visual:before{display:none}
+.product-configurator .flow-product-name{position:relative;inset:auto;order:-1;flex-shrink:0;margin:0;padding:24px 24px 8px 76px;color:var(--text)}
+.product-configurator .flow-product-name h1{font-size:1.5rem;font-weight:750;line-height:1.25;letter-spacing:-.035em;max-width:100%;overflow-wrap:anywhere;color:var(--text)}
+.product-configurator .flow-product-category,.product-configurator .flow-image-price{display:none}
+.product-configurator .flow-visual>.product-composition{flex:1;height:auto;min-height:0;max-width:100%}
+.product-configurator .flow-visual .composition-scene{height:100%;max-height:620px;padding:4%}
+.product-configurator .flow-photo-label{position:static;align-self:center;flex-shrink:0;order:2;font-size:.75rem;color:#77736e;background:transparent;padding:0;margin:10px 12px 20px;display:flex;align-items:center;gap:5px}
+.product-configurator .flow-close{position:absolute;left:20px;top:20px;z-index:5;width:40px;height:40px;background:#fff;border:1px solid #e0e3e6;color:#646b72;box-shadow:0 4px 12px #20263608}
+.product-configurator .flow-panel{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;overflow:hidden;background:white}
+.product-configurator .flow-progress{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px 22px;border-bottom:1px solid var(--line);flex-shrink:0;min-height:76px}
+.product-configurator .flow-progress>button{min-width:0;display:flex;align-items:center;gap:8px;font-size:.875rem;min-height:44px}
+.product-configurator .step-symbol{width:38px;height:38px;border-radius:12px}
+.product-configurator .flow-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;padding:26px 28px;scrollbar-width:thin}
+.product-configurator .flow-step-heading{margin-bottom:24px;gap:10px}
+.product-configurator .flow-step-caption{font-size:.75rem;letter-spacing:.1em;color:#a87858}
+.product-configurator .flow-step-heading h2{font-size:1.65rem;line-height:1.2;margin-top:8px;letter-spacing:-.035em}
+.product-configurator .visual-group{margin-bottom:26px}
+.product-configurator .visual-group legend{font-size:1rem;line-height:1.4;margin-bottom:12px;display:flex;align-items:baseline;justify-content:space-between;width:100%;gap:8px}
+.product-configurator .visual-group legend small{font-size:.75rem;line-height:1.4;white-space:nowrap;color:#828b98}
+.product-configurator .visual-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.product-configurator .size-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+.product-configurator .visual-option{min-height:112px;padding:16px 8px 12px;gap:6px;border-radius:17px}
+.product-configurator .size-options .visual-option{min-height:174px;gap:10px;justify-content:center}
+.product-configurator .size-options .option-art{height:68px}
+.product-configurator .visual-option>strong{font-size:.875rem;line-height:1.3;overflow-wrap:anywhere}
+.product-configurator .visual-option>small{font-size:.75rem}
+.product-flow.product-configurator .visual-option .option-art.option-thumb{position:relative;width:100%;height:98px;min-height:0;background:transparent;border-radius:0;display:block;overflow:hidden}
+.product-flow.product-configurator .visual-option .option-art.option-thumb>img{position:absolute;inset:0;display:block;width:100%;height:100%;max-height:100%;max-width:100%;min-height:0;min-width:0;object-fit:contain}
+.product-flow.product-configurator .group-drink .visual-option .option-art.option-thumb{height:112px}
+.product-configurator .group-drink .visual-option.has-thumb{min-height:170px;padding:12px 6px;gap:6px}
+.product-configurator .drink-shelf-title{font-size:1rem;color:#50545d;margin-bottom:12px}
+.product-configurator .fixed-recipe{margin-bottom:24px;gap:8px}
+.product-configurator .flow-actions{display:grid;grid-template-columns:auto auto minmax(120px,1fr);align-items:center;gap:14px;flex-shrink:0;padding:18px 22px;border-top:1px solid var(--line);background:white}
+.product-configurator .flow-total>span{font-size:.75rem;white-space:nowrap}
+.product-configurator .flow-total>strong{font-size:1.5rem;white-space:nowrap}
+.product-configurator .flow-next{min-width:0;max-width:none;width:100%;min-height:50px;padding:12px 16px;font-size:.9375rem}
+.product-configurator .quantity-control{min-width:96px;height:46px}
+.product-configurator .quantity-control button{width:30px}
+@media(max-width:900px) and (min-width:651px){
+ .product-flow.product-configurator{width:calc(100vw - 24px);height:calc(100dvh - 24px);border-radius:22px}
+ .product-configurator .flow-shell{grid-template-columns:41% 59%}
+ .product-configurator .flow-scroll{padding:22px 18px}
+ .product-configurator .flow-progress{padding:12px;gap:5px}
+ .product-configurator .flow-progress>button{font-size:.8125rem;gap:5px}
+ .product-configurator .step-symbol{width:32px;height:32px}
+ .product-configurator .flow-actions{padding:14px 12px;gap:8px}
+ .product-configurator .flow-product-name{padding-left:64px;padding-right:16px}
+ .product-configurator .flow-product-name h1{font-size:1.25rem}
+ .product-configurator .flow-total>strong{font-size:1.25rem}
+ .product-configurator .quantity-control{min-width:82px}
+ .product-configurator .flow-next{font-size:.875rem;padding-inline:10px}
+}
+@media(max-width:650px){
+ .product-flow.product-configurator{inset:0;width:100%;height:100dvh;max-height:100dvh;max-width:100%;margin:0;border-radius:0}
+ .product-configurator .flow-shell{display:flex;flex-direction:column;height:100%;max-height:100%}
+ .product-configurator .flow-visual{height:clamp(180px,28dvh,250px);flex:none;border:0;border-bottom:1px solid #e8e6e2}
+ .product-configurator .flow-product-name{padding:16px 18px 0 60px}
+ .product-configurator .flow-product-name h1{font-size:1.125rem;line-height:1.25}
+ .product-configurator .flow-close{left:14px;top:12px;width:34px;height:34px}
+ .product-configurator .flow-photo-label{font-size:.6875rem;margin:2px 12px 8px}
+ .product-configurator .flow-visual .composition-scene{padding:2%;width:min(100%,380px)}
+ .product-configurator .flow-panel{flex:1;height:auto;min-height:0}
+ .product-configurator .flow-progress{padding:8px 14px;min-height:56px;gap:6px}
+ .product-configurator .flow-progress>button{font-size:.75rem;gap:6px}
+ .product-configurator .step-symbol{width:30px;height:30px;border-radius:10px}
+ .product-configurator .flow-scroll{padding:20px 16px}
+ .product-configurator .flow-step-heading{margin-bottom:22px}
+ .product-configurator .flow-step-heading h2{font-size:1.375rem}
+ .product-configurator .flow-step-caption{font-size:.6875rem}
+ .product-configurator .visual-options{gap:8px}
+ .product-configurator .visual-option{min-height:105px;padding:14px 5px 10px;border-radius:14px}
+ .product-configurator .size-options .visual-option{min-height:140px;gap:7px}
+ .product-configurator .size-options .option-art{height:54px}
+ .product-configurator .visual-option>strong{font-size:.8125rem}
+ .product-configurator .size-options .visual-option>strong{font-size:.9375rem}
+ .product-flow.product-configurator .group-drink .visual-option .option-art.option-thumb{height:88px}
+ .product-configurator .group-drink .visual-option.has-thumb{min-height:142px}
+ .product-configurator .flow-actions{grid-template-columns:auto 88px minmax(0,1fr);gap:10px;padding:12px 14px max(12px,env(safe-area-inset-bottom))}
+ .product-configurator .flow-total>span{font-size:.6875rem}
+ .product-configurator .flow-total>strong{font-size:1.25rem}
+ .product-configurator .quantity-control{min-width:0;width:88px;height:44px}
+ .product-configurator .quantity-control button{width:27px}
+ .product-configurator .flow-next{font-size:.875rem;min-height:46px;gap:5px;padding:10px 8px}
+ .product-configurator .flow-next>svg{width:16px}
+}
+@media(max-height:640px) and (min-width:651px){.product-configurator .flow-progress{min-height:60px;padding-block:8px}.product-configurator .flow-scroll{padding-top:18px}.product-configurator .flow-actions{padding-block:12px}}
+@media(prefers-reduced-motion:reduce){.product-configurator .flow-scroll,.product-configurator .visual-option{animation:none}}

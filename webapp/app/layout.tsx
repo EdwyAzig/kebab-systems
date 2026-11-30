@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./customer-menu.css";
+import "./product-configurator.css";
+import "./customer-orders.css";
+import "./checkout.css";
+import "./kitchen.css";
 
 export const metadata: Metadata = {
   title: "Istanbul Kebab · Ordina come piace a te",

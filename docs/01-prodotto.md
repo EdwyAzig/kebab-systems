@@ -1,5 +1,7 @@
 # Prodotto e prima versione
 
+In Gestione, **Aggiungi menù** permette di partire da un prodotto esistente, scegliere gli abbinamenti consentiti, impostare il prezzo del pacchetto e comporre la foto della scheda. Foto e scelte ordinabili sono indipendenti: per esempio foto con pizza e Fanta, senza contorno, con soli formati Fanta consentiti. La voce viene creata in Menù senza modificare l'originale e si salva con Salva modifiche. Le bevande non vendute non appaiono nemmeno nell'editor degli abbinamenti; prezzi base, supplementi e totale sono distinti. Verifiche in [Creazione menù](14-verifica-creazione-menu.md).
+
 Il servizio permette a un cliente di scegliere e personalizzare il cibo dal sito del locale, ordinare per il ritiro e seguire la preparazione. Il personale riceve un ordine leggibile e aggiorna lo stato con pochi tocchi. Il proprietario controlla menu, disponibilità e apertura degli ordini.
 
 ## Offerta di riferimento
@@ -45,6 +47,10 @@ I modelli di partenza non impongono ricette o formati. Il gestore può vendere K
 Ogni prodotto ha i propri gruppi: formati, carne, verdure, salse, extra, contorni e bevande. Il gestore aggiunge, rinomina, attiva o disattiva le opzioni, sceglie icone, allergeni, prezzi in centesimi, preselezioni e limiti. Può disattivare un intero gruppo. Una carne obbligatoria con una sola opzione disponibile entra nella ricetta senza chiedere una selezione al cliente. Un gruppo di extra può essere assente oppure avere supplementi pari a zero. Anche i prodotti creati liberamente supportano questi gruppi.
 
 Il cliente vede solo i gruppi offerti e le opzioni disponibili. Le scelte fisse restano riconoscibili nella ricetta, nel carrello e in cucina. Gli allergeni aggiunti agli ingredienti valgono anche quando il supplemento è gratuito.
+
+No sulla scheda di una bevanda la nasconde anche dagli abbinamenti dei prodotti; lo stesso vale per i singoli formati disattivati. Un No specifico negli abbinamenti di un prodotto continua a valere anche quando la bevanda è attiva nel locale. La libreria del gestore conserva le schede spente per riattivarle; non sono proposte al cliente.
+
+Per ogni prodotto singolo il gestore può attivare **Consenti menù**. Il cliente personalizza la ricetta e gli extra previsti, poi decide se aggiungere contorno e bevanda; No grazie permette di rifiutare ciascun abbinamento e ordinare soltanto il prodotto. Il gestore decide le scelte disponibili e i supplementi in Opzioni. La funzione vale anche per i piatti e per le schede libere e non richiede una copia del prodotto. Spegnendola, i dati delle scelte si conservano ma il cliente non vede il passaggio. Pizza kebap e piatti supportano anche insalata, pomodoro, cipolla, cavolo rosso e salse, secondo la ricetta configurata dal locale.
 
 ## Perimetro
 

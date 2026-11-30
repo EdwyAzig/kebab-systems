@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Check, CheckCircle2, Copy, Search, X } from 'lucide-react';
-import { categories } from '../lib/catalog';
+import { categories, euro } from '../lib/catalog';
 import type { Option, OptionGroup, Product } from '../lib/catalog';
 import type { FriesPackaging } from '../lib/menu-editing';
 import { drinkShelves } from '../lib/drink-shelves';
@@ -28,7 +28,7 @@ export function VisualOptions({ group, photoId, basePrice = 0, query, onOption, 
       const enabled = option.enabled !== false;
       const selected = group.defaults.includes(option.id);
       const lastRequired = enabled && available <= Math.max(1, group.min);
-      const src = group.id === 'size' && photoId ? productPhotoSrc(displayPhotoId({ photoId, categoryId: 'drinks' }, { size: [option.id] })) ?? photo(photoId) : productPhotoSrc(option.id);
+      const src = option.photoId ? photo(option.photoId) : group.id === 'size' && photoId ? productPhotoSrc(displayPhotoId({ photoId, categoryId: 'drinks' }, { size: [option.id] })) ?? photo(photoId) : productPhotoSrc(option.id);
       const size = option.name.match(/(\d+)\s*cl/i)?.[1];
       return <article key={option.id} className={`visual-option-tile ${enabled ? '' : 'is-off'}`} aria-label={option.name}>
         <div className="visual-option-photo" title={option.name}>{src ? <img src={src} alt={option.name} loading="lazy" /> : <><FoodIcon id={option.icon ?? 'plate'} size={55} /><small>{option.name}</small></>}
@@ -37,19 +37,19 @@ export function VisualOptions({ group, photoId, basePrice = 0, query, onOption, 
           <button className="visual-default" aria-label={`Preseleziona ${option.name}`} aria-pressed={selected} disabled={!enabled || selected && group.defaults.length <= group.min} onClick={() => onDefaults(selected ? group.defaults.filter(id => id !== option.id) : group.max === 1 ? [option.id] : [...group.defaults.slice(0, Math.max(0, group.max - 1)), option.id])}><CheckCircle2 size={20} /></button>
         </div>
         <div className="visual-yes-no" role="group" aria-label={`Offri ${option.name}`}><button aria-pressed={enabled} onClick={() => onOption(option.id, { enabled: true })}><Check size={15} />Sì</button><button aria-pressed={!enabled} disabled={lastRequired} onClick={() => onOption(option.id, { enabled: false })}><X size={15} />No</button></div>
-        <VisualPrice key={option.id} option={option} offset={group.id === 'size' ? basePrice : 0} onChange={priceCents => onOption(option.id, { priceCents })} />
+        <VisualPrice key={option.id} option={option} basePrice={basePrice} onChange={priceCents => onOption(option.id, { priceCents })} />
       </article>;
     })}</div>
     {!visible.length && <p className="editor-empty-hint">Nessun risultato.</p>}
   </div>;
 }
 
-function VisualPrice({ option, offset, onChange }: { option: Option; offset: number; onChange: (value: number) => void }) {
-  const amount = option.priceCents + offset;
+function VisualPrice({ option, basePrice, onChange }: { option: Option; basePrice: number; onChange: (value: number) => void }) {
+  const amount = option.priceCents;
   const [text, setText] = useState((amount / 100).toFixed(2));
   const [focused, setFocused] = useState(false);
   const display = focused || !Number.isFinite(amount) ? text : (amount / 100).toFixed(2);
-  return <label className="visual-price"><span>€</span><input aria-label={`${offset ? 'Prezzo' : 'Supplemento'} in euro ${option.name}`} inputMode="decimal" disabled={option.enabled === false} value={display} onFocus={() => { setText(display); setFocused(true); }} onBlur={() => setFocused(false)} onChange={event => { const raw = event.target.value; setText(raw); const value = raw.trim() ? Number(raw.replace(',', '.')) : NaN; onChange(Number.isFinite(value) ? Math.round(value * 100) - offset : NaN); }} /></label>;
+  return <div className="visual-supplement"><small>{amount === 0 ? 'Incluso nel prezzo base' : 'Supplemento'}</small><label className="visual-price"><span>{amount < 0 ? '€' : '+ €'}</span><input aria-label={`Supplemento in euro ${option.name}`} inputMode="decimal" disabled={option.enabled === false} value={display} onFocus={() => { setText(display); setFocused(true); }} onBlur={() => setFocused(false)} onChange={event => { const raw = event.target.value; setText(raw); const value = raw.trim() ? Number(raw.replace(',', '.')) : NaN; onChange(Number.isFinite(value) ? Math.round(value * 100) : NaN); }} /></label><small>{Number.isFinite(amount) ? `Totale con questa scelta: ${euro(basePrice + amount)}` : 'Controlla il supplemento'}</small></div>;
 }
 
 export function CopyChoices({ groupId, categoryId, targets, selected, copyPrices, onPrices, onChange }: { groupId: string; categoryId?: string; targets: Product[]; selected: string[]; copyPrices: boolean; onPrices: (value: boolean) => void; onChange: (ids: string[]) => void }) {

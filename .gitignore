@@ -13,3 +13,10 @@ webapp/.vinext/
 webapp/outputs/
 
 pizze - lavorazione.svg
+
+/recovery/
+/webapp/node_modules-*/
+.cursor/
+webapp/.wrangler-bad-disk/
+webapp/lib-partial/
+webapp/scripts/*-damaged/

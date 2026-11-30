@@ -1,6 +1,6 @@
 import type { OptionGroup, Product } from './catalog.ts';
 
-export type PreviewIngredient = { id: string; name: string; group: string; visual: string };
+export type PreviewIngredient = { id: string; name: string; group: string; visual: string; photoId?: string };
 
 /** Foto dedicate (falafel, pizza): niente builder kebab, anche se si sceglie arrotolato/panino. */
 function usesDedicatedPhoto(photoId: string) {
@@ -57,6 +57,8 @@ export function previewIngredients(groups: OptionGroup[], selections: Record<str
         name: option.name,
         group: group.id,
         visual: ['side', 'drink'].includes(group.id) ? option.id : (option.icon ?? option.id),
+        ...(option.photoId ? { photoId: option.photoId } : {}),
+        ...(option.photoId ? { photoId: option.photoId } : {}),
       })));
 }
 export function previewScale(groups: OptionGroup[], selections: Record<string, string[]>) {

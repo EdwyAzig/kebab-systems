@@ -1,0 +1,169 @@
+'use client';
+
+import { ArrowLeft, Check, Clock3, HelpCircle, Store, Wallet } from 'lucide-react';
+import { euro } from '../lib/catalog';
+import type { Settings } from '../lib/catalog';
+import type { Order, OrderStatus } from '../lib/domain';
+import {
+  estimatedPickupRange,
+  formatOrderTime,
+  isPickupLate,
+  orderStatusLabels,
+  orderStatusMessages,
+  orderStatusTone,
+  pickupLabel,
+  trackingSteps,
+} from '../lib/order-display';
+import OrderLineThumb from './order-line-thumb';
+import OrderStatusBadge from './order-status-badge';
+
+export default function OrderTrackingPage({
+  order,
+  settings,
+  onBack,
+  onHelp,
+  onReorder,
+  onContinueMenu,
+  freshlyConfirmed = false,
+}: {
+  order: Order;
+  settings: Settings;
+  onBack: () => void;
+  onHelp: () => void;
+  onReorder?: () => void;
+  onContinueMenu?: () => void;
+  freshlyConfirmed?: boolean;
+}) {
+  const position = trackingSteps.indexOf(order.status);
+  const late = isPickupLate(order);
+  const pickupDigits = pickupLabel(order).replace(/^#/, '');
+  const unpaid = order.paymentStatus === 'unpaid';
+
+  return (
+    <section className={`order-tracking-page tone-${orderStatusTone[order.status]}${late ? ' late' : ''}`}>
+      <header className="order-tracking-nav">
+        <button type="button" className="text-button" onClick={onBack} aria-label="Torna agli ordini">
+          <ArrowLeft size={18} /> Dettagli ordine
+        </button>
+        <OrderStatusBadge status={order.status} />
+      </header>
+
+      <div className={`order-tracking-hero status-${order.status}`}>
+        <h1>{heroTitle(order, freshlyConfirmed)}</h1>
+        <p>{heroMessage(order, settings.name)}</p>
+      </div>
+
+      {order.status !== 'rejected' && (
+        <div className="pickup-number-card" aria-live="polite">
+          <span>Il tuo numero di ritiro</span>
+          <strong>{pickupDigits}</strong>
+          <small>{order.status === 'ready' ? 'Mostra questo numero al personale' : 'Lo comunicherai al banco al ritiro'}</small>
+          <span className="pickup-number-internal">Rif. interno {order.code}</span>
+        </div>
+      )}
+
+      {order.status !== 'rejected' && (
+        <ol className="order-tracking-steps">
+          {trackingSteps.map((step, index) => {
+            const done = order.status === 'rejected' ? false : position >= 0 && index <= position;
+            const stamp = order.statusAt?.[step];
+            return (
+              <li key={step} className={done ? 'complete' : ''}>
+                <span className="step-dot">{done && index < position ? <Check size={12} /> : null}</span>
+                <div>
+                  <strong>{shortStep(step)}</strong>
+                  <small>{stamp ? formatOrderTime(stamp) : '—'}</small>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+
+      {order.status !== 'rejected' && (
+        <div className={`order-pickup-eta${late ? ' late' : ''}`}>
+          <Clock3 size={20} />
+          <div>
+            <strong>Ritiro indicativo alle {formatOrderTime(order.pickup)}</strong>
+            <span>{late ? 'La stima è stata superata: chiedi al banco.' : estimatedPickupRange(order, settings.preparationMinutes)}</span>
+          </div>
+        </div>
+      )}
+
+      <div className="order-store-chip">
+        <Store size={18} />
+        <div>
+          <strong>{settings.name}</strong>
+          <span>Ritiro presso il locale · ordine di prova</span>
+        </div>
+      </div>
+
+      <div className="order-tracking-lines">
+        <h2>Il tuo ordine</h2>
+        {order.lines.map((line, index) => (
+          <article key={index} className="order-tracking-line">
+            <OrderLineThumb line={line} settings={settings} />
+            <div>
+              <strong>{line.quantity}× {line.name}</strong>
+              <p>{line.choices.join(' · ') || 'Ricetta base'}</p>
+              {line.omitted.length > 0 && <b className="omitted">{line.omitted.join(' · ')}</b>}
+              {line.note && <small>Nota: {line.note}</small>}
+            </div>
+            <span>{euro(line.totalCents)}</span>
+          </article>
+        ))}
+        <div className="order-tracking-total">
+          <span>Totale ordine</span>
+          <strong>{euro(order.totalCents)}</strong>
+        </div>
+      </div>
+
+      <div className={`order-payment-card ${order.paymentStatus}`}>
+        <Wallet size={20} />
+        <div>
+          <strong>{unpaid ? 'Pagamento al ritiro' : order.paymentStatus === 'refunded' ? 'Rimborso' : 'Pagamento registrato'}</strong>
+          <span>{unpaid ? 'Importo ancora da pagare · demo, nessun addebito reale' : order.paymentStatus === 'refunded' ? 'Gestito dal locale' : 'Confermato dal locale'}</span>
+        </div>
+        <em>{unpaid ? 'Da pagare' : order.paymentStatus === 'refunded' ? 'Rimborsato' : 'Pagato'}</em>
+      </div>
+
+      {freshlyConfirmed && order.status === 'received' && (
+        <button type="button" className="primary full" onClick={onBack}>
+          Segui il tuo ordine
+        </button>
+      )}
+
+      {freshlyConfirmed && onContinueMenu && (
+        <button type="button" className="secondary full" onClick={onContinueMenu}>
+          Continua a esplorare il menù
+        </button>
+      )}
+
+      {order.status === 'collected' && onReorder && (
+        <button type="button" className="primary full" onClick={onReorder}>Ordina di nuovo</button>
+      )}
+
+      <button type="button" className="secondary full order-help-button" onClick={onHelp}>
+        <HelpCircle size={18} /> Hai bisogno di aiuto?
+      </button>
+    </section>
+  );
+}
+
+function shortStep(step: OrderStatus) {
+  return ({ received: 'Ricevuto', preparing: 'Preparazione', ready: 'Pronto', collected: 'Ritirato' } as const)[step as Exclude<OrderStatus, 'rejected'>] ?? orderStatusLabels[step];
+}
+
+function heroTitle(order: Order, freshlyConfirmed = false) {
+  if (order.status === 'ready') return 'Il tuo ordine è pronto!';
+  if (order.status === 'rejected') return 'Ordine annullato';
+  if (order.status === 'collected') return 'Ordine ritirato';
+  if (order.status === 'preparing') return 'Stiamo preparando';
+  return freshlyConfirmed ? 'Ordine confermato!' : 'Ordine ricevuto';
+}
+
+function heroMessage(order: Order, venueName: string) {
+  if (order.status === 'ready') return `Puoi ritirarlo al banco di ${venueName}.`;
+  if (order.status === 'rejected') return order.rejectionReason ?? orderStatusMessages.rejected;
+  return orderStatusMessages[order.status];
+}
