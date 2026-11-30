@@ -19,8 +19,11 @@ Non è un servizio multi-locale di produzione: resta una demo con pagamento al r
 
 1. Su Netlify: Add new site → Import from Git → repository `kebab-systems`.
 2. Netlify legge `netlify.toml` alla radice: base `webapp`, comando `npm run build:netlify`, publish `.next`.
-3. Node 22 è richiesto (`NODE_VERSION=22`).
-4. Dopo il primo deploy, aprire l’URL del sito: la demo si apre senza login ChatGPT, con badge DEMO invariato.
+3. In Build settings → **Runtime** scegli **Next.js** (oppure lascia che il plugin `@netlify/plugin-nextjs` nel toml lo attivi).
+4. Publish directory: con base `webapp` il valore corretto è `.next`. Se la UI mostra `webapp/.next` come percorso risolto va bene; non impostare `webapp/.next` *oltre* a base `webapp` nel campo editabile (diventerebbe `webapp/webapp/.next`).
+5. Node 22 è richiesto (`NODE_VERSION=22`).
+6. Nel riepilogo del deploy deve comparire qualcosa come «Built using the Next.js Runtime». Senza runtime il deploy può risultare «Succeeded» ma il sito risponde 404.
+7. Dopo il deploy, aprire l’URL: la demo si apre senza login ChatGPT, con badge DEMO invariato.
 
 ## Variabili
 

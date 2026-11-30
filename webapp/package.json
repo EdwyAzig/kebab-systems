@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22"
   },
   "scripts": {
     "install:ci": "node scripts/install-ci.mjs",
@@ -17,9 +17,9 @@
     "test": "node --experimental-strip-types --test tests/customer-menu.test.mts tests/domain.test.mts tests/drink-availability.test.mts tests/kebab-combinations.test.mts tests/kebab-preview.test.mts tests/kitchen.test.mts tests/meal-builder.test.mts tests/menu-search.test.mts tests/pickup-slots.test.mts tests/product-meal.test.mts tests/product-preview.test.mts"
   },
   "dependencies": {
-    "@netlify/blobs": "^10.0.11",
     "@base-ui/react": "^1.7.0",
     "@hookform/resolvers": "^5.7.1",
+    "@netlify/blobs": "^10.0.11",
     "@shadcn/react": "^0.3.0",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
@@ -46,6 +46,7 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.37.1",
     "@cloudflare/workers-types": "4.20260515.1",
+    "@netlify/plugin-nextjs": "^5.16.10",
     "@tailwindcss/postcss": "4.2.1",
     "@types/node": "22.19.19",
     "@types/react": "19.2.14",
