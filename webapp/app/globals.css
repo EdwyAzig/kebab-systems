@@ -45,6 +45,7 @@ button:active:not(:disabled),.primary:active:not(:disabled),.secondary:active:no
 .brand{display:flex;align-items:center;gap:10px;flex-shrink:0}.brand>svg{width:36px;height:54px;color:var(--brand)}
 .brand>span{font-size:1.55rem;line-height:1.02;font-weight:750;letter-spacing:-.05em}.brand strong{display:block;font-weight:800;color:var(--orange)}
 .brand .custom-brand{font-size:1.3rem;max-width:200px;line-height:1.15;overflow-wrap:anywhere}
+button.brand{appearance:none;border:0;background:transparent;padding:0;margin:0;color:inherit;cursor:pointer;text-align:left;font:inherit}
 .shop-header nav{align-self:stretch;display:flex;align-items:center;gap:31px}.shop-header nav button{height:100%;position:relative;font-size:.875rem;color:#7b7e88;font-weight:550;padding:6px 0;transition:color .2s}
 .shop-header nav button:hover,.shop-header nav button.active{color:var(--text)}.shop-header nav button.active:after{content:"";position:absolute;height:3px;border-radius:4px;bottom:22px;left:0;right:0;background:var(--orange)}
 .little-count{margin-left:5px;display:inline-block;min-width:18px;padding:0 4px;border-radius:5px;background:var(--orange-soft);color:var(--orange);font-size:.75rem;animation:badge-pop .35s var(--ease)}

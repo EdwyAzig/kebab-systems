@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowLeft, Check, Clock3, HelpCircle, Store, Wallet } from 'lucide-react';
+import { ArrowLeft, Bell, BellOff, Check, Clock3, HelpCircle, Store, Wallet } from 'lucide-react';
 import { euro } from '../lib/catalog';
 import type { Settings } from '../lib/catalog';
 import type { Order, OrderStatus } from '../lib/domain';
@@ -25,6 +25,8 @@ export default function OrderTrackingPage({
   onReorder,
   onContinueMenu,
   freshlyConfirmed = false,
+  readySound = false,
+  onToggleReadySound,
 }: {
   order: Order;
   settings: Settings;
@@ -33,11 +35,14 @@ export default function OrderTrackingPage({
   onReorder?: () => void;
   onContinueMenu?: () => void;
   freshlyConfirmed?: boolean;
+  readySound?: boolean;
+  onToggleReadySound?: () => void;
 }) {
   const position = trackingSteps.indexOf(order.status);
   const late = isPickupLate(order);
   const pickupDigits = pickupLabel(order).replace(/^#/, '');
   const unpaid = order.paymentStatus === 'unpaid';
+  const showSound = Boolean(onToggleReadySound) && (order.status === 'received' || order.status === 'preparing' || order.status === 'ready');
 
   return (
     <section className={`order-tracking-page tone-${orderStatusTone[order.status]}${late ? ' late' : ''}`}>
@@ -47,6 +52,22 @@ export default function OrderTrackingPage({
         </button>
         <OrderStatusBadge status={order.status} />
       </header>
+
+      {showSound && (
+        <button
+          type="button"
+          className={`customer-orders-sound tracking-sound${readySound ? ' is-on' : ''}`}
+          aria-pressed={readySound}
+          onClick={onToggleReadySound}
+        >
+          <span className="customer-orders-sound-icon">{readySound ? <Bell size={16} /> : <BellOff size={16} />}</span>
+          <span className="customer-orders-sound-copy">
+            <strong>{readySound ? 'Avviso attivo' : 'Avviso al pronto'}</strong>
+            <small>{readySound ? 'Suono quando è al banco' : 'Attiva un suono al ritiro'}</small>
+          </span>
+          <span className="customer-orders-sound-switch" aria-hidden="true"><i /></span>
+        </button>
+      )}
 
       <div className={`order-tracking-hero status-${order.status}`}>
         <h1>{heroTitle(order, freshlyConfirmed)}</h1>

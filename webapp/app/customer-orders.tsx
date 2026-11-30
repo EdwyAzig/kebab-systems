@@ -1,10 +1,11 @@
 'use client';
 
-import { ArrowRight, RefreshCw, RotateCcw, ShoppingBag } from 'lucide-react';
+import { ArrowRight, Bell, BellOff, Clock3, RefreshCw, RotateCcw, ShoppingBag } from 'lucide-react';
 import { euro } from '../lib/catalog';
 import type { Settings } from '../lib/catalog';
 import type { Order } from '../lib/domain';
 import {
+  estimatedPickupRange,
   formatOrderDayTime,
   formatPickupNumber,
   isActiveOrder,
@@ -32,6 +33,21 @@ function orderSubtitle(order: Order) {
   return `${productCount(order)} prodotti · ${order.lines.map((line) => line.name).join(' · ')}`;
 }
 
+function OrderThumbs({ order, settings }: { order: Order; settings: Settings }) {
+  const visible = order.lines.slice(0, 3);
+  const extra = order.lines.length - visible.length;
+  return (
+    <div className={`customer-order-thumbs${visible.length > 1 ? ' stacked' : ''}`} aria-hidden="true">
+      {visible.map((line, index) => (
+        <div key={`${order.id}-${line.productId}-${index}`} className="customer-order-thumb-slot" style={{ zIndex: visible.length - index }}>
+          <OrderLineThumb line={line} settings={settings} />
+        </div>
+      ))}
+      {extra > 0 && <span className="customer-order-thumb-more">+{extra}</span>}
+    </div>
+  );
+}
+
 export default function CustomerOrders({
   orders,
   settings,
@@ -41,6 +57,8 @@ export default function CustomerOrders({
   onOpen,
   onReorder,
   onBrowseMenu,
+  readySound,
+  onToggleReadySound,
 }: {
   orders: Order[];
   settings: Settings;
@@ -50,6 +68,8 @@ export default function CustomerOrders({
   onOpen: (id: string) => void;
   onReorder: (order: Order) => void;
   onBrowseMenu: () => void;
+  readySound: boolean;
+  onToggleReadySound: () => void;
 }) {
   const active = orders.filter(isActiveOrder);
   const history = orders.filter((o) => !isActiveOrder(o));
@@ -59,9 +79,24 @@ export default function CustomerOrders({
     <section className="customer-orders" aria-labelledby="customer-orders-title">
       <div className="customer-orders-shell">
         <header className="customer-orders-hero">
-          <p className="customer-orders-kicker">Il tuo percorso</p>
-          <h1 id="customer-orders-title">I miei ordini</h1>
-          <p>Segui i tuoi ordini e ritrova i tuoi piatti preferiti.</p>
+          <div className="customer-orders-hero-copy">
+            <p className="customer-orders-kicker">Il tuo percorso</p>
+            <h1 id="customer-orders-title">I miei ordini</h1>
+            <p>Segui i ritiri in corso e riordina i tuoi piatti preferiti.</p>
+          </div>
+          <button
+            type="button"
+            className={`customer-orders-sound${readySound ? ' is-on' : ''}`}
+            aria-pressed={readySound}
+            onClick={onToggleReadySound}
+          >
+            <span className="customer-orders-sound-icon">{readySound ? <Bell size={16} /> : <BellOff size={16} />}</span>
+            <span className="customer-orders-sound-copy">
+              <strong>{readySound ? 'Avviso attivo' : 'Avviso al pronto'}</strong>
+              <small>{readySound ? 'Suono quando è al banco' : 'Attiva un suono al ritiro'}</small>
+            </span>
+            <span className="customer-orders-sound-switch" aria-hidden="true"><i /></span>
+          </button>
         </header>
 
         <div className="customer-orders-tabs" role="tablist" aria-label="Sezioni ordini">
@@ -80,17 +115,19 @@ export default function CustomerOrders({
           </div>
         ) : list.length === 0 ? (
           <div className="customer-orders-empty">
-            <ShoppingBag size={36} strokeWidth={1.35} />
+            <span className="customer-orders-empty-icon"><ShoppingBag size={28} strokeWidth={1.4} /></span>
             <h2>{tab === 'active' ? 'Nessun ordine in corso' : 'Nessun ordine nello storico'}</h2>
             <p>{tab === 'active' ? 'Quando confermi un ordine lo ritrovi qui, con il numero di ritiro.' : 'Gli ordini ritirati o annullati compaiono qui per riordinare facilmente.'}</p>
             <button type="button" className="primary" onClick={onBrowseMenu}>Torna al menu</button>
           </div>
         ) : (
-          <div className="customer-orders-list">
+          <div className={`customer-orders-list${tab === 'history' ? ' is-history' : ''}`}>
             {list.map((order) => {
               const ready = order.status === 'ready';
               const late = isPickupLate(order);
               const digits = formatPickupNumber(order.pickupNumber) ?? pickupLabel(order).replace(/^#/, '');
+              const eta = estimatedPickupRange(order, settings.preparationMinutes);
+              const count = productCount(order);
               return (
                 <article key={order.id} className={`customer-order-card tone-${orderStatusTone[order.status]}${ready ? ' is-ready' : ''}${late ? ' late' : ''}`}>
                   <div className="customer-order-card-top">
@@ -101,11 +138,16 @@ export default function CustomerOrders({
                   {tab === 'active' ? (
                     <>
                       <button type="button" className="customer-order-main" onClick={() => onOpen(order.id)}>
-                        <OrderLineThumb line={order.lines[0]} settings={settings} />
+                        <OrderThumbs order={order} settings={settings} />
                         <div className="customer-order-main-copy">
                           <strong>{orderTitle(order)}</strong>
                           <span>{orderSubtitle(order)}</span>
-                          <small>{formatOrderDayTime(order.createdAt)} · Ritiro al banco{late ? ' · Stima superata' : ''}</small>
+                          <small>
+                            <Clock3 size={12} />
+                            {formatOrderDayTime(order.createdAt)}
+                            <em aria-hidden="true">·</em>
+                            {late ? 'Stima superata' : eta}
+                          </small>
                         </div>
                         <b className="customer-order-price">{euro(order.totalCents)}</b>
                       </button>
@@ -124,23 +166,35 @@ export default function CustomerOrders({
                           </button>
                         </div>
                       ) : (
-                        <button type="button" className="customer-order-link" onClick={() => onOpen(order.id)}>
-                          Segui lo stato <ArrowRight size={16} />
-                        </button>
+                        <div className="customer-order-foot">
+                          <span className={`customer-order-eta${late ? ' late' : ''}`}>
+                            <Clock3 size={14} />
+                            {late ? 'In ritardo rispetto alla stima' : eta}
+                          </span>
+                          <button type="button" className="customer-order-link" onClick={() => onOpen(order.id)}>
+                            Segui lo stato <ArrowRight size={16} />
+                          </button>
+                        </div>
                       )}
                     </>
                   ) : (
                     <>
                       <button type="button" className="customer-order-history" onClick={() => onOpen(order.id)}>
-                        <OrderLineThumb line={order.lines[0]} settings={settings} />
+                        <OrderThumbs order={order} settings={settings} />
                         <div className="customer-order-main-copy">
                           <strong>{orderTitle(order)}</strong>
-                          <small>{formatOrderDayTime(order.createdAt)} · {productCount(order)} {productCount(order) === 1 ? 'prodotto' : 'prodotti'}</small>
+                          <small>
+                            {formatOrderDayTime(order.createdAt)}
+                            <em aria-hidden="true">·</em>
+                            {count} {count === 1 ? 'prodotto' : 'prodotti'}
+                          </small>
                         </div>
                         <b className="customer-order-price">{euro(order.totalCents)}</b>
                       </button>
                       <div className="customer-order-actions">
-                        <button type="button" className="secondary" onClick={() => onOpen(order.id)}>Dettagli</button>
+                        <button type="button" className="text-button customer-order-details" onClick={() => onOpen(order.id)}>
+                          Dettagli <ArrowRight size={15} />
+                        </button>
                         <button type="button" className="secondary accent" onClick={() => onReorder(order)} disabled={order.status === 'rejected'}>
                           <RotateCcw size={15} /> Ordina di nuovo
                         </button>
