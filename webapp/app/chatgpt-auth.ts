@@ -24,6 +24,7 @@ export async function getChatGPTUser(): Promise<ChatGPTUser | null> {
   const userId = requestHeaders.get(USER_ID_HEADER);
   const email = requestHeaders.get(USER_EMAIL_HEADER);
   if (!userId || !email) {
+    // Su Netlify (e in generale fuori da Sites) non esiste /signin-with-chatgpt.
     return isPublicDemoAuth() ? publicDemoUser() : null;
   }
 

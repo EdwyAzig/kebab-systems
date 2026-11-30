@@ -1,7 +1,16 @@
 /** Hosting runtime helpers — Netlify public demo vs Cloudflare Sites. */
 
+/** Segnali tipici del runtime Netlify (build e Functions). */
 export function isNetlifyHost() {
-  return Boolean(process.env.NETLIFY || process.env.KEBAB_HOST === 'netlify');
+  return Boolean(
+    process.env.NETLIFY ||
+      process.env.NETLIFY_DEV ||
+      process.env.KEBAB_HOST === 'netlify' ||
+      process.env.SITE_ID ||
+      process.env.DEPLOY_ID ||
+      process.env.DEPLOY_URL?.includes('netlify.app') ||
+      process.env.URL?.includes('netlify.app'),
+  );
 }
 
 /** Persistenza senza D1: Netlify Blobs (demo pubblica). */
@@ -11,7 +20,10 @@ export function useBlobPersistence() {
   return isNetlifyHost() && !process.env.TURSO_DATABASE_URL;
 }
 
-/** Demo pubblica senza header Sites/ChatGPT. */
+/**
+ * Demo pubblica senza header Sites/ChatGPT.
+ * Su Netlify le env del toml a volte non bastano: usiamo anche SITE_ID/DEPLOY_*.
+ */
 export function isPublicDemoAuth() {
   if (process.env.KEBAB_DEMO_MODE === 'private') return false;
   if (process.env.KEBAB_DEMO_MODE === 'public') return true;

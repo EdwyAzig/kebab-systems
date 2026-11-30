@@ -13,6 +13,22 @@
   KEBAB_PERSISTENCE = "blobs"
   NEXT_TELEMETRY_DISABLED = "1"
 
+# Stesse variabili a runtime delle Functions (il 404 Next era un redirect a /signin-with-chatgpt).
+[context.production.environment]
+  KEBAB_HOST = "netlify"
+  KEBAB_DEMO_MODE = "public"
+  KEBAB_PERSISTENCE = "blobs"
+
+[context.deploy-preview.environment]
+  KEBAB_HOST = "netlify"
+  KEBAB_DEMO_MODE = "public"
+  KEBAB_PERSISTENCE = "blobs"
+
+[context.branch-deploy.environment]
+  KEBAB_HOST = "netlify"
+  KEBAB_DEMO_MODE = "public"
+  KEBAB_PERSISTENCE = "blobs"
+
 # Obbligatorio con app in sottocartella: senza questo il deploy “passa” ma il sito dà 404.
 [[plugins]]
   package = "@netlify/plugin-nextjs"
