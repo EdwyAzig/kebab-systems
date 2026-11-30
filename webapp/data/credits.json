@@ -6,7 +6,7 @@
   "assets": [
     {
       "id": "hero-kebab",
-      "file": "hero-kebab.jpg",
+      "file": "hero-kebab.webp",
       "title": "Delicious Shawarma Wraps with Fresh Ingredients",
       "pageUrl": "https://www.pexels.com/photo/delicious-shawarma-wraps-with-fresh-ingredients-28897047/",
       "downloadUrl": "https://images.pexels.com/photos/28897047/pexels-photo-28897047.jpeg?auto=compress&cs=tinysrgb&w=1600",
@@ -20,7 +20,7 @@
     },
     {
       "id": "wrap",
-      "file": "wrap.jpg",
+      "file": "wrap.webp",
       "title": "Close-up Photo of Sliced Shawarma",
       "pageUrl": "https://www.pexels.com/photo/close-up-photo-of-sliced-shawarma-5779364/",
       "downloadUrl": "https://images.pexels.com/photos/5779364/pexels-photo-5779364.jpeg?auto=compress&cs=tinysrgb&w=1000",
@@ -34,7 +34,7 @@
     },
     {
       "id": "pizza",
-      "file": "pizza-cutout.png",
+      "file": "pizza-cutout.webp",
       "title": "Photo of Margherita Pizza",
       "pageUrl": "https://www.pexels.com/photo/photo-of-margherita-pizza-14590497/",
       "downloadUrl": "https://images.pexels.com/photos/14590497/pexels-photo-14590497.jpeg?auto=compress&cs=tinysrgb&w=1000",
@@ -50,7 +50,7 @@
     },
     {
       "id": "fries",
-      "file": "fries.jpg",
+      "file": "fries.webp",
       "title": "Close Up Photo of French Fries",
       "pageUrl": "https://www.pexels.com/photo/close-up-photo-of-french-fries-4109234/",
       "downloadUrl": "https://images.pexels.com/photos/4109234/pexels-photo-4109234.jpeg?auto=compress&cs=tinysrgb&w=900",
@@ -64,7 +64,7 @@
     },
     {
       "id": "falafel",
-      "file": "falafel.jpg",
+      "file": "falafel-plate.webp",
       "title": "Meal on Plate",
       "pageUrl": "https://www.pexels.com/photo/meal-on-plate-15467275/",
       "downloadUrl": "https://images.pexels.com/photos/15467275/pexels-photo-15467275.jpeg?auto=compress&cs=tinysrgb&w=1000",
@@ -78,7 +78,7 @@
     },
     {
       "id": "burger",
-      "file": "burger-cutout.png",
+      "file": "burger-cutout.webp",
       "title": "Delicious burgers on wooden table",
       "pageUrl": "https://www.pexels.com/photo/delicious-burgers-on-wooden-table-6605397/",
       "downloadUrl": "https://images.pexels.com/photos/6605397/pexels-photo-6605397.jpeg?auto=compress&cs=tinysrgb&w=1000",
@@ -94,7 +94,7 @@
     },
     {
       "id": "sandwich",
-      "file": "sandwich.jpg",
+      "file": "sandwich_2.webp",
       "title": "Döner Kebab auf Teller",
       "pageUrl": "https://commons.wikimedia.org/wiki/File:D%C3%B6ner_Kebab_auf_Teller.jpg",
       "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/D%C3%B6ner_Kebab_auf_Teller.jpg/1280px-D%C3%B6ner_Kebab_auf_Teller.jpg",
@@ -109,7 +109,7 @@
     },
     {
       "id": "ayran",
-      "file": "ayran.jpg",
+      "file": "ayran.webp",
       "title": "Selbst gemachter Ayran im original-türkischen Glas",
       "pageUrl": "https://commons.wikimedia.org/wiki/File:Selbst_gemachter_Ayran_im_original-t%C3%BCrkischen_Glas.jpg",
       "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Selbst_gemachter_Ayran_im_original-t%C3%BCrkischen_Glas.jpg/960px-Selbst_gemachter_Ayran_im_original-t%C3%BCrkischen_Glas.jpg",
@@ -125,7 +125,7 @@
     },
     {
       "id": "baklava",
-      "file": "baklava.png",
+      "file": "baklava.webp",
       "title": "Baklava illustrativa",
       "pageUrl": "",
       "downloadUrl": "",
@@ -140,7 +140,7 @@
     },
     {
       "id": "sobiyet",
-      "file": "sobiyet.png",
+      "file": "sobiyet.webp",
       "title": "Söbiyet illustrativa",
       "pageUrl": "",
       "downloadUrl": "",
@@ -154,7 +154,7 @@
     },
     {
       "id": "kunefe",
-      "file": "kunefe.png",
+      "file": "kunefe.webp",
       "title": "Künefe illustrativa",
       "pageUrl": "",
       "downloadUrl": "",
@@ -168,7 +168,7 @@
     },
     {
       "id": "kadayif",
-      "file": "kadayif.png",
+      "file": "kadayif.webp",
       "title": "Kadayıf illustrativa",
       "pageUrl": "",
       "downloadUrl": "",
@@ -182,7 +182,7 @@
     },
     {
       "id": "cola",
-      "file": "cola.jpg",
+      "file": "cola.webp",
       "title": "Coca Cola Can Beside Drinking Glass",
       "pageUrl": "https://www.pexels.com/photo/coca-cola-can-beside-drinking-glass-4113632/",
       "downloadUrl": "https://images.pexels.com/photos/4113632/pexels-photo-4113632.jpeg?auto=compress&cs=tinysrgb&w=900",
@@ -197,7 +197,7 @@
     },
     {
       "id": "salad",
-      "file": "salad.jpg",
+      "file": "salad.webp",
       "title": "Plate with salad of tomato and lettuce leaves",
       "pageUrl": "https://www.pexels.com/photo/plate-with-salad-of-tomato-and-lettuce-leaves-6642493/",
       "downloadUrl": "https://images.pexels.com/photos/6642493/pexels-photo-6642493.jpeg?auto=compress&cs=tinysrgb&w=900",
@@ -212,7 +212,7 @@
     },
     {
       "id": "calzone",
-      "file": "calzone.jpg",
+      "file": "calzone.webp",
       "title": "Delicious Calzone with Marinara Sauce and Spices",
       "pageUrl": "https://www.pexels.com/fr-fr/photo/delicieux-calzone-a-la-sauce-marinara-et-aux-epices-36501101/",
       "downloadUrl": "https://images.pexels.com/photos/36501101/pexels-photo-36501101.jpeg?auto=compress&cs=tinysrgb&w=900",
@@ -227,7 +227,7 @@
     },
     {
       "id": "kebab-plate",
-      "file": "kebab-plate.jpg",
+      "file": "kebab-plate.webp",
       "title": "Doenerteller",
       "pageUrl": "https://commons.wikimedia.org/wiki/File:Doenerteller.jpg",
       "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Doenerteller.jpg/960px-Doenerteller.jpg",
@@ -241,7 +241,7 @@
     },
     {
       "id": "nuggets",
-      "file": "nuggets.jpg",
+      "file": "nuggets.webp",
       "title": "Crispy Chicken Nuggets with Dip at Festive Event",
       "pageUrl": "https://www.pexels.com/photo/crispy-chicken-nuggets-with-dip-at-festive-event-34014196/",
       "downloadUrl": "https://images.pexels.com/photos/34014196/pexels-photo-34014196.jpeg?auto=compress&cs=tinysrgb&w=900",
@@ -256,7 +256,7 @@
     },
     {
       "id": "hot-dog",
-      "file": "hot-dog.jpg",
+      "file": "hot-dog.webp",
       "title": "Close-up of a Person Holding a Hot Dog",
       "pageUrl": "https://www.pexels.com/photo/close-up-of-a-person-holding-a-hot-dog-23833918/",
       "downloadUrl": "https://images.pexels.com/photos/23833918/pexels-photo-23833918.jpeg?auto=compress&cs=tinysrgb&w=900",
@@ -270,7 +270,7 @@
     },
     {
       "id": "water",
-      "file": "water.jpg",
+      "file": "water.webp",
       "title": "Water Bottle with Blue Bottle Cap",
       "pageUrl": "https://www.pexels.com/photo/water-bottle-with-blue-bottle-cap-11860563/",
       "downloadUrl": "https://images.pexels.com/photos/11860563/pexels-photo-11860563.jpeg?auto=compress&cs=tinysrgb&w=900",
@@ -284,7 +284,7 @@
     },
     {
       "id": "natural-water",
-      "file": "natural-water.png",
+      "file": "natural-water.webp",
       "title": "Bottiglia di acqua naturale senza marchio",
       "pageUrl": "",
       "downloadUrl": "",
@@ -298,7 +298,7 @@
     },
     {
       "id": "sparkling-water",
-      "file": "sparkling-water.png",
+      "file": "sparkling-water.webp",
       "title": "Bottiglia di acqua frizzante senza marchio",
       "pageUrl": "",
       "downloadUrl": "",
@@ -312,7 +312,7 @@
     },
     {
       "id": "moretti",
-      "file": "moretti-bottle-33cl.png",
+      "file": "moretti-bottle-33cl.webp",
       "title": "Birra Moretti 33 cl illustrativa",
       "pageUrl": "",
       "downloadUrl": "",
@@ -326,7 +326,7 @@
     },
     {
       "id": "peroni",
-      "file": "peroni-33cl.png",
+      "file": "peroni-33cl.webp",
       "title": "Birra Peroni 33 cl illustrativa",
       "pageUrl": "",
       "downloadUrl": "",
@@ -340,7 +340,7 @@
     },
     {
       "id": "becks",
-      "file": "becks.png",
+      "file": "becks.webp",
       "title": "Beck's illustrativa",
       "pageUrl": "",
       "downloadUrl": "",
@@ -354,7 +354,7 @@
     },
     {
       "id": "corona",
-      "file": "corona.png",
+      "file": "corona.webp",
       "title": "Corona illustrativa",
       "pageUrl": "",
       "downloadUrl": "",
@@ -368,7 +368,7 @@
     },
     {
       "id": "tuborg",
-      "file": "tuborg.png",
+      "file": "tuborg.webp",
       "title": "Tuborg illustrativa",
       "pageUrl": "",
       "downloadUrl": "",
@@ -382,7 +382,7 @@
     },
     {
       "id": "ichnusa",
-      "file": "ichnusa.png",
+      "file": "ichnusa.webp",
       "title": "Ichnusa illustrativa",
       "pageUrl": "",
       "downloadUrl": "",
@@ -396,7 +396,7 @@
     },
     {
       "id": "pide",
-      "file": "pide-cutout.png",
+      "file": "pide-cutout.webp",
       "title": "Sliced Cheese Pide on a Ceramic Plate",
       "pageUrl": "https://www.pexels.com/photo/sliced-cheese-pide-on-a-ceramic-plate-7813733/",
       "downloadUrl": "https://images.pexels.com/photos/7813733/pexels-photo-7813733.jpeg?auto=compress&cs=tinysrgb&w=900",
@@ -412,7 +412,7 @@
     },
     {
       "id": "kebab-meal",
-      "file": "kebab-meal.png",
+      "file": "kebab-plate-grill.webp",
       "title": "Composizione menu kebab (piadina, patatine, bibita)",
       "pageUrl": "",
       "downloadUrl": "",
@@ -426,7 +426,7 @@
     },
     {
       "id": "kebab-wrap",
-      "file": "kebab-wrap.webp",
+      "file": "kebab_2.webp",
       "title": "Arrotolato kebab su fondo chiaro",
       "pageUrl": "",
       "downloadUrl": "",
@@ -440,7 +440,7 @@
     },
     {
       "id": "kebab-sandwich",
-      "file": "kebab-sandwich.webp",
+      "file": "sandwich_2.webp",
       "title": "Panino kebab su fondo chiaro",
       "pageUrl": "",
       "downloadUrl": "",
@@ -454,7 +454,7 @@
     },
     {
       "id": "menu-wrap",
-      "file": "menu-wrap.webp",
+      "file": "kebab_2.webp",
       "title": "Menu arrotolato con bibita e patatine",
       "pageUrl": "",
       "downloadUrl": "",
@@ -468,7 +468,7 @@
     },
     {
       "id": "menu-sandwich",
-      "file": "menu-sandwich.webp",
+      "file": "sandwich_2.webp",
       "title": "Menu panino con bibita e patatine",
       "pageUrl": "",
       "downloadUrl": "",
@@ -496,7 +496,7 @@
     },
     {
       "id": "pizza-margherita",
-      "file": "pizza-margherita.png",
+      "file": "pizza-margherita.webp",
       "title": "Pizza Margherita su fondo scuro",
       "pageUrl": "",
       "downloadUrl": "",
@@ -510,7 +510,7 @@
     },
     {
       "id": "pizza-marinara",
-      "file": "pizza-marinara.png",
+      "file": "pizza-marinara.webp",
       "title": "Pizza Marinara su fondo scuro",
       "pageUrl": "",
       "downloadUrl": "",
@@ -524,7 +524,7 @@
     },
     {
       "id": "pizza-biancaneve",
-      "file": "pizza-biancaneve.png",
+      "file": "pizza-biancaneve.webp",
       "title": "Pizza Biancaneve su fondo scuro",
       "pageUrl": "",
       "downloadUrl": "",
@@ -538,7 +538,7 @@
     },
     {
       "id": "pizza-prosciutto",
-      "file": "pizza-prosciutto.png",
+      "file": "pizza-prosciutto.webp",
       "title": "Pizza Prosciutto cotto su fondo scuro",
       "pageUrl": "",
       "downloadUrl": "",
@@ -552,7 +552,7 @@
     },
     {
       "id": "pizza-diavola",
-      "file": "pizza-diavola.png",
+      "file": "pizza-diavola.webp",
       "title": "Pizza Diavola su fondo scuro",
       "pageUrl": "",
       "downloadUrl": "",
@@ -566,7 +566,7 @@
     },
     {
       "id": "pizza-napoletana",
-      "file": "pizza-napoletana.png",
+      "file": "pizza-napoletana.webp",
       "title": "Pizza Napoletana su fondo scuro",
       "pageUrl": "",
       "downloadUrl": "",
@@ -580,7 +580,7 @@
     },
     {
       "id": "pizza-kebab",
-      "file": "pizza-kebab.png",
+      "file": "pizza-kebab.webp",
       "title": "Pizza Kebap su fondo scuro",
       "pageUrl": "",
       "downloadUrl": "",
@@ -594,7 +594,7 @@
     },
     {
       "id": "farinata",
-      "file": "farinata.png",
+      "file": "farinata.webp",
       "title": "Farinata su fondo scuro",
       "pageUrl": "",
       "downloadUrl": "",
@@ -608,7 +608,7 @@
     },
     {
       "id": "falafel-wrap",
-      "file": "falafel-wrap.png",
+      "file": "falafel-wrap.webp",
       "title": "Arrotolato falafel",
       "pageUrl": "",
       "downloadUrl": "",
@@ -622,7 +622,7 @@
     },
     {
       "id": "falafel-sandwich",
-      "file": "falafel-sandwich.png",
+      "file": "falafel-sandwich.webp",
       "title": "Panino falafel",
       "pageUrl": "",
       "downloadUrl": "",
@@ -636,7 +636,7 @@
     },
     {
       "id": "falafel-plate",
-      "file": "falafel-plate.png",
+      "file": "falafel-plate.webp",
       "title": "Piatto falafel",
       "pageUrl": "",
       "downloadUrl": "",
@@ -650,7 +650,7 @@
     },
     {
       "id": "kebab-plate-grill",
-      "file": "kebab-plate-grill.png",
+      "file": "kebab-plate-grill.webp",
       "title": "Piatto kebab",
       "pageUrl": "",
       "downloadUrl": "",
@@ -664,7 +664,7 @@
     },
     {
       "id": "pizza-funghi",
-      "file": "pizza-funghi.png",
+      "file": "pizza-funghi.webp",
       "title": "Pizza Funghi su fondo scuro",
       "pageUrl": "",
       "downloadUrl": "",
@@ -678,7 +678,7 @@
     },
     {
       "id": "pizza-prosciutto-funghi",
-      "file": "pizza-prosciutto-funghi.png",
+      "file": "pizza-prosciutto-funghi.webp",
       "title": "Pizza Prosciutto e Funghi su fondo scuro",
       "pageUrl": "",
       "downloadUrl": "",
@@ -692,7 +692,7 @@
     },
     {
       "id": "pizza-capricciosa",
-      "file": "pizza-capricciosa.png",
+      "file": "pizza-capricciosa.webp",
       "title": "Pizza Capricciosa su fondo scuro",
       "pageUrl": "",
       "downloadUrl": "",
@@ -706,7 +706,7 @@
     },
     {
       "id": "pizza-four-cheese",
-      "file": "pizza-four-cheese.png",
+      "file": "pizza-four-cheese.webp",
       "title": "Pizza 4 Formaggi su fondo scuro",
       "pageUrl": "",
       "downloadUrl": "",
@@ -720,7 +720,7 @@
     },
     {
       "id": "pizza-four-seasons",
-      "file": "pizza-four-seasons.png",
+      "file": "pizza-four-seasons.webp",
       "title": "Pizza 4 Stagioni su fondo scuro",
       "pageUrl": "",
       "downloadUrl": "",
@@ -734,7 +734,7 @@
     },
     {
       "id": "pizza-salsiccia",
-      "file": "pizza-salsiccia.png",
+      "file": "pizza-salsiccia.webp",
       "title": "Pizza Salsiccia",
       "pageUrl": "",
       "downloadUrl": "",
@@ -748,7 +748,7 @@
     },
     {
       "id": "pizza-salsiccia-friarielli",
-      "file": "pizza-salsiccia-friarielli.png",
+      "file": "pizza-salsiccia-friarielli.webp",
       "title": "Pizza Salsiccia e Friarielli",
       "pageUrl": "",
       "downloadUrl": "",
@@ -762,7 +762,7 @@
     },
     {
       "id": "pizza-wurstel",
-      "file": "pizza-wurstel.png",
+      "file": "pizza-wurstel.webp",
       "title": "Pizza Würstel",
       "pageUrl": "",
       "downloadUrl": "",
@@ -776,7 +776,7 @@
     },
     {
       "id": "pizza-americana",
-      "file": "pizza-americana.png",
+      "file": "pizza-americana.webp",
       "title": "Pizza Americana",
       "pageUrl": "",
       "downloadUrl": "",
@@ -790,7 +790,7 @@
     },
     {
       "id": "pizza-valdostana",
-      "file": "pizza-valdostana.png",
+      "file": "pizza-valdostana.webp",
       "title": "Pizza Valdostana",
       "pageUrl": "",
       "downloadUrl": "",
@@ -804,7 +804,7 @@
     },
     {
       "id": "pizza-bismarck",
-      "file": "pizza-bismarck.png",
+      "file": "pizza-bismarck.webp",
       "title": "Pizza Bismarck",
       "pageUrl": "",
       "downloadUrl": "",
@@ -818,7 +818,7 @@
     },
     {
       "id": "pizza-vegetariana",
-      "file": "pizza-vegetariana.png",
+      "file": "pizza-vegetariana.webp",
       "title": "Pizza Vegetariana",
       "pageUrl": "",
       "downloadUrl": "",
@@ -832,7 +832,7 @@
     },
     {
       "id": "pizza-tonno",
-      "file": "pizza-tonno.png",
+      "file": "pizza-tonno.webp",
       "title": "Pizza Tonno",
       "pageUrl": "",
       "downloadUrl": "",
@@ -846,7 +846,7 @@
     },
     {
       "id": "pizza-tuna",
-      "file": "pizza-tuna.png",
+      "file": "pizza-tuna.webp",
       "title": "Pizza Tonno e Cipolla",
       "pageUrl": "",
       "downloadUrl": "",
@@ -860,7 +860,7 @@
     },
     {
       "id": "pizza-tonno-olive",
-      "file": "pizza-tonno-olive.png",
+      "file": "pizza-tonno-olive.webp",
       "title": "Pizza Tonno e Olive",
       "pageUrl": "",
       "downloadUrl": "",

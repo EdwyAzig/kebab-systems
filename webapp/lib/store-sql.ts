@@ -25,7 +25,24 @@ function hydrateOrder(row: { payload: string; status: string; version: number })
 }
 
 export async function listOrders(ownerId: string): Promise<Order[]> {
-  const rows = await getDb().select().from(demoOrders).where(eq(demoOrders.ownerId, ownerId)).orderBy(desc(demoOrders.createdAt)).limit(100);
+  const db = getDb();
+  let rows = await db.select().from(demoOrders).where(eq(demoOrders.ownerId, ownerId)).orderBy(desc(demoOrders.createdAt)).limit(100);
+  if (rows.length === 0) {
+    const { buildDemoSeedOrders } = await import('./demo-seed');
+    for (const order of buildDemoSeedOrders()) {
+      await db.insert(demoOrders).values({
+        id: order.id,
+        ownerId,
+        idempotencyKey: `seed-${order.id}`,
+        requestHash: `seed-${order.id}`,
+        payload: JSON.stringify(order),
+        status: order.status,
+        version: order.version,
+        createdAt: order.createdAt,
+      }).onConflictDoNothing();
+    }
+    rows = await db.select().from(demoOrders).where(eq(demoOrders.ownerId, ownerId)).orderBy(desc(demoOrders.createdAt)).limit(100);
+  }
   const orders = rows.map(hydrateOrder);
   await backfillPickupNumbers(ownerId, rows, orders);
   await repairDuplicatePickupNumbers(ownerId, rows, orders);

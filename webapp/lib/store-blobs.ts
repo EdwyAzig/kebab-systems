@@ -88,7 +88,20 @@ function repairPickupNumbers(orders: Order[]): Order[] {
 }
 
 export async function listOrders(ownerId: string): Promise<Order[]> {
-  const rows = await readOrders(ownerId);
+  let rows = await readOrders(ownerId);
+  if (rows.length === 0) {
+    const { buildDemoSeedOrders } = await import('./demo-seed');
+    rows = buildDemoSeedOrders().map((order) => ({
+      id: order.id,
+      idempotencyKey: `seed-${order.id}`,
+      requestHash: `seed-${order.id}`,
+      payload: order,
+      status: order.status,
+      version: order.version,
+      createdAt: order.createdAt,
+    }));
+    await writeOrders(ownerId, rows);
+  }
   const orders = repairPickupNumbers(rows.map(hydrateOrder));
   let dirty = false;
   for (const order of orders) {
