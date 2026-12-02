@@ -9,6 +9,8 @@ import {
   listAvailableSlots,
   type PickupSlot,
 } from '../lib/pickup-slots';
+import { businessSettings } from '../lib/business-settings';
+import { serviceOpen } from '../lib/service-calendar';
 
 export type PickupMode = 'asap' | 'scheduled';
 
@@ -30,6 +32,7 @@ export default function PickupSelector({
   const slots = listAvailableSlots(settings, orders);
   const dayLabel = slots[0] ? formatSlotDayLabel(slots[0].startIso) : 'Oggi';
   const scheduledEnabled = settings.scheduledPickupEnabled;
+  const asapAvailable = !businessSettings(settings).schedule.enabled || (serviceOpen(settings) && serviceOpen(settings, new Date(Date.now() + settings.preparationMinutes * 60000)));
   const [showAllSlots, setShowAllSlots] = useState(false);
   const visibleSlots = showAllSlots ? slots : slots.slice(0, 6);
 
@@ -44,6 +47,7 @@ export default function PickupSelector({
           type="button"
           role="radio"
           aria-checked={mode === 'asap'}
+          disabled={!asapAvailable}
           className={`pickup-mode-card${mode === 'asap' ? ' selected' : ''}`}
           onClick={() => onMode('asap')}
         >
@@ -52,7 +56,7 @@ export default function PickupSelector({
           </span>
           <span className="pickup-mode-copy">
             <strong>Appena possibile</strong>
-            <small>Pronto tra circa {settings.preparationMinutes} minuti</small>
+            <small>{asapAvailable ? `Pronto tra circa ${settings.preparationMinutes} minuti` : 'Locale chiuso o fine del turno'}</small>
           </span>
           <span className="pickup-mode-check" aria-hidden="true">
             {mode === 'asap' ? <Check size={16} /> : null}
@@ -71,7 +75,7 @@ export default function PickupSelector({
             </span>
             <span className="pickup-mode-copy">
               <strong>Programma il ritiro</strong>
-              <small>Scegli l’orario più comodo per te</small>
+              <small>Scegli una fascia disponibile</small>
             </span>
             <span className="pickup-mode-check" aria-hidden="true">
               {mode === 'scheduled' ? <Check size={16} /> : null}
@@ -87,7 +91,7 @@ export default function PickupSelector({
             <span>{dayLabel.replace(/^Oggi · /, '')}</span>
           </div>
           {slots.length === 0 ? (
-            <p className="pickup-slot-empty">Nessuna fascia disponibile per oggi. Scegli «Appena possibile» oppure riprova più tardi.</p>
+              <p className="pickup-slot-empty">Nessuna fascia disponibile per oggi. Controlla gli orari del locale o riprova più tardi.</p>
           ) : (
             <div className="pickup-slot-grid" role="listbox" aria-label="Orari disponibili">
               {visibleSlots.map((slot) => (

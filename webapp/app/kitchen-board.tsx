@@ -1,369 +1,100 @@
 'use client';
-
-import { useEffect, useMemo, useState } from 'react';
-import {
-  Bell,
-  BellOff,
-  ChefHat,
-  Maximize2,
-  Minimize2,
-  Plus,
-  RefreshCw,
-  Search,
-  X,
-} from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AlertCircle, Bell, BellOff, ChefHat, ChevronDown, ClipboardList, Maximize2, Minimize2, Plus, RefreshCw, Search, X } from 'lucide-react';
 import type { Settings } from '../lib/catalog';
 import type { Order, OrderStatus } from '../lib/domain';
-import {
-  isKitchenLate,
-  isScheduledHeld,
-  productionSummary,
-  sortByKitchenPriority,
-} from '../lib/kitchen';
+import { isScheduledHeld, kitchenAttention, kitchenPickupLabel, productionSummary, sortByKitchenPriority, structureLineChoices } from '../lib/kitchen';
+import type { ProductionRow } from '../lib/kitchen';
 import { formatOrderTime, kitchenStatusLabels } from '../lib/order-display';
+import { businessSettings } from '../lib/business-settings';
+import { serviceOpen } from '../lib/service-calendar';
 import KitchenTicket from './kitchen-ticket';
+import KitchenQueue from './kitchen-queue';
+import Modal from './ui/modal';
 
 type KitchenTab = 'board' | 'scheduled' | 'history';
-
-export default function KitchenBoard({
-  orders,
-  settings,
-  busy,
-  sound,
-  lastSync,
-  connected,
-  fullscreen,
-  onToggleFullscreen,
-  onToggleSound,
-  onRefresh,
-  onCounterOrder,
-  onStatus,
-  onPay,
-  onBumpPickup,
-  onToggleLine,
-  onReject,
-}: {
-  orders: Order[];
-  settings: Settings;
-  busy: boolean;
-  sound: boolean;
-  lastSync: string;
-  connected: boolean;
-  fullscreen: boolean;
-  onToggleFullscreen: () => void;
-  onToggleSound: () => void;
-  onRefresh: () => void;
-  onCounterOrder: () => void;
-  onStatus: (order: Order, status: OrderStatus) => void;
-  onPay: (order: Order) => void;
-  onBumpPickup: (order: Order, minutes: number) => void;
-  onToggleLine: (order: Order, index: number) => void;
-  onReject: (order: Order) => void;
-}) {
+type QueueFilter = 'all' | 'received' | 'preparing' | 'ready' | 'attention';
+type Props = {
+  orders: Order[]; settings: Settings; busy: boolean; sound: boolean; lastSync: string; connected: boolean; fullscreen: boolean;
+  onToggleFullscreen: () => void; onToggleSound: () => void; onRefresh: () => void; onCounterOrder: () => void;
+  onStatus: (order: Order, status: OrderStatus) => void; onPay: (order: Order) => void;
+  onBumpPickup: (order: Order, minutes: number) => void; onToggleLine: (order: Order, index: number) => void;
+  onPacking: (order: Order, checked: number[], accessories: boolean) => void; onReject: (order: Order) => void;
+  onPrepareBatch: (members: ProductionRow['members']) => void;
+};
+export default function KitchenBoard({ orders, settings, busy, sound, lastSync, connected, fullscreen, onToggleFullscreen, onToggleSound, onRefresh, onCounterOrder, onStatus, onPay, onBumpPickup, onToggleLine, onPacking, onReject, onPrepareBatch }: Props) {
   const [tab, setTab] = useState<KitchenTab>('board');
   const [now, setNow] = useState(() => Date.now());
-  const [query, setQuery] = useState('');
-  const [productionOpen, setProductionOpen] = useState(false);
-
+  const [query, setQuery] = useState(''); const [searchOpen, setSearchOpen] = useState(false); const searchField = useRef<HTMLInputElement>(null); const [queueFilter, setQueueFilter] = useState<QueueFilter>('all');
+  const [sort, setSort] = useState<'pickup' | 'received'>('pickup');
+  const [mode, setMode] = useState<'orders' | 'quantities'>('orders');
+  const [opened, setOpened] = useState<string | null>(null);
+  const controls = useRef<HTMLDivElement>(null); const firstView = useRef(true);
+  useEffect(() => { if (searchOpen) searchField.current?.focus(); }, [searchOpen]);
+  const [newCount, setNewCount] = useState(0); const knownIds = useRef<Set<string> | null>(null);
+  const config = businessSettings(settings); const batchEnabled = config.kitchen.batchPreparationEnabled;
+  const quantities = mode === 'quantities' && batchEnabled && tab === 'board';
+  useEffect(() => { const timer = setInterval(() => setNow(Date.now()), 15000); return () => clearInterval(timer); }, []);
   useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(timer);
-  }, []);
-
+    const ids = new Set(orders.map(order => order.id));
+    if (knownIds.current) {
+      const arrived = orders.filter(order => !knownIds.current!.has(order.id) && order.status === 'received').length;
+      if (arrived) setNewCount(count => count + arrived);
+    }
+    knownIds.current = ids;
+  }, [orders]);
   useEffect(() => {
     if (!fullscreen) return;
-    function onKey(event: KeyboardEvent) {
-      if (event.key === 'Escape') onToggleFullscreen();
-    }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape' && !document.querySelector('dialog[open]')) onToggleFullscreen(); };
+    window.addEventListener('keydown', escape); return () => window.removeEventListener('keydown', escape);
   }, [fullscreen, onToggleFullscreen]);
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return orders;
-    return orders.filter((order) => {
-      const hay = [
-        order.customerName,
-        order.code,
-        String(order.pickupNumber ?? ''),
-        ...order.lines.map((line) => line.name),
-      ]
-        .join(' ')
-        .toLowerCase();
-      return hay.includes(q);
-    });
-  }, [orders, query]);
-
-  const scheduled = useMemo(
-    () =>
-      sortByKitchenPriority(
-        filtered.filter((order) => isScheduledHeld(order, settings.preparationMinutes, now)),
-        now,
-      ),
-    [filtered, settings.preparationMinutes, now],
-  );
-
-  const incoming = useMemo(
-    () =>
-      sortByKitchenPriority(
-        filtered.filter((order) => order.status === 'received' && !isScheduledHeld(order, settings.preparationMinutes, now)),
-        now,
-      ),
-    [filtered, settings.preparationMinutes, now],
-  );
-
-  const preparing = useMemo(
-    () => sortByKitchenPriority(filtered.filter((order) => order.status === 'preparing'), now),
-    [filtered, now],
-  );
-
-  const ready = useMemo(
-    () => sortByKitchenPriority(filtered.filter((order) => order.status === 'ready'), now),
-    [filtered, now],
-  );
-
-  const history = useMemo(
-    () =>
-      filtered
-        .filter((order) => order.status === 'collected' || order.status === 'rejected')
-        .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
-    [filtered],
-  );
-
-  const lateCount = filtered.filter((order) => isKitchenLate(order, now)).length;
-  const production = productionSummary([...incoming, ...preparing]);
-  const productionTotal = production.reduce((sum, row) => sum + row.quantity, 0);
-
+  const scheduled = orders.filter(order => isScheduledHeld(order, settings.preparationMinutes, now));
+  const active = orders.filter(order => ['received', 'preparing', 'ready'].includes(order.status) && !isScheduledHeld(order, settings.preparationMinutes, now));
+  const attention = active.filter(order => kitchenAttention(order, settings.preparationMinutes, now));
+  const history = orders.filter(order => ['collected', 'rejected'].includes(order.status));
+  const counts = { received: active.filter(order => order.status === 'received').length, preparing: active.filter(order => order.status === 'preparing').length, ready: active.filter(order => order.status === 'ready').length };
+  const visible = useMemo(() => {
+    let list = tab === 'scheduled' ? scheduled : tab === 'history' ? history : active;
+    const q = query.trim().toLocaleLowerCase('it');
+    if (q) list = list.filter(order => [order.code, String(order.pickupNumber ?? ''), order.customerName, order.customerNote ?? '', ...order.lines.flatMap(line => [line.name, ...line.choices, ...line.omitted, line.note])].join(' ').toLocaleLowerCase('it').includes(q));
+    if (tab === 'board' && !quantities && queueFilter !== 'all') list = list.filter(order => queueFilter === 'attention' ? kitchenAttention(order, settings.preparationMinutes, now) : order.status === queueFilter);
+    if (tab === 'history') return [...list].sort((a,b) => b.createdAt.localeCompare(a.createdAt));
+    return sort === 'received' ? [...list].sort((a,b) => a.createdAt.localeCompare(b.createdAt)) : sortByKitchenPriority(list, now);
+  }, [orders, query, tab, queueFilter, quantities, sort, now, settings.preparationMinutes]);
+  useEffect(() => { if (firstView.current) { firstView.current = false; return; } controls.current?.scrollIntoView({ block: 'start' }); }, [tab, queueFilter, mode, sort]);
+  const production = productionSummary(visible);
+  const current = orders.find(order => order.id === opened);
+  const open = settings.acceptingOrders && (!config.schedule.enabled || serviceOpen(settings));
+  function focusAttention() { setTab('board'); setMode('orders'); setQueueFilter('attention'); setQuery(''); setNewCount(0); }
   function ticketProps(order: Order) {
-    return {
-      order,
-      busy,
-      compact: fullscreen,
-      onAccept: () => onStatus(order, 'preparing'),
-      onReject: () => onReject(order),
-      onReady: () => onStatus(order, 'ready'),
-      onCollect: () => onStatus(order, 'collected'),
-      onPay: () => onPay(order),
-      onUndo: () => {
-        if (order.status === 'preparing') onStatus(order, 'received');
-        else if (order.status === 'ready') onStatus(order, 'preparing');
-      },
-      onBumpPickup: (minutes: number) => onBumpPickup(order, minutes),
-      onToggleLine: (index: number) => onToggleLine(order, index),
-    };
+    return { order, busy: busy || !connected, compact: fullscreen, packingEnabled: config.packing.enabled, accessoriesRequired: config.packing.checkAccessories,
+      onPacking: (checked: number[], accessories: boolean) => onPacking(order, checked, accessories),
+      onAccept: () => onStatus(order, 'preparing'), onReject: () => { setOpened(null); onReject(order); },
+      onReady: () => onStatus(order, 'ready'), onCollect: () => onStatus(order, 'collected'), onPay: () => onPay(order),
+      onUndo: () => onStatus(order, order.status === 'ready' ? 'preparing' : 'received'),
+      onBumpPickup: (minutes: number) => onBumpPickup(order, minutes), onToggleLine: (index: number) => onToggleLine(order, index) };
   }
-
-  return (
-    <div className={`kds-shell${fullscreen ? ' is-fullscreen' : ''}`}>
-      <header className="kds-top">
-        <div className="kds-top-copy">
-          <h1>
-            La cucina<span>.</span>
-          </h1>
-          <p className={`kds-connection${connected ? ' online' : ' offline'}`}>
-            <i />
-            {connected
-              ? settings.acceptingOrders
-                ? 'Connesso · Ordini aperti'
-                : 'Connesso · Ordini in pausa'
-              : 'Connessione interrotta'}
-          </p>
-        </div>
-        <div className="kds-top-actions">
-          <button type="button" className="secondary" onClick={onToggleSound} aria-pressed={sound}>
-            {sound ? <Bell size={17} /> : <BellOff size={17} />}
-            {sound ? 'Suono' : 'Mutato'}
-          </button>
-          <button type="button" className="secondary" onClick={onToggleFullscreen}>
-            {fullscreen ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
-            {fullscreen ? 'Esci' : 'Schermo intero'}
-          </button>
-          <button type="button" className="primary" onClick={onCounterOrder}>
-            <Plus size={17} /> Ordine al banco
-          </button>
-        </div>
-      </header>
-
-      <div className="kds-counters" aria-label="Riepilogo operativo">
-        <div className="kds-counter tone-new">
-          <span>Da accettare</span>
-          <strong>{incoming.length}</strong>
-        </div>
-        <div className="kds-counter tone-prep">
-          <span>In preparazione</span>
-          <strong>{preparing.length}</strong>
-        </div>
-        <div className="kds-counter tone-ready">
-          <span>Pronti</span>
-          <strong>{ready.length}</strong>
-        </div>
-        <div className={`kds-counter tone-late${lateCount ? ' active' : ''}`}>
-          <span>In ritardo</span>
-          <strong>{lateCount}</strong>
-        </div>
-      </div>
-
-      <div className="kds-toolbar">
-        <div className="kds-tabs" role="tablist" aria-label="Sezioni cucina">
-          {(
-            [
-              ['board', 'Board operativa'],
-              ['scheduled', `Programmati${scheduled.length ? ` (${scheduled.length})` : ''}`],
-              ['history', 'Storico'],
-            ] as const
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={tab === id}
-              className={tab === id ? 'active' : ''}
-              onClick={() => setTab(id)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <div className="kds-toolbar-tools">
-          <label className="kds-search">
-            <Search size={16} />
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Cerca nome o numero…"
-              aria-label="Cerca ordini in cucina"
-            />
-          </label>
-          <button type="button" className="secondary" onClick={() => setProductionOpen(true)}>
-            <ChefHat size={16} /> Da preparare
-          </button>
-          <button type="button" className="text-button" onClick={onRefresh}>
-            <RefreshCw size={15} />
-            {lastSync ? formatOrderTime(lastSync) : 'Aggiorna'}
-          </button>
-        </div>
-      </div>
-
-      {tab === 'board' && (
-        <div className="kds-board">
-          <section className="kds-column tone-new">
-            <header>
-              <h2>Nuovi</h2>
-              <b>{incoming.length}</b>
-            </header>
-            <div className="kds-column-body">
-              {incoming.map((order) => (
-                <KitchenTicket key={order.id} {...ticketProps(order)} />
-              ))}
-              {incoming.length === 0 && <p className="kds-column-empty">Nessun nuovo ordine</p>}
-            </div>
-          </section>
-          <section className="kds-column tone-prep">
-            <header>
-              <h2>Preparazione</h2>
-              <b>{preparing.length}</b>
-            </header>
-            <div className="kds-column-body">
-              {preparing.map((order) => (
-                <KitchenTicket key={order.id} {...ticketProps(order)} />
-              ))}
-              {preparing.length === 0 && <p className="kds-column-empty">Niente in preparazione</p>}
-            </div>
-          </section>
-          <section className="kds-column tone-ready">
-            <header>
-              <h2>Pronti</h2>
-              <b>{ready.length}</b>
-            </header>
-            <div className="kds-column-body">
-              {ready.map((order) => (
-                <KitchenTicket key={order.id} {...ticketProps(order)} />
-              ))}
-              {ready.length === 0 && <p className="kds-column-empty">Gli ordini pronti appariranno qui</p>}
-            </div>
-          </section>
-        </div>
-      )}
-
-      {tab === 'scheduled' && (
-        <div className="kds-list-panel">
-          {scheduled.length === 0 ? (
-            <div className="kds-empty-panel">
-              <h2>Nessun ordine programmato</h2>
-              <p>Gli ordini con ritiro più avanti restano qui finché non è il momento di prepararli.</p>
-            </div>
-          ) : (
-            <div className="kds-list-grid">
-              {scheduled.map((order) => (
-                <KitchenTicket key={order.id} {...ticketProps(order)} />
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      {tab === 'history' && (
-        <div className="kds-list-panel">
-          {history.length === 0 ? (
-            <div className="kds-empty-panel">
-              <h2>Storico vuoto</h2>
-              <p>Qui trovi gli ordini consegnati o rifiutati.</p>
-            </div>
-          ) : (
-            <div className="kds-list-grid">
-              {history.map((order) => (
-                <KitchenTicket key={order.id} {...ticketProps(order)} />
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      <footer className="kds-footer">
-        <span>Aggiornamento automatico ogni 7 secondi</span>
-        <span>
-          {formatOrderTime(new Date(now).toISOString())} · Modalità demo
-          {history[0] ? ` · Ultimo: ${kitchenStatusLabels[history[0].status]}` : ''}
-        </span>
-      </footer>
-
-      {productionOpen && (
-        <div className="kds-production-overlay" role="dialog" aria-modal="true" aria-label="Da preparare">
-          <div className="kds-production-panel">
-            <header>
-              <div>
-                <h2>
-                  <ChefHat size={18} /> Da preparare
-                </h2>
-                <p>Riepilogo degli ordini in lavorazione</p>
-              </div>
-              <button type="button" className="kds-icon-btn" onClick={() => setProductionOpen(false)} aria-label="Chiudi">
-                <X size={18} />
-              </button>
-            </header>
-            {production.length === 0 ? (
-              <p className="kds-column-empty">Nessun prodotto da preparare al momento.</p>
-            ) : (
-              <ul className="kds-production-list">
-                {production.map((row) => (
-                  <li key={row.key}>
-                    <strong>{row.quantity}×</strong>
-                    <span>{row.name}</span>
-                    <i style={{ width: `${Math.min(100, row.quantity * 12)}%` }} />
-                  </li>
-                ))}
-              </ul>
-            )}
-            <footer>
-              <span>Totale da preparare</span>
-              <strong>
-                {productionTotal} {productionTotal === 1 ? 'prodotto' : 'prodotti'}
-              </strong>
-            </footer>
-          </div>
-        </div>
-      )}
+  return <div className={'kds-shell order-workspace' + (fullscreen ? ' is-fullscreen' : '')}>
+    <header className="kds-top"><div className="kds-top-copy"><h1>Ordini<span>.</span></h1><p className={'kds-connection ' + (connected ? 'online' : 'offline')}><i />{connected ? open ? 'Connesso · Ordini aperti' : 'Connesso · Servizio chiuso o in pausa' : 'Connessione interrotta · aggiornamenti sospesi'}</p></div><div className="kds-top-actions">
+      <button className="secondary" onClick={onToggleSound} aria-label={sound ? 'Disattiva suono nuovi ordini' : 'Attiva suono nuovi ordini'} aria-pressed={sound}>{sound ? <Bell size={18} /> : <BellOff size={18} />}<span>{sound ? 'Suono attivo' : 'Suono spento'}</span></button>
+      <button className="secondary" onClick={onToggleFullscreen} aria-label={fullscreen ? 'Esci da schermo intero' : 'Schermo intero'}>{fullscreen ? <Minimize2 size={18} /> : <Maximize2 size={18} />}<span>{fullscreen ? 'Esci' : 'Schermo intero'}</span></button>
+      <button className="secondary order-search-toggle" aria-label={searchOpen ? 'Chiudi ricerca ordini' : 'Mostra ricerca ordini'} aria-expanded={searchOpen} onClick={() => { setSearchOpen(!searchOpen); if (searchOpen) setQuery(''); }}><Search size={18} /></button><button className="secondary kds-counter-order" onClick={onCounterOrder}><Plus size={18} />Ordine al banco</button>
+    </div></header>
+    {(attention.length > 0 || newCount > 0) && <section className="kitchen-attention" aria-label="Richiami ordini"><AlertCircle size={20} /><div><strong>{attention.length ? attention.length + (attention.length === 1 ? ' ordine da controllare' : ' ordini da controllare') : newCount + (newCount === 1 ? ' nuovo ordine arrivato' : ' nuovi ordini arrivati')}</strong>{newCount > 0 && <small className="kitchen-new-arrivals" role="status">{newCount} {newCount === 1 ? 'nuovo ordine arrivato' : 'nuovi ordini arrivati'}</small>}<p>{attention.length ? 'Ci sono comande in attesa o oltre il tempo previsto.' : 'La coda è aggiornata. Il lavoro aperto resta al suo posto.'}</p></div><button onClick={attention.length ? focusAttention : () => { setTab('board'); setMode('orders'); setQueueFilter('received'); setQuery(''); setNewCount(0); }}>Vedi ordini</button></section>}
+    <div className="order-controls-anchor" ref={controls} aria-hidden="true" /><div className="order-controls">
+      <nav className="order-periods" aria-label="Sezioni ordini">{([['board','In corso',active.length],['scheduled','Programmati',scheduled.length],['history','Storico',history.length]] as const).map(([id,label,count]) => <button key={id} aria-current={tab === id ? 'page' : undefined} onClick={() => { setTab(id); setQueueFilter('all'); }}>{label}<b>{count}</b></button>)}</nav>
+      <div className={'order-search-row' + (searchOpen || query ? ' is-open' : '')}><label className="kds-search"><Search size={18} /><input ref={searchField} value={query} onChange={event => setQuery(event.target.value)} placeholder="Numero, nome o prodotto…" aria-label="Cerca ordini" />{query && <button aria-label="Cancella ricerca ordini" onClick={() => setQuery('')}><X size={17} /></button>}</label><button className="order-refresh" aria-label="Aggiorna ordini" onClick={onRefresh}><RefreshCw size={18} /></button></div>
+      {tab === 'board' && !quantities && <nav className="queue-filters" aria-label="Stato degli ordini">{([['all','Tutti',active.length],['received','Nuovi',counts.received],['preparing','Prepara',counts.preparing],['ready','Pronti',counts.ready]] as const).map(([id,label,count]) => <button key={id} aria-pressed={queueFilter === id} onClick={() => { setQueueFilter(id); setMode('orders'); setNewCount(0); }}>{label}<b>{count}</b></button>)}{queueFilter === 'attention' && <button aria-pressed="true" onClick={() => setQueueFilter('all')}>Da controllare <X size={14} /></button>}</nav>}
     </div>
-  );
+    <div className="order-view-options">{tab === 'board' && batchEnabled ? <nav className="order-modes" aria-label="Vista di preparazione"><button aria-pressed={!quantities} onClick={() => setMode('orders')}><ClipboardList size={16} />Per ordine</button><button aria-pressed={quantities} onClick={() => setMode('quantities')}><ChefHat size={16} />Per quantità</button></nav> : <span className="order-result-count">{visible.length} {visible.length === 1 ? 'ordine' : 'ordini'}</span>}<label className="order-sort"><span>Ordina</span><select aria-label="Ordinamento ordini" value={sort} onChange={event => setSort(event.target.value as typeof sort)}><option value="pickup">Prima da ritirare</option><option value="received">Prima ricevuti</option></select><ChevronDown size={15} /></label></div>
+    {quantities ? <section className="batch-workspace"><div className="batch-explainer"><strong>Ricette uguali, preparate insieme</strong><p>Solo righe ancora da preparare di ordini accettati. Ogni comanda mantiene il proprio confezionamento.</p>{counts.received > 0 && <button className="text-button" onClick={() => { setMode('orders'); setQueueFilter('received'); }}>{counts.received} nuovi ordini da accettare</button>}</div>{production.map(row => <article className="batch-row" key={row.key}><header><strong>{row.quantity}×</strong><div><h2>{row.name}</h2><p>Primo ritiro {formatOrderTime(row.pickup)}</p></div></header><ul className="kds-line-meta">{structureLineChoices(row.line).map((choice,i) => <li key={i} className={'kds-choice-' + choice.kind}>{choice.label}{choice.value ? ': ' + choice.value : ''}</li>)}</ul>{row.note && <p className="queue-warning note">{row.note}</p>}<div className="batch-destinations">{[...new Set(row.members.map(member => member.orderId))].map(id => { const order = orders.find(item => item.id === id); return order && <button key={id} onClick={() => setOpened(id)}>{kitchenPickupLabel(order)}</button>; })}</div><button className="primary" disabled={busy || !connected} onClick={() => onPrepareBatch(row.members)}>Segna {row.quantity} {row.quantity === 1 ? 'preparato' : 'preparati'}</button></article>)}{!production.length && <div className="kds-empty-panel"><h2>Nessuna preparazione da riunire</h2><p>Accetta le nuove comande oppure controlla gli ordini già preparati.</p><button className="secondary" onClick={() => { setMode('orders'); setQueueFilter('all'); }}>Torna agli ordini</button></div>}</section> : <>
+      <div className="kitchen-mobile-list"><KitchenQueue orders={visible} now={now} preparationMinutes={settings.preparationMinutes} busy={busy || !connected} onOpen={order => setOpened(order.id)} onAccept={order => onStatus(order,'preparing')} /></div>
+      <div className="kitchen-desktop-board">{tab === 'board' ? <div className="kds-board">{([['received','Nuovi','new'],['preparing','Preparazione','prep'],['ready','Pronti','ready']] as const).map(([status,label,tone]) => <section key={status} className={'kds-column tone-' + tone}><header><h2>{label}</h2><b>{visible.filter(order => order.status === status).length}</b></header><div className="kds-column-body">{visible.filter(order => order.status === status).map(order => <KitchenTicket key={order.id} {...ticketProps(order)} />)}</div></section>)}</div> : <div className="kds-list-grid">{visible.map(order => <KitchenTicket key={order.id} {...ticketProps(order)} />)}</div>}</div>
+      {!visible.length && <div className="kds-empty-panel"><h2>{query ? 'Nessun ordine trovato' : tab === 'scheduled' ? 'Nessun ordine programmato' : tab === 'history' ? 'Nessun ordine nello storico' : 'Nessun ordine in questa vista'}</h2><p>{query || queueFilter !== 'all' ? 'Cambia ricerca o torna alla coda completa.' : 'Le nuove comande compariranno qui.'}</p>{(query || queueFilter !== 'all') && <button className="secondary" onClick={() => { setQuery(''); setQueueFilter('all'); }}>Mostra tutti</button>}</div>}
+    </>}
+    <footer className="kds-footer"><span>{connected ? 'Aggiornamento ogni 7 secondi' : 'Ultimi dati ricevuti: controlla la connessione'}</span><span>{lastSync ? formatOrderTime(lastSync) : 'Sincronizzazione…'} · Demo</span></footer>
+    <p className="kitchen-notification-note">Richiami e suono funzionano con questa schermata aperta. Non sono notifiche push a telefono bloccato.</p>
+    {opened && <Modal title={'Ordine ' + (current ? kitchenPickupLabel(current) : '')} onClose={() => setOpened(null)} icon={ClipboardList} className="kitchen-order-dialog">{current ? <><div className="order-dialog-context"><span>{current.customerName}</span><span>Ritiro {formatOrderTime(current.pickup)}</span></div><p className={'order-dialog-status status-' + current.status}>{kitchenStatusLabels[current.status]}</p>{kitchenAttention(current, settings.preparationMinutes, now) && <p className="queue-reminder"><AlertCircle size={16} />{kitchenAttention(current, settings.preparationMinutes, now)}</p>}<KitchenTicket {...ticketProps(current)} /><p className="order-dialog-hint">Chiudi per tornare allo stesso punto della coda.</p></> : <p>Questo ordine non è più tra quelli caricati. Aggiorna la coda.</p>}</Modal>}
+  </div>;
 }

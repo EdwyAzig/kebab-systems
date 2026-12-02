@@ -1,6 +1,7 @@
 import { buildMenuLibrary } from './menu-library.ts';
 import { resolveFriesGroup, resolveFriesPhoto } from './menu-editing.ts';
 import type { FriesPackaging } from './menu-editing.ts';
+import type { BusinessSettings } from './business-settings.ts';
 import { resolveDrinkAvailability } from './drink-availability.ts';
 export const allergens = [
   ['gluten', 'Cereali con glutine'], ['crustaceans', 'Crostacei'], ['eggs', 'Uova'],
@@ -37,7 +38,7 @@ const menuLibrary = buildMenuLibrary();
 export const products = menuLibrary.products;
 const starterIds = new Set(menuLibrary.starterIds);
 export type ProductOverride = { enabled: boolean; name: string; description: string; ingredients: string; priceCents: number; photoId: string; allergens: AllergenId[]; mayContain: AllergenId[]; allergensConfirmed: boolean; optionGroups: OptionGroup[]; menuPhoto?: MenuPhoto };
-export type Settings = { catalogVersion?: number; friesPackaging?: FriesPackaging; name: string; tagline: string; acceptingOrders: boolean; preparationMinutes: number; scheduledPickupEnabled: boolean; slotMinutes: 10 | 15; ordersPerSlot: number; serviceHours: { open: string; close: string }; enabledCategories: string[]; products: Record<string, ProductOverride>; customProducts: { id: string; categoryId: string }[] };
+export type Settings = { business?: BusinessSettings; catalogVersion?: number; friesPackaging?: FriesPackaging; name: string; tagline: string; acceptingOrders: boolean; preparationMinutes: number; scheduledPickupEnabled: boolean; slotMinutes: 10 | 15; ordersPerSlot: number; serviceHours: { open: string; close: string }; enabledCategories: string[]; products: Record<string, ProductOverride>; customProducts: { id: string; categoryId: string }[] };
 const starterCategories = ['kebab', 'menus', 'pizza', 'calzone', 'plates', 'tacos', 'fries', 'desserts', 'drinks'];
 export function defaultSettings(): Settings {
   return { catalogVersion: 15, friesPackaging: 'both', name: 'Istanbul Kebab', tagline: 'Il tuo kebab di quartiere, a Torino.', acceptingOrders: true, preparationMinutes: 15, scheduledPickupEnabled: true, slotMinutes: 15, ordersPerSlot: 4, serviceHours: { open: '11:00', close: '22:30' }, customProducts: [],

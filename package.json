@@ -7,6 +7,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "stato": "node scripts/project.mjs status",
-    "verifica": "node scripts/project.mjs check"
+    "verifica": "node scripts/project.mjs check",
+    "commerciale": "node platform-site/server.mjs"
   }
 }

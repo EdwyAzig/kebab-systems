@@ -7,6 +7,9 @@ import { DomainError, nextStatusAllowed, quote } from './domain';
 import type { CartLine, Order, OrderStatus, PaymentStatus } from './domain';
 import { romeDayKey } from './order-display';
 import { validatePickupChoice } from './pickup-slots';
+import { quoteBenefits } from './order-benefits';
+import { checkPacking, validatePacking } from './business-domain';
+import { BusinessError, businessSettings } from './business-settings';
 
 export async function loadSettings(ownerId: string): Promise<Settings> {
   const rows = await getDb().select().from(restaurantSettings).where(eq(restaurantSettings.ownerId, ownerId)).limit(1);
@@ -136,6 +139,9 @@ export async function createOrder(ownerId: string, data: {
   key: string;
   channel?: 'web' | 'counter';
   customerNote?: string;
+  customerId?: string;
+  promotionCode?: string;
+  rewardCode?: string;
 }): Promise<Order> {
   if (typeof data.key !== 'string' || !/^[a-zA-Z0-9-]{16,80}$/.test(data.key)) throw new DomainError('Chiave ordine non valida.');
   if (typeof data.customerName !== 'string' || !data.customerName.trim() || data.customerName.length > 50) throw new DomainError('Inserisci un nome fino a 50 caratteri.');
@@ -154,6 +160,7 @@ export async function createOrder(ownerId: string, data: {
     pickup: data.pickup,
     expectedTotalCents: data.expectedTotalCents,
     channel: data.channel ?? 'web',
+    customerId: data.customerId ?? '', promotionCode: data.promotionCode ?? '', rewardCode: data.rewardCode ?? '',
   })));
   const requestHash = [...new Uint8Array(hashBuffer)].map((b) => b.toString(16).padStart(2, '0')).join('');
   const findExisting = async () => (await getDb().select().from(demoOrders).where(and(eq(demoOrders.ownerId, ownerId), eq(demoOrders.idempotencyKey, data.key))).limit(1))[0];
@@ -163,9 +170,9 @@ export async function createOrder(ownerId: string, data: {
     return hydrateOrder(existing);
   }
   const settings = await loadSettings(ownerId);
-  const priced = quote(settings, data.lines);
-  if (data.expectedTotalCents !== priced.totalCents) throw new DomainError('Il menu è cambiato: aggiorna il carrello prima di confermare.', 409);
   const orders = await listOrders(ownerId);
+  const priced = await quoteBenefits(ownerId, settings, data, orders);
+  if (data.expectedTotalCents !== priced.totalCents) throw new DomainError('Il menu è cambiato: aggiorna il carrello prima di confermare.', 409);
   let pickupAt: string;
   try {
     pickupAt = validatePickupChoice(settings, data.pickup, orders);
@@ -175,6 +182,7 @@ export async function createOrder(ownerId: string, data: {
   const createdAt = new Date().toISOString();
   const pickupNumber = await nextPickupNumber(ownerId, createdAt);
   const order: Order = {
+    idempotencyKey: data.key,
     id: crypto.randomUUID(),
     code: `A${crypto.randomUUID().slice(0, 5).toUpperCase()}`,
     pickupNumber,
@@ -202,6 +210,7 @@ export async function updateOrder(ownerId: string, id: string, next: OrderStatus
   if (row.version !== version) throw new DomainError('Ordine aggiornato da un altro dispositivo. Ricarica la schermata.', 409);
   if (!nextStatusAllowed(row.status as OrderStatus, next)) throw new DomainError('Questo cambio di stato non è consentito.', 409);
   const order = JSON.parse(row.payload) as Order;
+  checkPacking(order, next, await loadSettings(ownerId));
   if (next === 'rejected') {
     if (typeof rejectionReason !== 'string' || rejectionReason.trim().length < 3 || rejectionReason.length > 160) throw new DomainError('Inserisci il motivo del rifiuto.');
     order.rejectionReason = rejectionReason.trim();
@@ -265,4 +274,14 @@ export async function updatePrepDone(ownerId: string, id: string, version: numbe
   order.prepDone = unique;
   const changed = await db.update(demoOrders).set({ version: version + 1, payload: JSON.stringify(order) }).where(and(eq(demoOrders.id, id), eq(demoOrders.ownerId, ownerId), eq(demoOrders.version, version))).returning({ id: demoOrders.id });
   if (!changed.length) throw new DomainError('Ordine aggiornato contemporaneamente. Riprova dopo il caricamento.', 409);
+}
+export async function updatePacking(ownerId: string, id: string, version: number, checked: number[], accessories: boolean) {
+  if (!businessSettings(await loadSettings(ownerId)).packing.enabled) throw new BusinessError('Il confezionamento è disattivato.', 409);
+  const db = getDb();
+  const row = (await db.select().from(demoOrders).where(and(eq(demoOrders.id, id), eq(demoOrders.ownerId, ownerId))).limit(1))[0];
+  if (!row) throw new DomainError('Ordine non trovato.', 404);
+  const order = hydrateOrder(row);
+  const packing = validatePacking(order, checked, accessories);
+  const changed = await db.update(demoOrders).set({ payload: JSON.stringify({ ...order, ...packing }), version: version + 1 }).where(and(eq(demoOrders.id, id), eq(demoOrders.ownerId, ownerId), eq(demoOrders.version, version))).returning({ id: demoOrders.id });
+  if (!changed.length) throw new DomainError('Ordine aggiornato da un altro dispositivo. Ricarica.', 409);
 }

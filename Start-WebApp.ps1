@@ -145,7 +145,7 @@ function Get-JunctionTarget {
   $item = Get-Item -LiteralPath $Path -Force
   if (-not ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) { return $null }
   if ($item.Target -and $item.Target.Count -gt 0) {
-    return [string]$item.Target[0]
+    return [string](@($item.Target)[0])
   }
   return $null
 }

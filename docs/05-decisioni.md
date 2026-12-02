@@ -1,5 +1,39 @@
 # Decisioni e punti aperti
 
+## D34 - Profilo, inviti e presentazione commerciale (2 dicembre 2026)
+
+Il profilo usa sezioni per attivita. Il programma inviti, facoltativo, propone un menu in buono fino a 15 euro dopo il numero configurato di mensilita pagate e verificate (due come valore iniziale). La sola segnalazione o richiesta di interesse non assegna il premio. Nome, citta e indirizzo con civico individuano la sede; il registro non mostra i referenti. Attribuzione riservata fino all'esito, massimo cinque richieste aperte, attesa di 90 giorni dopo un rifiuto. Condizioni fotografate alla creazione, premio deterministico e scritture condizionali impediscono doppie emissioni dimostrative.
+
+La presentazione commerciale e un frontend autonomo in platform-site e usa le API comuni. Il proxy incluso serve soltanto all'anteprima locale e porta l'identita di prova, non credenziali reali. Nessun marchio della chat condivisa viene adottato. I prezzi indicati dall'utente sono 30 euro/mese + 50 euro di creazione sito e 50 euro/mese + 100 euro di creazione sito: sostituiscono D04 per l'offerta corrente. Nomi dei piani provvisori; inclusioni, IVA e condizioni restano da definire.
+
+Il modulo registra un interesse con attribuzione opaca e idempotenza, senza messaggi, contratti o pagamenti. Le verifiche manuali dei referral sono solo demo e rifiutate in produzione; eventi di fatturazione, identita tra domini, revoche e rimborso dei pasti rimangono CRM-002/MKT-002/PAY-001. Il registro del programma usa un contesto piattaforma configurato sul server; la demo e il collaudo hanno contesti diversi. In collaudo il mock di accesso del browser e disattivato per conservare l'identita QA dedicata anche con cookie della demo principale.
+
+Aggiungi menu usa quattro passaggi: prodotto, abbinamenti, prezzo e anteprima. Ricetta e disponibilita continuano a seguire D24/D25. Le modifiche restano nella bozza fino al normale salvataggio del gestore. Evidenze e limiti in [ricerca e preparazione commerciale](27-ricerca-profilo-inviti-offerta.md) e [collaudo](28-verifica-profilo-inviti-offerta.md).
+
+## D33 - Ordini su telefono e preparazioni riunite (2 dicembre 2026)
+
+Su telefono la cucina diventa una coda ordini compatta con dettaglio completo, richiami visivi e filtri persistenti. La board resta per schermi ampi. La modalità Per quantità è facoltativa, disattivata inizialmente: solo ordini accettati e ricette identiche, con note mantenute per comanda. La preparazione aggregata aggiorna le righe con i controlli versione esistenti; confezionamento, pronto e pagamento rimangono separati. Notifiche push e separazione fra demo e gestionale completo non sono incluse. Ricerca e limiti in docs/25-ricerca-ordini-mobile.md.
+
+
+## D32 — Gestione organizzata per attività (1 dicembre 2026)
+
+Cinque destinazioni primarie: Panoramica, Ordini, Il mio menù, Clienti, Impostazioni. Promozioni, fedeltà, profili e inviti sono raccolti in Clienti; dati azienda, orari, ritiro, pagamenti e cucina sono impostazioni del locale. Controlli operativi e Banco rapido restano DA FARE sotto Altri strumenti. Ricerca e motivazioni sono in docs/23-ricerca-ux-gestione.md.
+
+Salva tutto mantiene il modello di persistenza comune: tutte le modifiche della bozza vengono salvate insieme, senza introdurre una pubblicazione distinta. Barra contestuale con annullamento, errori persistenti e protezione nativa dall’uscita. Nessun nuovo fornitore o login reale viene attivato dalla revisione UI.
+
+
+## D31 — Gestione azienda e crescita (1 dicembre 2026)
+
+Un solo motore conserva identità, immagini, contatti, calendario settimanale ed eccezioni del locale. Gestione aggiunge panoramica, impostazioni azienda, pagamenti, promozioni, clienti e premi, cucina e confezionamento. Controlli operativi e Banco rapido sono pagine esplicitamente «DA FARE» con attività elencate. Tavoli con QR, dispositivi e consegne restano rinviati e non vengono esposti come funzioni disponibili.
+
+Il confezionamento è facoltativo e disattivato inizialmente; attivandolo, il server richiede i controlli del sacchetto prima dello stato pronto. Gli orari straordinari prevalgono su quelli settimanali; anche Appena possibile deve rispettare il calendario quando abilitato.
+
+La sezione pagamenti distingue fornitori e metodi, presenta differenze e fonti e conserva le preferenze del gestore. Una preferenza non collega un conto: senza un'integrazione collaudata il checkout offre soltanto il pagamento al ritiro abilitato dal locale. Non si inseriscono chiavi nelle impostazioni pubbliche. La ricerca comprende alternative a Stripe e Mollie.
+
+Sconti e premi sono ricalcolati sul server in centesimi. Un account utilizza l'identità autenticata del runtime; in locale e nella demo pubblica il profilo resta esplicitamente dimostrativo. La riconoscibilità automatica su domini e installazioni diversi richiede un servizio centrale di identità e non viene dichiarata disponibile con il solo profilo demo. Ordini e dati commerciali restano nel contesto autorizzato del locale.
+
+I punti maturano soltanto su ordini ritirati e pagati, con regole fotografate nell'ordine; rifiuti, rimborsi e scadenze non generano punti spendibili. Il referral presenta un nuovo ristoratore, con buono finanziato dalla piattaforma fino a 15 euro dopo verifica delle mensilità pagate. La demo consente una verifica manuale riconoscibile; il collegamento al vero abbonamento e l'utilizzo del buono in altri locali richiedono l'infrastruttura centrale. Nessun nuovo nome commerciale viene adottato.
+
 ## Scelte di riferimento
 
 | ID | Scelta | Origine |
@@ -101,9 +135,9 @@ Queste proposte guidano il lavoro reversibile iniziale e possono essere adattate
 | ID | Punto da definire | Quando serve | Attività |
 | --- | --- | --- | --- |
 | Q01 | Nome del prodotto e marchio del fornitore | Prima dei materiali commerciali finali | OPS-001 |
-| Q02 | Pagamento dei 250 € all'avvio o dopo la prova; eventuale acconto | Prima di proporre il test ai locali | OPS-001 |
+| Q02 | Momento del pagamento della creazione sito (50/100 euro) e condizioni della prova | Prima di proporre il test ai locali | OPS-001 |
 | Q03 | Prezzi con IVA inclusa o esclusa e modalità di fatturazione | Prima della proposta economica | OPS-001 |
-| Q04 | Dominio, hosting, fotografie, inserimento menu e assistenza inclusi nei 250 € e nei 30 € | Prima della proposta economica | OPS-001 |
+| Q04 | Differenze dei piani, dominio, hosting, foto, inserimento menu e assistenza inclusi | Prima della proposta economica | OPS-001 |
 | Q05 | Infrastruttura demo: D10 locale e D29 Netlify per la demo pubblica; restano produzione multi-locale e ruoli | Prima del servizio pubblico | DEV-008 |
 | Q06 | Account del fornitore pagamenti, tipo di addebito e responsabilità operative | Prima di integrare i pagamenti | PAY-001 |
 | Q07 | Gestione fiscale, allergeni, privacy, conservazione dati e termini | Prima degli ordini reali | OPS-003 |

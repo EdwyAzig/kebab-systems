@@ -5,6 +5,9 @@ import { DomainError, nextStatusAllowed, quote } from './domain';
 import type { CartLine, Order, OrderStatus, PaymentStatus } from './domain';
 import { romeDayKey } from './order-display';
 import { validatePickupChoice } from './pickup-slots';
+import { quoteBenefits } from './order-benefits';
+import { checkPacking, validatePacking } from './business-domain';
+import { BusinessError, businessSettings } from './business-settings';
 
 type StoredOrder = {
   id: string;
@@ -155,6 +158,9 @@ export async function createOrder(
     key: string;
     channel?: 'web' | 'counter';
     customerNote?: string;
+    customerId?: string;
+    promotionCode?: string;
+    rewardCode?: string;
   },
 ): Promise<Order> {
   if (typeof data.key !== 'string' || !/^[a-zA-Z0-9-]{16,80}$/.test(data.key)) throw new DomainError('Chiave ordine non valida.');
@@ -179,6 +185,7 @@ export async function createOrder(
         pickup: data.pickup,
         expectedTotalCents: data.expectedTotalCents,
         channel: data.channel ?? 'web',
+        customerId: data.customerId ?? '', promotionCode: data.promotionCode ?? '', rewardCode: data.rewardCode ?? '',
       }),
     ),
   );
@@ -190,7 +197,7 @@ export async function createOrder(
     return hydrateOrder(existing);
   }
   const settings = await loadSettings(ownerId);
-  const priced = quote(settings, data.lines);
+  const priced = await quoteBenefits(ownerId, settings, data, rows.map(hydrateOrder));
   if (data.expectedTotalCents !== priced.totalCents) {
     throw new DomainError('Il menu è cambiato: aggiorna il carrello prima di confermare.', 409);
   }
@@ -204,6 +211,7 @@ export async function createOrder(
   const createdAt = new Date().toISOString();
   const pickupNumber = await nextPickupNumber(ownerId, createdAt);
   const order: Order = {
+    idempotencyKey: data.key,
     id: crypto.randomUUID(),
     code: `A${crypto.randomUUID().slice(0, 5).toUpperCase()}`,
     pickupNumber,
@@ -263,7 +271,9 @@ export async function updateOrder(
   version: number,
   rejectionReason?: string,
 ) {
+  const packingSettings = await loadSettings(ownerId);
   await mutateOrder(ownerId, id, version, (order, previous) => {
+    checkPacking(order, next, packingSettings);
     if (!nextStatusAllowed(previous, next)) throw new DomainError('Questo cambio di stato non è consentito.', 409);
     if (next === 'rejected') {
       if (typeof rejectionReason !== 'string' || rejectionReason.trim().length < 3 || rejectionReason.length > 160) {
@@ -321,4 +331,8 @@ export async function updatePrepDone(ownerId: string, id: string, version: numbe
     order.prepDone = unique;
     return order;
   });
+}
+export async function updatePacking(ownerId: string, id: string, version: number, checked: number[], accessories: boolean) {
+  if (!businessSettings(await loadSettings(ownerId)).packing.enabled) throw new BusinessError('Il confezionamento è disattivato.', 409);
+  await mutateOrder(ownerId, id, version, order => { Object.assign(order, validatePacking(order, checked, accessories)); });
 }

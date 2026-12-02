@@ -133,6 +133,7 @@ export default function OrderTrackingPage({
             <span>{euro(line.totalCents)}</span>
           </article>
         ))}
+        {Boolean(order.discountCents) && <div className="order-tracking-discount"><span>Sconto {order.promotionCode ?? order.rewardCode}</span><strong>−{euro(order.discountCents ?? 0)}</strong></div>}
         <div className="order-tracking-total">
           <span>Totale ordine</span>
           <strong>{euro(order.totalCents)}</strong>

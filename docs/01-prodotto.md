@@ -6,16 +6,14 @@ Il servizio permette a un cliente di scegliere e personalizzare il cibo dal sito
 
 ## Offerta di riferimento
 
-| Elemento | Impostazione iniziale |
-| --- | --- |
-| Sito e configurazione | 250 € una tantum |
-| Sistema ordini | 30 € al mese |
-| Prova | 30 giorni dall'attivazione del singolo locale |
-| Target iniziale | Tre kebab shop indipendenti |
-| Commissione della piattaforma per ordine | Nessuna nel modello proposto |
-| Costi del pagamento | Separati dal canone; condizioni del fornitore da verificare prima della proposta definitiva |
+Aggiornata il 2 dicembre 2026 con gli importi indicati dall'utente:
 
-Il momento dell'incasso dei 250 €, il trattamento IVA e l'inclusione di dominio, fotografie e assistenza sono ancora da definire. L'ipotesi operativa della chat strutturata è far pagare il sito quando il locale decide di proseguire: va confermata prima di presentare l'offerta. Il proseguimento dopo la prova richiede una scelta esplicita del locale.
+- Essenziale (nome provvisorio): 30 euro al mese e 50 euro una tantum per la creazione del sito.
+- Plus (nome provvisorio): 50 euro al mese e 100 euro una tantum per la creazione del sito.
+
+Le differenze di servizio tra i piani devono essere specificate. IVA, fatturazione, dominio, hosting, fotografie, inserimento del menu, assistenza e momento del pagamento restano da definire prima di raccogliere un'accettazione economica. La proposta di prova di 30 giorni resta da confermare nelle condizioni. Non si aggiungono tavoli con QR, dispositivi o consegne ai piani.
+
+Il sito commerciale separato presenta queste proposte e registra un interesse, senza checkout o acquisto. L'incasso del canone software e il pagamento degli ordini del ristorante sono integrazioni distinte, ancora da collegare. Ricerca e priorita per la vendita in [Profilo, inviti e offerta](27-ricerca-profilo-inviti-offerta.md).
 
 ## Percorso cliente
 
@@ -53,6 +51,8 @@ No sulla scheda di una bevanda la nasconde anche dagli abbinamenti dei prodotti;
 Per ogni prodotto singolo il gestore può attivare **Consenti menù**. Il cliente personalizza la ricetta e gli extra previsti, poi decide se aggiungere contorno e bevanda; No grazie permette di rifiutare ciascun abbinamento e ordinare soltanto il prodotto. Il gestore decide le scelte disponibili e i supplementi in Opzioni. La funzione vale anche per i piatti e per le schede libere e non richiede una copia del prodotto. Spegnendola, i dati delle scelte si conservano ma il cliente non vede il passaggio. Pizza kebap e piatti supportano anche insalata, pomodoro, cipolla, cavolo rosso e salse, secondo la ricetta configurata dal locale.
 
 ## Perimetro
+
+L'estensione della demo del 1 dicembre 2026 (D31) comprende il gestionale azienda, il confronto dei pagamenti, promozioni, profilo e programmi clienti dimostrativi e confezionamento facoltativo. Controlli operativi e Banco rapido rimangono pagine DA FARE; tavoli con QR, dispositivi e consegne sono rinviati. Il perimetro del pilota reale sotto resta subordinato ai relativi accessi, integrazioni e collaudi: la presenza di una funzione nella demo non ne certifica l'attivazione in produzione.
 
 | Nella prima versione pilota | Dopo il test dei piloti |
 | --- | --- |

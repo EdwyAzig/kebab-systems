@@ -1,5 +1,7 @@
 # Architettura del sistema
 
+L’estensione D34 aggiunge `platform-site`, frontend commerciale autonomo, e `/api/platform` per presentazione dell’invito e richiesta di interesse. L’anteprima ha un proxy solo locale: non duplica il motore dei ristoranti. `referral-program` usa scritture condizionali nello stesso archivio generico, con contesto piattaforma configurato sul server; demo e QA hanno contesti diversi. Il cliente riceve proiezioni senza contatti o evidenze di pagamento. Le condizioni sono fotografate alla segnalazione. La qualifica dimostrativa può riprendere da un’interruzione senza duplicare il buono, identificato dalla segnalazione. In produzione la verifica manuale è bloccata: identità centrale ed eventi verificati dell’abbonamento restano da integrare. Dettagli in [ricerca e perimetro D34](27-ricerca-profilo-inviti-offerta.md).
+
 Una sola applicazione serve più locali. La configurazione del ristorante determina marchio, catalogo, orari e ritiro. Le tre viste usano lo stesso servizio ordini e gli stessi identificatori, così un aggiornamento della cucina diventa visibile al cliente.
 
 ## Scelta di partenza
@@ -13,6 +15,12 @@ Il server ricalcola prezzi in centesimi, verifica opzioni e disponibilità, dedu
 Il catalogo versione 5 parte dal menu di una kebabberia classica. Il catalogo versione 2 conserva gruppi e opzioni per prodotto, anche per prodotti creati dal gestore. I modelli sono un punto di partenza, non un elenco vincolante. Il server accetta fino a 12 gruppi e 40 opzioni per gruppo, controlla identificatori unici, nomi, icone ammesse, allergeni, disponibilità, limiti e preselezioni. I gruppi spenti non entrano nel configuratore o nel preventivo. I supplementi sono interi in centesimi; solo i formati ammettono differenze negative e nessuna combinazione valida può portare il prodotto sotto 50 centesimi. Le opzioni obbligatorie uniche sono preselezionate e incluse nel dettaglio ordine senza creare un passaggio di scelta. Il caricamento non ripristina gruppi rimossi dai cataloghi versione 2.
 
 ## Moduli
+
+L'estensione D31 conserva la configurazione aziendale in `Settings.business`: identità, calendario, preferenze di pagamento, promozioni e programmi facoltativi. Le impostazioni salvate sono validate sul server e le preferenze non attivano fornitori esterni. `service-calendar` applica turni ed eccezioni ai ritiri; `order-benefits` ricalcola sconti e premi prima della creazione dell'ordine.
+
+Profili, preferiti, premi, segnalazioni e prenotazioni d'uso dei codici usano `platform_records` in D1 o il bucket logico Blobs `platform-records`. Le scritture controllano la versione, con confronto della versione in SQL ed ETag nelle scritture Blobs. Ogni lettura o scrittura verifica il contesto autorizzato; il customerId degli ordini deriva dall'identità server, non dal payload del browser. I punti fotografati nell'ordine sono spendibili solo dopo pagamento e ritiro; i riscatti riferiscono gli ordini da cui consumano i punti.
+
+Questo non introduce il servizio di identità centrale tra domini né rende transazionale il vecchio archivio ordini Blobs. In locale e nella demo pubblica l'identità resta condivisa e riconoscibile come demo. CRM-002 e MKT-002 tengono separati il login globale reale e la verifica degli abbonamenti con premi tra locali. Il profilo di collaudo `KEBAB_BUSINESS_QA=1` usa un database, una cache e un'identità demo dedicati; non viene abilitato nei normali avvii o nelle build.
 
 `meal-builder.ts` ricava gli abbinamenti venduti dal catalogo del locale e prepara una nuova scheda personalizzata in Menù. Copia la ricetta di partenza e converte i prezzi degli abbinamenti in supplementi rispetto alla scelta meno cara. La persistenza usa il consueto salvataggio autenticato delle impostazioni. `menuPhoto` conserva gli identificatori di contorno e bevanda da mostrare sulla scheda (oppure null), validati sul server contro le opzioni del prodotto. `menuPhotoSelections` si usa solo nella presentazione del catalogo e non cambia preselezioni o prezzi. Le opzioni possono conservare un `photoId` validato per mantenere la fotografia della bevanda del locale. `restaurantDrinkAvailable` è condiviso dal risolutore cliente/server e dall'editor: nasconde i prodotti non venduti senza riscrivere le scelte memorizzate o impedirne la riattivazione nella scheda bevanda.
 
@@ -87,3 +95,7 @@ Per lo stato ordini usare un canale aggiornabile dal server e una rilettura comp
 ## Requisiti prima del pilota
 
 Accessi e isolamento verificati con due locali, backup con ripristino provato, gestione dei pagamenti falliti e duplicati, controllo degli esauriti al checkout e procedura per perdita di rete. Completare inoltre la raccolta di allergeni, privacy, termini del servizio e verifica del flusso fiscale con il referente competente. L'ordine digitale non va presentato come documento fiscale.
+
+## Preparazione per quantità e richiami (D33)
+
+La preferenza business.kitchen.batchPreparationEnabled è booleana e disattiva in assenza di dati precedenti. Il riepilogo è derivato dalle righe ancora da preparare di comande accettate; la chiave comprende snapshot della ricetta, selezioni, esclusioni e allergeni. Le note libere isolano la riga per comanda. Gli aggiornamenti usano gli endpoint prep esistenti con autorizzazione del locale e controllo versione; operazioni su più comande possono riuscire parzialmente e richiedono rilettura. Nessuna promozione automatica a pronto, nessuna modifica allo stato pagamento. I richiami sono derivati da createdAt, statusAt e pickup e richiedono la vista aperta.

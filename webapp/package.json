@@ -14,7 +14,7 @@
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/customer-menu.test.mts tests/domain.test.mts tests/drink-availability.test.mts tests/kebab-combinations.test.mts tests/kebab-preview.test.mts tests/kitchen.test.mts tests/meal-builder.test.mts tests/menu-search.test.mts tests/pickup-slots.test.mts tests/product-meal.test.mts tests/product-preview.test.mts"
+    "test": "node --experimental-strip-types --test tests/business.test.mts tests/customer-menu.test.mts tests/domain.test.mts tests/drink-availability.test.mts tests/kebab-combinations.test.mts tests/kebab-preview.test.mts tests/kitchen.test.mts tests/meal-builder.test.mts tests/menu-search.test.mts tests/pickup-slots.test.mts tests/product-meal.test.mts tests/product-preview.test.mts tests/referrals.test.mts"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

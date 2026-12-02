@@ -5,6 +5,9 @@ import "./product-configurator.css";
 import "./customer-orders.css";
 import "./checkout.css";
 import "./kitchen.css";
+import "./business.css";
+import "./management.css";
+import "./kitchen-mobile.css";
 
 export const metadata: Metadata = {
   title: "Istanbul Kebab · Ordina come piace a te",

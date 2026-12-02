@@ -14,6 +14,8 @@ const { d1, r2 } = hostingConfig;
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 const managedLinux = readExecutionProfile() === "managed-linux";
+// Dedicated fixture space and database for the optional local API smoke test.
+const businessQa = process.env.KEBAB_BUSINESS_QA === "1";
 
 const localBindingConfig = {
   main: "./worker/index.ts",
@@ -44,7 +46,15 @@ export default defineConfig(async ({ command }) => {
   const { cloudflare } = await import("@cloudflare/vite-plugin");
 
   return {
+    ...(businessQa ? {
+      cacheDir: ".sites-runtime/business-qa/node_modules/.vite",
+      define: {
+        "process.env.KEBAB_DEMO_MODE": JSON.stringify("public"),
+        "process.env.KEBAB_DEMO_OWNER_ID": JSON.stringify("local-business-qa-2026-12-01"),
+      },
+    } : {}),
     server: {
+      watch: { ignored: ["**/node_modules-*/**", "**/node_modules_trash_*/**", "**/.next/**", "**/dist/**", "**/.wrangler*/**", "**/.sites-runtime/**", "**/lib-partial/**"] },
       ...(managedLinux
         ? { host: "0.0.0.0", allowedHosts: ["terminal.local"] }
         : {}),
@@ -54,9 +64,10 @@ export default defineConfig(async ({ command }) => {
     },
     plugins: [
       vinext(),
-      sites({ mockAuth: !managedLinux }),
+      sites({ mockAuth: !managedLinux && !businessQa }),
       connectorPreview(),
       cloudflare({
+        persistState: businessQa ? { path: ".sites-runtime/business-qa-state" } : true,
         viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] },
         inspectorPort: false,
         config: {

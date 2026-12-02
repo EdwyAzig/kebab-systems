@@ -1,5 +1,7 @@
 # Sistema di lavoro Kebab
 
+Il 2 dicembre sono stati aggiornati profilo cliente, inviti con premio dimostrativo e creazione menù in quattro passaggi. La presentazione commerciale è un frontend separato in [platform-site](platform-site/README.md): gestionale locale su 5173, presentazione su 5175. [Cosa manca prima della vendita](docs/27-ricerca-profilo-inviti-offerta.md) e [verifiche](docs/28-verifica-profilo-inviti-offerta.md). Prezzi proposti: 30 €/mese + 50 € di creazione sito oppure 50 €/mese + 100 € di creazione sito, con inclusioni e condizioni da specificare.
+
 Costruiamo un servizio di ordinazione diretta per piccoli locali: sito con il marchio del ristorante, ordini dal telefono e dal banco, pannello cucina e gestione del menu. Il motore è comune e i contenuti si personalizzano tramite configurazione.
 
 ## Stato attuale
@@ -12,7 +14,13 @@ Il menù cliente ha un indice laterale su tablet e computer e un selettore categ
 
 La grafica è stata rifatta con icone SVG, dialoghi animati, editor a schede e layout responsive. Le verifiche sono riportate nel [registro grafico](docs/06-verifica-grafica.md). La ricerca contiene 59 schede di fonti menu e 578 prodotti osservati, con un audit distinto delle 77 voci della directory: non è un censimento ufficiale dei locali aperti.
 
+La navigazione di Gestione è stata raccolta in cinque aree: Panoramica, Ordini, Il mio menù, Clienti e Impostazioni. Le scelte seguono una [ricerca sulle guide ufficiali dei gestionali](docs/23-ricerca-ux-gestione.md); i risultati sono nel [collaudo UI/UX](docs/24-verifica-ux-gestione.md).
+
+Gli Ordini hanno una [vista dedicata al telefono](docs/26-verifica-ordini-mobile.md), con coda compatta, richiami e preparazione per quantità facoltativa. La [ricerca sui gestionali](docs/25-ricerca-ordini-mobile.md) documenta le scelte.
+
 ## Da dove partire
+
+La Gestione comprende ora impostazioni azienda, calendario, confronto di fornitori e metodi di pagamento, promozioni, programmi clienti e confezionamento facoltativo. Controlli operativi e Banco rapido sono predisposti come pagine DA FARE. Profili, punti e referral restano riconoscibili come demo; gli incassi online e il login unico tra domini richiedono i collegamenti reali. Vedi [funzioni e collaudo del gestionale](docs/22-verifica-gestione-azienda.md).
 
 La Gestione comprende **Aggiungi menù**: crea una proposta da un prodotto esistente, scegli gli abbinamenti venduti dal locale, i supplementi e la composizione della foto. Percorso, salvataggio e controlli sono documentati nel [collaudo della creazione menù](docs/14-verifica-creazione-menu.md).
 

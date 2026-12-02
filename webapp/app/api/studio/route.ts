@@ -1,6 +1,8 @@
 import { getChatGPTUser } from '../../chatgpt-auth';
-import { loadSettings, listOrders, saveSettings, createOrder, updateOrder, updateOrderPickup, updatePaymentStatus, updatePrepDone } from '../../../lib/store';
+import { loadSettings, listOrders, saveSettings, createOrder, updateOrder, updateOrderPickup, updatePaymentStatus, updatePrepDone, updatePacking } from '../../../lib/store';
 import { DomainError, validateSettings } from '../../../lib/domain';
+import { BusinessError, businessSettings } from '../../../lib/business-settings';
+import { customerProfile } from '../../../lib/customer-service';
 export const dynamic = 'force-dynamic';
 function response(body: unknown, status = 200) { return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } }); }
 export async function GET() {
@@ -24,15 +26,21 @@ export async function POST(request: Request) {
     if (body.action === 'order' && (!body.order || typeof body.order !== 'object')) return response({ error: 'Ordine non valido.' }, 400);
     switch (body.action) {
       case 'settings': await saveSettings(user.userId, validateSettings(body.settings)); return response({ ok: true });
-      case 'order': return response({ order: await createOrder(user.userId, body.order) });
+      case 'order': {
+        const profile = await customerProfile(user);
+        const settings = await loadSettings(user.userId);
+        const input = { ...body.order, customerId: businessSettings(settings).accounts.enabled ? profile?.value.id : undefined };
+        return response({ order: await createOrder(user.userId, input) });
+      }
       case 'status': await updateOrder(user.userId, body.id, body.status, body.version, body.rejectionReason); return response({ ok: true });
       case 'pickup': await updateOrderPickup(user.userId, body.id, body.version, body.pickup); return response({ ok: true });
       case 'payment': await updatePaymentStatus(user.userId, body.id, body.version, body.paymentStatus); return response({ ok: true });
       case 'prep': await updatePrepDone(user.userId, body.id, body.version, body.prepDone); return response({ ok: true });
+      case 'packing': await updatePacking(user.userId, body.id, body.version, body.checked, body.accessories); return response({ ok: true });
       default: return response({ error: 'Operazione non valida.' }, 400);
     }
   } catch (e) {
-    if (e instanceof DomainError) return response({ error: e.message }, e.status);
+    if (e instanceof DomainError || e instanceof BusinessError) return response({ error: e.message }, e.status);
     if (e instanceof SyntaxError) return response({ error: 'Richiesta non valida.' }, 400);
     console.error('Studio write failed', e instanceof Error ? e.message : 'unknown');
     return response({ error: 'Operazione non riuscita. Controlla la connessione e riprova.' }, 503);

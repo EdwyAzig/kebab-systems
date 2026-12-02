@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-02",
   "milestones": [
     {
       "id": "M0",
@@ -665,6 +665,145 @@
         "Documentazione di collegamento repository e limiti della demo"
       ],
       "evidence": "docs/20-netlify.md; D29; netlify.toml; adapter store-blobs e photo-store; build:netlify",
+      "blocker": ""
+    },
+    {
+      "id": "BIZ-001",
+      "title": "Ampliare il gestionale con azienda, pagamenti, promozioni e confezionamento facoltativo",
+      "milestone": "M1",
+      "status": "done",
+      "dependsOn": [
+        "REC-001"
+      ],
+      "acceptance": [
+        "Identità, logo, contatti, calendario settimanale e chiusure persistenti e coerenti tra viste",
+        "Confronto ampio tra fornitori e metodi, preferenze salvabili senza attivazioni fittizie",
+        "Promozioni validate sul server, panoramica da ordini e confezionamento attivabile con controllo server",
+        "Controlli operativi e Banco rapido con DA FARE; tavoli, dispositivi e consegne rinviati",
+        "Profilo, preferiti, punti e referral della demo persistiti con identità verificata e limiti dichiarati",
+        "TypeScript, test di regole e API, build e verifica piano con evidenze"
+      ],
+      "evidence": "docs/22-verifica-gestione-azienda.md; D31; webapp/data/payment-research.json (13 fornitori, 17 metodi); 98 test di regole superati; API: 8 gruppi di accettazione con database e cache separati, compresi logo R2 e riscatti concorrenti; browser: 24 verifiche a 360/390/768/1440 px senza overflow e nessun errore console. TypeScript, build Vinext e coerenza migrazioni riusciti. Funzioni demo persistenti; collegamenti reali non dichiarati attivi e lasciati a PAY-001, CRM-002 e MKT-002.",
+      "blocker": ""
+    },
+    {
+      "id": "CRM-002",
+      "title": "Collegare identità cliente centrale tra domini e locali distinti",
+      "milestone": "M2",
+      "status": "todo",
+      "dependsOn": [
+        "DEV-008"
+      ],
+      "acceptance": [
+        "Accesso unico effettivo con sessioni sicure e ordini privati per cliente e locale",
+        "Provider e domini configurati; verifiche su due locali e dispositivi distinti"
+      ],
+      "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "MKT-002",
+      "title": "Collegare premi referral a mensilità reali e rimborso ai locali aderenti",
+      "milestone": "M2",
+      "status": "todo",
+      "dependsOn": [
+        "CRM-002",
+        "PAY-001"
+      ],
+      "acceptance": [
+        "Premio emesso una sola volta dopo abbonamento qualificato pagato",
+        "Finanziamento piattaforma, validità e riscossione nei locali aderenti verificati"
+      ],
+      "evidence": "",
+      "blocker": ""
+    },
+    {
+      "id": "DES-009",
+      "title": "Riorganizzare e rifinire il gestionale attorno al lavoro del titolare",
+      "milestone": "M1",
+      "status": "done",
+      "dependsOn": [
+        "BIZ-001"
+      ],
+      "acceptance": [
+        "Ricerca documentata su guide ufficiali di gestionali, con osservazioni distinte dalle scelte",
+        "Cinque voci primarie e funzioni correlate raggiungibili nelle sezioni interne",
+        "Panoramica operativa, promozioni guidate, programmi progressivi e pagamenti con confronto accessibile",
+        "Bozza conservata tra sezioni, annullamento e salvataggio con errori visibili",
+        "Verifica browser a 360/390/768/1440 px, tastiera, TypeScript, test e build"
+      ],
+      "evidence": "docs/23-ricerca-ux-gestione.md; docs/24-verifica-ux-gestione.md; D32. Cinque voci primarie, 52 combinazioni pagina/formato senza overflow, salvataggio e recupero errore su database isolato, confronto con tastiera, 98 test e TypeScript superati, build finale riuscita; npm run verifica: 41 attivita e 35 link coerenti.",
+      "blocker": ""
+    },
+    {
+      "id": "DES-010",
+      "title": "Rendere gli ordini operativi su telefono con preparazione per quantita facoltativa",
+      "milestone": "M1",
+      "status": "done",
+      "dependsOn": [
+        "DES-009",
+        "BIZ-001"
+      ],
+      "acceptance": [
+        "Ricerca ufficiale su code ordini, smartphone, priorita e produzione aggregata",
+        "Coda mobile leggibile con 15 ordini, filtri persistenti e dettaglio completo",
+        "Richiami visivi per ordini in attesa, senza simulare notifiche in background",
+        "Modalita per quantita attivabile dal gestore, separando ricette e note e conservando il confezionamento per ordine",
+        "Test significativi di raggruppamento e richiami, API su dati isolati, browser mobile/tablet/computer, TypeScript, build e verifica piano"
+      ],
+      "evidence": "docs/25-ricerca-ordini-mobile.md; docs/26-verifica-ordini-mobile.md; D33. 106 test superati, TypeScript e build finale riusciti; 15 comande su database QA separato, cinque controlli API, 16 combinazioni vista/formato a 360/390/768/1440 px senza overflow. Verificati gruppo di tre preparazioni, controllo separato sacchetto, annullamento, preferenza persistente, ricerca, richiamo, arrivo durante dettaglio e perdita connessione. Locale principale conservato e acceso.",
+      "blocker": ""
+    },
+    {
+      "id": "DES-011",
+      "title": "Profilo cliente, percorso inviti e presentazione commerciale dimostrativi",
+      "milestone": "M2",
+      "status": "done",
+      "dependsOn": [
+        "BIZ-001",
+        "DES-009",
+        "DES-010"
+      ],
+      "acceptance": [
+        "Profilo diviso per attività con ordini, preferiti, punti e buoni leggibili da telefono",
+        "Invito con popup facoltativo, sede ricercabile, attribuzione della richiesta e premio unico di prova",
+        "Sito commerciale separato con due proposte, modulo di interesse e collegamento all’invito",
+        "Creazione menù in quattro passaggi con prezzo e supplementi distinguibili",
+        "Demo riconoscibile e integrazioni di produzione residue documentate"
+      ],
+      "evidence": "docs/27-ricerca-profilo-inviti-offerta.md; docs/28-verifica-profilo-inviti-offerta.md; 112 test; 6 gruppi di controlli API; profilo in 24 combinazioni e creazione menu in 16; TypeScript e build; CRM-002, PAY-001 e MKT-002 restano da realizzare",
+      "blocker": ""
+    },
+    {
+      "id": "DES-012",
+      "title": "Rifinire il profilo per telefono senza navigazione orizzontale",
+      "milestone": "M2",
+      "status": "done",
+      "dependsOn": [
+        "DES-011"
+      ],
+      "acceptance": [
+        "Navigazione di tutte le sezioni raggiungibile da telefono senza barra orizzontale",
+        "Margini e spazi compatti, avviso demo espandibile e schede leggibili",
+        "Verifica del profilo a 320/360/390/440/768/1440 px, tastiera e controlli tecnici appropriati"
+      ],
+      "evidence": "docs/29-verifica-profilo-mobile.md; 54 combinazioni sezione/formato senza overflow a 320/360/390/440/768/1440 px; tastiera e avviso demo espandibile verificati; dati sintetici QA con ordini, preferiti, buoni e inviti; TypeScript, lint e build superati",
+      "blocker": ""
+    },
+    {
+      "id": "DES-013",
+      "title": "Semplificare il profilo mobile con icone e testi brevi",
+      "milestone": "M2",
+      "status": "doing",
+      "dependsOn": [
+        "DES-012"
+      ],
+      "acceptance": [
+        "Sezioni mobili con icone, etichette brevi e stato attivo riconoscibile",
+        "Meno testi ripetuti e azioni principali con simboli comprensibili",
+        "Navigazione completa senza scorrimento orizzontale, tastiera e controlli tecnici appropriati"
+      ],
+      "evidence": "",
       "blocker": ""
     }
   ]

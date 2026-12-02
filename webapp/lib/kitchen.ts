@@ -22,6 +22,10 @@ export type ProductionRow = {
   key: string;
   name: string;
   quantity: number;
+  line: OrderLine;
+  note: string;
+  pickup: string;
+  members: { orderId: string; lineIndex: number; quantity: number }[];
 };
 
 /** Orders held for later prep (scheduled far ahead of fire time). */
@@ -176,19 +180,44 @@ export function prepProgress(order: Order) {
 export function productionSummary(orders: Order[]): ProductionRow[] {
   const map = new Map<string, ProductionRow>();
   for (const order of orders) {
-    if (order.status !== 'preparing' && order.status !== 'received') continue;
+    if (order.status !== 'preparing') continue;
     const done = new Set(order.prepDone ?? []);
     order.lines.forEach((line, index) => {
       if (done.has(index)) return;
-      const form = line.choices.find((c) => /arrotolat|panino/i.test(c));
-      const name = form ? `${line.name} · ${form}` : line.name;
-      const key = `${line.productId}|${form ?? ''}|${line.name}`;
+      // Snapshot labels and selections both matter: recipes may change in the catalog.
+      // Any free-text instruction stays with its own order, even when text matches.
+      const key = JSON.stringify([line.productId, line.name,
+        Object.entries(line.selections).sort(([a], [b]) => a.localeCompare(b)).map(([id, values]) => [id, [...values].sort()]),
+        [...line.choices].sort(), [...line.omitted].sort(), [...line.allergens].sort(),
+        [...line.mayContain].sort(), line.allergensConfirmed,
+        line.note || order.customerNote ? [order.id, index] : null]);
       const existing = map.get(key);
-      if (existing) existing.quantity += line.quantity;
-      else map.set(key, { key, name, quantity: line.quantity });
+      const member = { orderId: order.id, lineIndex: index, quantity: line.quantity };
+      if (existing) {
+        existing.quantity += line.quantity; existing.members.push(member);
+        if (order.pickup < existing.pickup) existing.pickup = order.pickup;
+      } else map.set(key, { key, name: line.name, quantity: line.quantity, line,
+        note: [line.note, order.customerNote].filter(Boolean).join(' · '), pickup: order.pickup, members: [member] });
     });
   }
-  return [...map.values()].sort((a, b) => b.quantity - a.quantity || a.name.localeCompare(b.name, 'it'));
+  return [...map.values()].sort((a, b) => a.pickup.localeCompare(b.pickup) || b.quantity - a.quantity || a.name.localeCompare(b.name, 'it'));
+}
+
+/** Reminders are derived from saved timestamps; they never change an order's state. */
+export function kitchenAttention(order: Order, preparationMinutes: number, now = Date.now()): string | null {
+  if (['collected', 'rejected'].includes(order.status) || isScheduledHeld(order, preparationMinutes, now)) return null;
+  const age = Math.max(0, Math.floor((now - Date.parse(order.createdAt)) / 60000));
+  if (order.status === 'received' && age >= 2) return `Da accettare da ${age} min`;
+  if (isKitchenLate(order, now)) return `Ritiro superato di ${Math.max(1, Math.floor((now - Date.parse(order.pickup)) / 60000))} min`;
+  if (order.status === 'preparing') {
+    const elapsed = Math.floor((now - Date.parse(order.statusAt?.preparing ?? order.createdAt)) / 60000);
+    if (elapsed >= Math.max(5, preparationMinutes)) return `In preparazione da ${elapsed} min`;
+  }
+  if (order.status === 'ready' && order.statusAt?.ready) {
+    const elapsed = Math.floor((now - Date.parse(order.statusAt.ready)) / 60000);
+    if (elapsed >= 10) return `Pronto, attende il ritiro da ${elapsed} min`;
+  }
+  return null;
 }
 
 export function formatPickupClock(order: Order) {

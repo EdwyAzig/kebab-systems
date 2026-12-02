@@ -21,6 +21,11 @@ import { loadRememberedName, persistPickupName } from '../lib/cart-storage';
 import { formatSlotDayLabel, formatSlotLabel, listAvailableSlots } from '../lib/pickup-slots';
 import CartContents from './cart-contents';
 import PickupSelector, { type PickupMode } from './pickup-selector';
+import { businessApi } from './business-client';
+import type { CustomerData } from './business-client';
+import { businessSettings } from '../lib/business-settings';
+import { serviceOpen } from '../lib/service-calendar';
+import { SettingField } from './business-ui';
 
 async function placeOrder(payload: Record<string, unknown>) {
   const response = await fetch('/api/studio', {
@@ -58,6 +63,11 @@ export default function CheckoutPage({
   });
   const [rememberName, setRememberName] = useState(() => (!counterMode && loadRememberedName().remember));
   const [note, setNote] = useState('');
+  const [code, setCode] = useState('');
+  const [codeType, setCodeType] = useState<'promotion' | 'reward'>('promotion');
+  const [coupon, setCoupon] = useState<{ code: string; type: 'promotion' | 'reward'; discountCents: number } | null>(null);
+  const [couponBusy, setCouponBusy] = useState(false);
+  const [couponError, setCouponError] = useState('');
   const [mode, setMode] = useState<PickupMode>('asap');
   const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -67,6 +77,9 @@ export default function CheckoutPage({
   const nameRef = useRef<HTMLInputElement>(null);
   const pickupRef = useRef<HTMLElement>(null);
   const summaryRef = useRef<HTMLElement>(null);
+  const paymentRules = businessSettings(settings).payments;
+  useEffect(() => { void businessApi<CustomerData>().then(result => { if (result.profile?.name) setName(previous => previous.trim() ? previous : result.profile!.name); }).catch(() => {}); }, []);
+  useEffect(() => { setCoupon(null); setCouponError(''); }, [cart]);
 
   useEffect(() => {
     if (!settings.scheduledPickupEnabled && mode !== 'asap') {
@@ -78,7 +91,7 @@ export default function CheckoutPage({
   const pickup = mode === 'asap' ? 'asap' : selectedSlot ?? '';
   useEffect(() => {
     key.current = crypto.randomUUID();
-  }, [cart, name, pickup, note]);
+  }, [cart, name, pickup, note, coupon]);
 
   const lines = cart.map((line) => {
     try {
@@ -87,18 +100,22 @@ export default function CheckoutPage({
       return null;
     }
   });
-  const total = lines.reduce((sum, line) => sum + (line?.totalCents ?? 0), 0);
+  const subtotal = lines.reduce((sum, line) => sum + (line?.totalCents ?? 0), 0);
+  const total = Math.max(0, subtotal - (coupon?.discountCents ?? 0));
   const productCount = cart.reduce((sum, line) => sum + line.quantity, 0);
   const unavailable = lines.some((line) => !line);
   const nameValid = name.trim().length > 0 && name.trim().length <= 50;
-  const slotValid = mode === 'asap' || listAvailableSlots(settings, orders).some(slot => slot.startIso === selectedSlot);
+  const asapAvailable = !businessSettings(settings).schedule.enabled || (serviceOpen(settings) && serviceOpen(settings, new Date(Date.now() + settings.preparationMinutes * 60000)));
+  const slotValid = mode === 'asap' ? asapAvailable : listAvailableSlots(settings, orders).some(slot => slot.startIso === selectedSlot);
+  const paymentError = !paymentRules.payAtPickup || (!paymentRules.cashAtPickup && !paymentRules.cardAtPickup) ? 'Il locale non ha un pagamento disponibile per nuovi ordini.' : paymentRules.minimumOrderCents > subtotal ? `Spesa minima del locale: ${euro(paymentRules.minimumOrderCents)}.` : paymentRules.maximumPickupCents > 0 && total > paymentRules.maximumPickupCents ? `Il limite per il pagamento al ritiro è ${euro(paymentRules.maximumPickupCents)}. Contatta il locale per un ordine più grande.` : '';
   const nextRequired = unavailable ? 'cart' : !slotValid ? 'pickup' : !nameValid ? 'name' : null;
   const canConfirm =
     cart.length > 0 &&
     !nextRequired &&
     settings.acceptingOrders &&
+    !paymentError &&
     !busy;
-  const actionLabel = busy ? 'Conferma in corso…' : !settings.acceptingOrders ? 'Ordini in pausa' : nextRequired === 'cart' ? 'Controlla i prodotti' : nextRequired === 'pickup' ? 'Scegli l’orario' : nextRequired === 'name' ? 'Inserisci il nome' : 'Conferma ordine';
+  const actionLabel = paymentError ? 'Ordine non disponibile' : busy ? 'Conferma in corso…' : !settings.acceptingOrders ? 'Ordini in pausa' : nextRequired === 'cart' ? 'Controlla i prodotti' : nextRequired === 'pickup' ? 'Scegli l’orario' : nextRequired === 'name' ? 'Inserisci il nome' : 'Conferma ordine';
   const actionHint = nextRequired === 'cart' ? 'Rimuovi o modifica i prodotti non disponibili.' : nextRequired === 'pickup' ? 'Seleziona un orario disponibile per il ritiro.' : nextRequired === 'name' ? 'Serve un nome per chiamarti al banco.' : 'Ordine di prova · pagamento al ritiro.';
 
   function reveal(target: 'name' | 'pickup' | 'cart') {
@@ -127,11 +144,18 @@ export default function CheckoutPage({
     setNameError('');
     return true;
   }
+  async function applyCode() {
+    setCouponBusy(true); setCouponError('');
+    try { const result = await businessApi<{ discountCents: number }>('quote', { lines: cart, key: key.current, ...(codeType === 'promotion' ? { promotionCode: code.trim().toUpperCase() } : { rewardCode: code.trim().toUpperCase() }) }); setCoupon({ code: code.trim().toUpperCase(), type: codeType, discountCents: result.discountCents }); }
+    catch (error) { setCoupon(null); setCouponError(error instanceof Error ? error.message : 'Codice non applicabile.'); }
+    finally { setCouponBusy(false); }
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (busy) return;
     if (!settings.acceptingOrders) { setError('Il locale ha messo in pausa gli ordini.'); return; }
+    if (paymentError) { setError(paymentError); return; }
     if (unavailable) { setError('Controlla i prodotti non più disponibili.'); reveal('cart'); return; }
     if (!slotValid) {
       setError(selectedSlot ? 'Questo orario non è più disponibile. Scegline un altro.' : 'Scegli un orario di ritiro.');
@@ -149,6 +173,7 @@ export default function CheckoutPage({
         expectedTotalCents: total,
         key: key.current,
         channel: counterMode ? 'counter' : 'web',
+        ...(coupon?.type === 'promotion' ? { promotionCode: coupon.code } : coupon?.type === 'reward' ? { rewardCode: coupon.code } : {}),
         ...(note.trim() ? { customerNote: note.trim() } : {}),
       });
       if (!counterMode) persistPickupName(name.trim(), rememberName);
@@ -208,8 +233,9 @@ export default function CheckoutPage({
       <div className="checkout-totals">
         <div>
           <span>Subtotale</span>
-          <strong>{euro(total)}</strong>
+          <strong>{euro(subtotal)}</strong>
         </div>
+        {coupon && <div className="checkout-discount"><span>Sconto {coupon.code}</span><strong>−{euro(coupon.discountCents)}</strong></div>}
         <div>
           <span>Commissioni</span>
           <strong>{euro(0)}</strong>
@@ -219,16 +245,16 @@ export default function CheckoutPage({
           <strong>{euro(total)}</strong>
         </div>
       </div>
-      {error && (
+      {(error || paymentError) && (
         <p className="error-text checkout-error" role="alert">
-          {error}
+          {error || paymentError}
         </p>
       )}
       <button
         className="primary full checkout-confirm desktop-only"
         type={canConfirm ? 'submit' : 'button'}
         form="checkout-form"
-        disabled={busy || !settings.acceptingOrders}
+        disabled={busy || !settings.acceptingOrders || Boolean(paymentError)}
         onClick={canConfirm ? undefined : continueCheckout}
       >
         {canConfirm ? `${actionLabel} · ${euro(total)}` : actionLabel}
@@ -350,11 +376,18 @@ export default function CheckoutPage({
             <div className="payment-option checkout-payment-card">
               <ShoppingBag size={23} />
               <span>
-                <strong>Paghi al ritiro</strong>
-                <small>Nessun addebito online</small>
+                <strong>{paymentRules.payAtPickup ? 'Paghi al ritiro' : 'Pagamento al ritiro non disponibile'}</strong>
+                <small>{paymentRules.payAtPickup ? [paymentRules.cashAtPickup ? 'Contanti' : '', paymentRules.cardAtPickup ? 'POS del locale' : ''].filter(Boolean).join(' o ') : 'Contatta il locale per completare l’ordine.'}</small>
               </span>
               <CheckCircle2 size={20} />
             </div>
+            <p className="checkout-field-hint">Nessun addebito online nella demo.</p>
+          </section>
+          <section className="checkout-section">
+            <h2 className="checkout-section-title">Hai un codice sconto o un premio?</h2>
+            <div className="checkout-coupon-row"><SettingField label="Tipo di codice"><select value={codeType} onChange={event => setCodeType(event.target.value as typeof codeType)}><option value="promotion">Codice promozionale</option><option value="reward">Buono premio</option></select></SettingField><SettingField label="Codice"><input maxLength={40} value={code} onChange={event => setCode(event.target.value.toUpperCase())} placeholder="Inserisci il codice" /></SettingField><button type="button" className="secondary" disabled={couponBusy || !code.trim()} onClick={() => void applyCode()}>{couponBusy ? 'Verifica…' : 'Applica'}</button></div>
+            {coupon && <p className="checkout-coupon-feedback">{coupon.code}: risparmi {euro(coupon.discountCents)}. <button type="button" className="text-button" onClick={() => setCoupon(null)}>Rimuovi</button></p>}
+            {couponError && <p className="error-text" role="alert">{couponError}</p>}
           </section>
 
         </div>
@@ -367,7 +400,7 @@ export default function CheckoutPage({
           <span>Totale ordine</span>
           <strong>{euro(total)}</strong>
         </div>
-        <button className="primary" type={canConfirm ? 'submit' : 'button'} form="checkout-form" disabled={busy || !settings.acceptingOrders} onClick={canConfirm ? undefined : continueCheckout}>
+        <button className="primary" type={canConfirm ? 'submit' : 'button'} form="checkout-form" disabled={busy || !settings.acceptingOrders || Boolean(paymentError)} onClick={canConfirm ? undefined : continueCheckout}>
           {actionLabel}
         </button>
       </div>

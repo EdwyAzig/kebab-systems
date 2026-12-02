@@ -1,6 +1,7 @@
 import { useBlobPersistence } from './runtime';
 import type { Settings } from './catalog';
 import type { CartLine, Order, OrderStatus, PaymentStatus } from './domain';
+import { claimBenefits, releaseBenefits } from './order-benefits';
 
 type StoreModule = typeof import('./store-blobs');
 
@@ -31,9 +32,21 @@ export async function createOrder(
     key: string;
     channel?: 'web' | 'counter';
     customerNote?: string;
+    customerId?: string;
+    promotionCode?: string;
+    rewardCode?: string;
   },
 ): Promise<Order> {
-  return (await backend()).createOrder(ownerId, data);
+  const module = await backend();
+  const previous = await module.listOrders(ownerId);
+  if (previous.some(order => order.idempotencyKey === data.key)) return module.createOrder(ownerId, data);
+  const settings = await module.loadSettings(ownerId);
+  await claimBenefits(ownerId, settings, data, previous);
+  try { return await module.createOrder(ownerId, data); }
+  catch (error) {
+    if (!(await module.listOrders(ownerId)).some(order => order.idempotencyKey === data.key)) await releaseBenefits(ownerId, data);
+    throw error;
+  }
 }
 
 export async function updateOrder(
@@ -43,7 +56,10 @@ export async function updateOrder(
   version: number,
   rejectionReason?: string,
 ) {
-  return (await backend()).updateOrder(ownerId, id, next, version, rejectionReason);
+  const module = await backend();
+  const order = next === 'rejected' ? (await module.listOrders(ownerId)).find(order => order.id === id) : undefined;
+  await module.updateOrder(ownerId, id, next, version, rejectionReason);
+  if (order?.idempotencyKey) await releaseBenefits(ownerId, { lines: [], key: order.idempotencyKey, promotionCode: order.promotionCode, rewardCode: order.rewardCode });
 }
 
 export async function updateOrderPickup(ownerId: string, id: string, version: number, pickup: string) {
@@ -61,4 +77,7 @@ export async function updatePaymentStatus(
 
 export async function updatePrepDone(ownerId: string, id: string, version: number, prepDone: number[]) {
   return (await backend()).updatePrepDone(ownerId, id, version, prepDone);
+}
+export async function updatePacking(ownerId: string, id: string, version: number, checked: number[], accessories: boolean) {
+  return (await backend()).updatePacking(ownerId, id, version, checked, accessories);
 }

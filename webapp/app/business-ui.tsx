@@ -1,0 +1,8 @@
+'use client';
+import type { ReactNode } from 'react';
+import { Info } from 'lucide-react';
+export function SettingField({ label, help, children }: { label: string; help?: string; children: ReactNode }) { return <label className="field business-field"><span>{label}</span>{children}{help && <small>{help}</small>}</label>; }
+export function Toggle({ title, description, checked, onChange, disabled = false }: { title: string; description?: string; checked: boolean; onChange: (value: boolean) => void; disabled?: boolean }) { return <label className="business-toggle"><span><strong>{title}</strong>{description && <small>{description}</small>}</span><input type="checkbox" role="switch" checked={checked} disabled={disabled} onChange={event => onChange(event.target.checked)} /></label>; }
+export function Notice({ children }: { children: ReactNode }) { return <div className="business-notice"><Info size={19} /><div>{children}</div></div>; }
+export function Section({ title, description, children }: { title: string; description?: string; children: ReactNode }) { return <section className="business-section"><header><h2>{title}</h2>{description && <p>{description}</p>}</header>{children}</section>; }
+export function MoneyInput({ value, onChange, min = 0, max = 10000 }: { value: number; onChange: (cents: number) => void; min?: number; max?: number }) { return <div className="business-money"><input type="number" inputMode="decimal" min={min} max={max} step="0.01" value={Number.isFinite(value) ? value / 100 : ''} onChange={event => onChange(Math.round(Number(event.target.value) * 100))} /><span>€</span></div>; }

@@ -1,5 +1,25 @@
 # Kebab Studio web app
 
+Profilo cliente diviso per attività, inviti con registro delle sedi e presentazione commerciale distinta: [ricerca e preparazione alla vendita](../docs/27-ricerca-profilo-inviti-offerta.md), [collaudo](../docs/28-verifica-profilo-inviti-offerta.md). Avviare il frontend commerciale dalla radice con `npm run commerciale` (porta 5175, backend 5173). Le nuove richieste passano da `/api/platform`; non sono acquisti o invii email. Le verifiche manuali dei premi sono solo demo e rifiutate in produzione.
+
+## Gestione azienda, pagamenti e clienti
+
+Dal 1 dicembre 2026 la sidebar comprende Panoramica, Il mio menù, Impostazioni azienda, Pagamenti, Promozioni, Clienti e premi e Confezionamento. Controlli operativi e Banco rapido sono pagine **DA FARE**, con le attività ancora da sviluppare. Tavoli con QR, dispositivi e consegne sono rinviati.
+
+**Impostazioni azienda** raccoglie nome, presentazione, logo e immagine caricati nell'archivio fotografie, colore, dati aziendali, indirizzo, contatti e indicazioni per il ritiro. Le modifiche rimangono in bozza fino a **Salva modifiche**. Il calendario offre fino a tre turni al giorno ed eccezioni per singole date. Il calendario attivo si applica anche ad Appena possibile.
+
+**Pagamenti** confronta 13 fornitori e 17 metodi, con differenze, requisiti, costi e fonti ufficiali verificate il 1 dicembre 2026. Si possono salvare i servizi desiderati e confrontarne fino a tre. Sono preferenze: nessun conto online è collegato. Il checkout usa solo il pagamento al ritiro abilitato, con minimo d'ordine e massimo configurabili; segnare pagato registra una prova e non dialoga con il POS.
+
+**Promozioni** permette codici percentuali o in euro, prodotti inclusi, spesa minima, calendario, fasce, primo ordine e limite di utilizzi. Il server ricalcola lo sconto in centesimi e non somma promozioni e buoni. Il profilo cliente conserva nome, preferiti, ordini associati al profilo, punti e premi. In locale e nella demo pubblica l'identità rimane dimostrativa e condivisa: non è un login cliente globale. L'accesso centrale tra siti diversi e i veri abbonamenti referral restano attività distinte nel backlog.
+
+I punti maturano su ordini **ritirati e pagati**, usando le regole memorizzate nell'ordine. Il riscatto consuma prima i punti vicini alla scadenza, con controllo di concorrenza. Un rifiuto restituisce il buono; un rimborso dell'ordine da cui provengono i punti impedisce di usare un premio non ancora speso. I referral richiedono una verifica manuale della demo e non controllano abbonamenti reali. I buoni di questa versione funzionano nel singolo spazio, non in altri locali.
+
+**Confezionamento** è disattivato inizialmente. Quando il gestore lo attiva, nella cucina compare la checklist dei prodotti e degli accessori richiesti: anche il server impedisce di segnare pronto un sacchetto incompleto.
+
+Per un database D1 locale già esistente applicare una volta `drizzle/0001_platform_records.sql`, con Wrangler `d1 execute site-creator-d1 --local --persist-to .wrangler/state --config dist/server/wrangler.json --file drizzle/0001_platform_records.sql`. Il comando aggiunge soltanto l'archivio dei profili e dei programmi. Netlify usa l'archivio Blobs separato `platform-records`, con letture forti e scritture condizionali; il servizio ordini della demo Blobs conserva i propri limiti transazionali.
+
+Collaudo, limiti e procedura delle prove in [docs/22-verifica-gestione-azienda.md](../docs/22-verifica-gestione-azienda.md).
+
 Demo web responsive con catalogo per locale, configuratore visivo, ordini online e al banco, coda cucina e gestione del menu. Nessun pagamento reale. La ricerca torinese è consultabile in **Gestione → Ricerca Torino**.
 
 ## Percorso cliente
@@ -69,3 +89,7 @@ I riepiloghi sono importi di prova, non incassi o documenti fiscali. La stampa, 
 In Gestione premi **Aggiungi menù**, scegli il prodotto, seleziona contorni e bevande consentiti, poi componi la foto. Puoi includere solo una Fanta e nessun contorno. La foto della scheda è indipendente dalle scelte del cliente. Il prezzo completo è modificabile; i formati più cari hanno solo il supplemento, proposto dai prezzi già configurati. Applica alla bozza e premi **Salva modifiche**. La nuova voce compare in Menù e mantiene una copia della ricetta originale. In **Foto** puoi cambiare la composizione anche in seguito.
 
 Le bevande e i formati non venduti dal locale non compaiono nell’editor degli abbinamenti. Riattivali nella scheda generale della bevanda; i No specifici e i supplementi dei singoli menù vengono conservati. Nei formati, il campo è il supplemento: base 2,00 € e +0,50 € danno 2,50 € totali. Vedi il [collaudo](../docs/14-verifica-creazione-menu.md).
+
+La Gestione usa cinque destinazioni primarie con sezioni interne. Salva tutto salva insieme tutte le modifiche della bozza; Annulla modifiche ripristina i dati salvati. Ricerca e collaudo in ../docs/23-ricerca-ux-gestione.md e ../docs/24-verifica-ux-gestione.md.
+
+Ordini da telefono: lista compatta sotto 720 px, dettaglio, richiami e filtri. La preparazione per quantità si abilita in Impostazioni → Cucina ed è inizialmente disattiva. Il confezionamento rimane per comanda. Il collaudo isolato scripts/test-kitchen-api.mjs richiede il profilo KEBAB_BUSINESS_QA=1 sulla porta 5174; non va eseguito sul locale principale.

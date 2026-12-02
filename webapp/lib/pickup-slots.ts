@@ -1,5 +1,7 @@
 import type { Settings } from './catalog.ts';
 import type { Order } from './domain.ts';
+import { businessSettings } from './business-settings.ts';
+import { serviceOpen, serviceWindows } from './service-calendar.ts';
 
 export const ROME_TZ = 'Europe/Rome';
 
@@ -127,8 +129,10 @@ export function listAvailableSlots(
   now: Date = new Date(),
 ): PickupSlot[] {
   if (!settings.scheduledPickupEnabled) return [];
-  const open = parseServiceMinutes(settings.serviceHours.open);
-  const close = parseServiceMinutes(settings.serviceHours.close);
+  const windows = serviceWindows(settings, now);
+  if (!windows.length) return [];
+  const open = Math.min(...windows.map(w => parseServiceMinutes(w.open)));
+  const close = Math.max(...windows.map(w => parseServiceMinutes(w.close)));
   if (close <= open) return [];
   const parts = getRomeParts(now);
   let cursor = Math.max(open, earliestSlotMinutes(settings, now));
@@ -141,7 +145,7 @@ export function listAvailableSlots(
       const startIso = start.toISOString();
       const used = countOrdersInSlot(orders, startIso, settings.slotMinutes);
       const remaining = Math.max(0, settings.ordersPerSlot - used);
-      if (remaining > 0) {
+      if (remaining > 0 && serviceOpen(settings, start, settings.slotMinutes)) {
         slots.push({ startIso, label: formatHm(cursor), remaining });
       }
     }
@@ -168,6 +172,7 @@ export function validatePickupChoice(
   now: Date = new Date(),
 ): string {
   if (pickup === 'asap') {
+    if (businessSettings(settings).schedule.enabled && (!serviceOpen(settings, now) || !serviceOpen(settings, new Date(now.getTime() + settings.preparationMinutes * 60000)))) throw new Error('Il locale è chiuso o non può completare il ritiro prima della chiusura.');
     return resolvePickupAt(settings, 'asap', now);
   }
   if (!settings.scheduledPickupEnabled) {
@@ -177,6 +182,7 @@ export function validatePickupChoice(
     throw new Error('Orario di ritiro non valido.');
   }
   const start = new Date(pickup);
+  if (!serviceOpen(settings, start, settings.slotMinutes)) throw new Error('Orario fuori dai turni di apertura del locale.');
   const parts = getRomeParts(start);
   const minutes = parts.hour * 60 + parts.minute;
   if (minutes % settings.slotMinutes !== 0) {
@@ -184,7 +190,7 @@ export function validatePickupChoice(
   }
   const open = parseServiceMinutes(settings.serviceHours.open);
   const close = parseServiceMinutes(settings.serviceHours.close);
-  if (minutes < open || minutes + settings.slotMinutes > close) {
+  if (!businessSettings(settings).schedule.enabled && (minutes < open || minutes + settings.slotMinutes > close)) {
     throw new Error('Orario fuori dalla fascia di servizio.');
   }
   const expected = romeWallTimeToUtc(parts.year, parts.month, parts.day, parts.hour, parts.minute);

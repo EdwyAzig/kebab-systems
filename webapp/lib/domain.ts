@@ -3,6 +3,7 @@ import type { AllergenId, Settings } from './catalog.ts';
 import { optionIcons } from './option-config.ts';
 import { resolveFriesGroup } from './menu-editing.ts';
 import { isValidServiceTime, parseServiceMinutes } from './pickup-slots.ts';
+import { validateBusinessSettings } from './business-settings.ts';
 export class DomainError extends Error { status: number; constructor(message: string, status = 400) { super(message); this.status = status; } }
 export type CartLine = { productId: string; quantity: number; selections: Record<string, string[]>; note: string };
 export type OrderLine = CartLine & { name: string; unitPriceCents: number; totalCents: number; choices: string[]; omitted: string[]; allergens: AllergenId[]; mayContain: AllergenId[]; allergensConfirmed: boolean };
@@ -10,6 +11,17 @@ export type OrderStatus = 'received' | 'preparing' | 'ready' | 'collected' | 're
 export type PaymentStatus = 'unpaid' | 'paid' | 'refunded';
 /** Customer order. Preparation (`status`) and payment (`paymentStatus`) stay independent. */
 export type Order = {
+  customerId?: string;
+  idempotencyKey?: string;
+  rewardCode?: string;
+  promotionCode?: string;
+  subtotalCents?: number;
+  discountCents?: number;
+  loyalty?: { points: number; expiresAt: string; rewardPoints: number; rewardCents: number };
+  packingChecked?: number[];
+  packingAccessories?: boolean;
+  packingRequired?: boolean;
+  packingAccessoriesRequired?: boolean;
   id: string;
   /** Internal unique demo code, e.g. AFA95D — not shown as the pickup number. */
   code: string;
@@ -76,6 +88,7 @@ export function quote(settings: Settings, lines: CartLine[]) {
 }
 export function validateSettings(input: Settings): Settings {
   fail(input && typeof input === 'object', 'Configurazione non valida.');
+  if (input.business) input = { ...input, business: validateBusinessSettings(input.business) };
   fail(typeof input.name === 'string' && input.name.trim().length > 0 && input.name.length <= 60, 'Inserisci un nome fino a 60 caratteri.');
   fail(typeof input.tagline === 'string' && input.tagline.length <= 120, 'Descrizione del locale troppo lunga.');
   fail(typeof input.acceptingOrders === 'boolean' && [10, 15, 20, 30].includes(input.preparationMinutes), 'Impostazioni servizio non valide.');
@@ -162,6 +175,7 @@ export function validateSettings(input: Settings): Settings {
   }
   return {
     ...clean,
+    ...(input.business ? { business: input.business } : {}),
     friesPackaging: input.friesPackaging ?? 'both',
     name: input.name.trim(),
     tagline: input.tagline,

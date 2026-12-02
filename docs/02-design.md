@@ -1,5 +1,7 @@
 # Stile e interfacce
 
+Il profilo cliente su telefono usa un selettore di sezione a tutta larghezza, con etichetta e controllo nativo da almeno 50 px; le schede orizzontali restano per tablet e computer. La pagina mantiene 16 px di margine, saluto compatto, tre indicatori brevi e schede senza spazi vuoti eccessivi. L’avviso Profilo di prova resta visibile e permette di espandere i dettagli della demo. Ordini, preferiti, buoni e moduli si dispongono in una colonna, con controlli raggiungibili al tocco. Vedi [verifica del profilo mobile](29-verifica-profilo-mobile.md).
+
 Il riferimento principale è [il concept allegato](../assets/references/istanbul-kebab-concept.png). Le tre esperienze condividono marchio, colori e componenti, con una densità diversa: il cliente sceglie il cibo, la cucina legge e agisce rapidamente, il proprietario gestisce il locale.
 
 ## Direzione visiva
@@ -63,3 +65,11 @@ Le schede cliente, il configuratore e le miniature del carrello usano la stessa 
 La vista **Gestione → Il mio menu** usa categorie a icone con etichette brevi e una libreria fotografica. La ricerca rimane disponibile insieme ai filtri Tutti i prodotti / Nel mio menù. Ogni scheda mostra foto, nome, prezzo e tre azioni: modifica, foto e aggiunta/rimozione con stato premuto accessibile. La spunta e il testo distinguono i prodotti nel menù; una categoria spenta resta riconoscibile. Il pulsante Prodotto tuo e la scheda finale aprono la creazione con nome e categoria. Su telefono le schede occupano una colonna e le categorie tre colonne. Gli allergeni da verificare e l'origine illustrativa delle foto restano visibili.
 
 Controllare almeno larghezze di 360, 390, 768 e 1440 px, navigazione da tastiera, focus visibile e dialoghi accessibili. Nessuno scorrimento orizzontale nelle viste cliente. Provare nomi lunghi, molte varianti, importi elevati, carrello vuoto, esauriti e assenza di rete. Confrontare le viste con il concept per gerarchia, colore e leggibilità, senza riprodurre cornici di telefoni o testi promozionali dentro l'app.
+
+## Gestione per attività (D32)
+
+La sidebar ha cinque destinazioni: Panoramica, Ordini, Il mio menù, Clienti, Impostazioni. Le funzioni correlate hanno navigazione interna, sostituita su telefono da un selettore di sezione. La panoramica apre con il servizio corrente e azioni rapide. Le promozioni separano sconto, periodo e condizioni, con riepilogo; la fedeltà ha un’anteprima del premio e i programmi spenti mantengono i campi nascosti. I pagamenti iniziano dal ritiro; ricerca dei fornitori, confronto e carte/wallet sono approfondimenti. Una sola barra Salva tutto appare quando serve, conserva la bozza tra sezioni e permette di annullare. Ricerca e criteri in docs/23-ricerca-ux-gestione.md.
+
+## Ordini da telefono (D33)
+
+Una coda compatta sostituisce le colonne sotto 720 px. Numero, stato, quantità, ritiro e attesa sono leggibili; note ed esclusioni restano visibili nella sintesi. Filtri persistenti e ricerca apribile; il dettaglio mantiene il contesto di ritorno. Per quantità è facoltativo e separa ricette e note. La checklist del sacchetto rimane nella comanda. Riferimenti e collaudo in docs/25-ricerca-ordini-mobile.md e docs/26-verifica-ordini-mobile.md.
