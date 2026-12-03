@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-12-03",
+  "method": "Revisione di nome, via, civico, coordinate e link delle fonti. I suffissi civici omessi nei menù non creano una seconda sede; civici diversi e attività vicine non vengono accorpati automaticamente. Le fonti originali restano conservate.",
+  "merges": [
+    {"keep":"ali-baba-pizza-kebab-bonafous-3","merge":"osm-node-5941325243","reason":"Stesso nome e stessa via; punto OSM senza civico a un metro dal civico 3. La sede Il Principe al civico 2 resta distinta."},
+    {"keep":"ali-baba-best-maroncelli-55","merge":"osm-node-7858219994","reason":"Stesso nome, via e civico 55/55a; punti a quattro metri."},
+    {"keep":"bazooka-santottavio-32","merge":"osm-node-11742292827","reason":"Stesso nome e via, civico assente in OSM; punti a sei metri."},
+    {"keep":"osm-node-2097854625","merge":"osm-node-9576569834","reason":"Via Antonio Cecchi/Via Cecchi 66, stesso marchio e punti a 46 metri."},
+    {"keep":"doner-box-livorno-24","merge":"osm-node-7843863726","reason":"Stesso nome e via; civico 24/24d, punti a 21 metri."},
+    {"keep":"falco-tassoni-59f","merge":"osm-node-13634000259","reason":"Stesso nome e civico 59/F oppure 59f; punti a due metri."},
+    {"keep":"il-cairo-po-26","merge":"osm-node-13176512218","reason":"Stesso nome e via, civico assente in OSM; punti a dodici metri."},
+    {"keep":"il-mago-napione-27f","merge":"osm-node-9177121671","reason":"Stesso nome e via; geocodifica riferita allo stesso punto OSM."},
+    {"keep":"istanbul-frejus-113c","merge":"osm-node-4457138112","reason":"Stesso nome e via; civico 113/C oppure 113, punti a due metri."},
+    {"keep":"kebabbo-regina-66","merge":"osm-node-12717112672","reason":"Stesso nome e corso, civico assente in OSM; punti a nove metri."},
+    {"keep":"lartista-frejus-150","merge":"osm-node-4545414031","reason":"Stesso nome e via; civico 150/150a, punti a tre metri."},
+    {"keep":"terrasanta-monti-11","merge":"osm-node-11245690038","reason":"La Terra Santa/La Terrasanta nella stessa via al civico 11/11bis; punti a diciotto metri."},
+    {"keep":"mesopotamia-grandoo-livorno-21","merge":"osm-node-4734140800","reason":"Stesso nome e via; civico 21/21d, punti a nove metri."},
+    {"keep":"oscar-san-donato","merge":"osm-node-13702359631","reason":"Stesso nome e via, civico assente in OSM; punti a due metri."},
+    {"keep":"hima-barbera","merge":"osm-node-3757061887","reason":"Stesso nome e via; civico 3/3f, punti a quattro metri."},
+    {"keep":"svizzera","merge":"osm-node-13146885548","reason":"Stesso nome e corso, civico assente in OSM; punti a nove metri."},
+    {"keep":"re-kebab-vittorio","merge":"osm-node-6654632094","reason":"Stesso nome e corso, civico assente in OSM; punti a sette metri."},
+    {"keep":"san-giorgio-carle","merge":"osm-node-1627707021","reason":"Stesso nome e via; civico 45/C oppure 45, punti a due metri."},
+    {"keep":"turkish-anatolia-2-vanchiglia","merge":"osm-node-4735866706","reason":"Stesso nome e via; civico 40/40 A, punti a due metri."},
+    {"keep":"turkish-urfa-gorizia","merge":"osm-node-4734917536","reason":"Stesso nome e civico 56/B oppure 56b; identico punto OSM."},
+    {"keep":"horas-vittorio-29","merge":"osm-node-6990585013","reason":"Stesso nome e corso al civico 29/29a. Scartata la geocodifica omonima fuori Torino e utilizzato il POI OSM di Torino."}
+  ]
+}

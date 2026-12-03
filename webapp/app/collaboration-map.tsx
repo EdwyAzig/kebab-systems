@@ -57,5 +57,7 @@ export default function CollaborationMap({items,selected,onPick,onSelect}:{items
     return()=>{active=false;map.current?.remove();map.current=null;group.current=null;redraw.current=()=>{};};
   },[]);
   useEffect(()=>{redraw.current();},[items,selected]);
+  const extentKey=items.filter(item=>item.location).map(item=>item.id).join('|');
+  useEffect(()=>{const known=items.filter(item=>item.location);if(map.current&&known.length)map.current.fitBounds(known.map(item=>[item.location!.lat,item.location!.lng] as [number,number]),{padding:[35,35],maxZoom:15});},[extentKey]);
   return <section className="collaboration-map"><header><MapPin size={22}/><div><h3>I locali, sulla mappa</h3><p>Tocca un punto per vedere indirizzo e persone passate.</p></div></header><div className="demo-map-canvas" ref={container} role="region" aria-label="Mappa dei locali di Torino con stato e visite"/>{onPick&&<p className="demo-map-caption">Tocca un punto libero per indicare la sede da proporre.</p>}<div className="demo-map-legend"><span><i className="unvisited"/>Da visitare</span><span><i className="pending"/>Segnalato</span><span><i className="joined"/>Aderente</span><span><i className="declined"/>Da riprovare</span></div><p className="demo-short-copy">La spunta indica i locali già visitati da te. I numeri raggruppati indicano locali vicini: ingrandisci per vederli.</p>{failed&&<p role="status">Cartografia non disponibile. Tutti i locali restano consultabili nell’elenco.</p>}</section>;
 }

@@ -1,5 +1,7 @@
 # Stile e interfacce
 
+Dal 3 dicembre la barra **REBITES Demo** raccoglie guida, QR e ripristino in un menu compatto, senza una fascia aggiuntiva sopra il menù. Collabora usa tre destinazioni con icone, filtri nativi sul telefono e schede dei locali con un’azione Vai ben visibile. Punti e raggruppamenti della mappa affiancano icona, stato e conteggio; il colore non è l’unico segnale. La fonte e l’eventuale incertezza degli orari sono visibili nel dettaglio. [Collaudo corrente](31-demo-collaboratori-mappa.md).
+
 Il profilo cliente su telefono usa un selettore di sezione a tutta larghezza, con etichetta e controllo nativo da almeno 50 px; le schede orizzontali restano per tablet e computer. La pagina mantiene 16 px di margine, saluto compatto, tre indicatori brevi e schede senza spazi vuoti eccessivi. L’avviso Profilo di prova resta visibile e permette di espandere i dettagli della demo. Ordini, preferiti, buoni e moduli si dispongono in una colonna, con controlli raggiungibili al tocco. Vedi [verifica del profilo mobile](29-verifica-profilo-mobile.md).
 
 Il riferimento principale è [il concept allegato](../assets/references/istanbul-kebab-concept.png). Le tre esperienze condividono marchio, colori e componenti, con una densità diversa: il cliente sceglie il cibo, la cucina legge e agisce rapidamente, il proprietario gestisce il locale.

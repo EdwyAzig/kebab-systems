@@ -1,0 +1,660 @@
+{
+  "checkedAt": "2026-11-24",
+  "restaurants": [
+    {
+      "id": "ali-baba-pizza-kebab-bonafous-3",
+      "name": "Ali Baba Pizza e Kebab",
+      "address": "Via Alfonso Bonafous 3, 10123 Torino",
+      "location": {
+        "lat": 45.0637261,
+        "lng": 7.6950877
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4736057909",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-alibabapizzaekebabtorino/menu"
+    },
+    {
+      "id": "ali-baba-best-maroncelli-55",
+      "name": "Ali Babà - Best Pizza & Kebab",
+      "address": "Corso Piero Maroncelli 55, 10127 Torino",
+      "location": {
+        "lat": 45.0187704,
+        "lng": 7.6595162
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4735767754",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-ali-baba-torino-10127/menu"
+    },
+    {
+      "id": "ali-baba-il-principe-bonafous-2",
+      "name": "Alì baba Il Principe",
+      "address": "Via Alfonso Bonafous 2, 10123 Torino",
+      "location": {
+        "lat": 45.0638247,
+        "lng": 7.6950034
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4736057918",
+      "city": "Torino",
+      "sourceUrl": "https://ali-baba-il-principe.it/"
+    },
+    {
+      "id": "apna-punjab-regina-251f",
+      "name": "Apna Punjab Pizza Kebap",
+      "address": "Corso Regina Margherita 251/F, Torino",
+      "location": {
+        "lat": 45.085333,
+        "lng": 7.6568611
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4734143609",
+      "city": "Torino",
+      "sourceUrl": "https://apnapunjab.eu/"
+    },
+    {
+      "id": "arzu-massaua-1d",
+      "name": "Arzu - Kebap Massaua",
+      "address": "Piazza Massaua 1/D, 10141 Torino",
+      "location": {
+        "lat": 45.074272,
+        "lng": 7.6204596
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4734601788",
+      "city": "Torino",
+      "sourceUrl": "https://arzu-kebab-massaua.it/"
+    },
+    {
+      "id": "ayasofia-palestro-2",
+      "name": "Ayasofia Turkish Kebap",
+      "address": "Corso Palestro 2, 10122 Torino",
+      "location": {
+        "lat": 45.0749664,
+        "lng": 7.6731044
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4736084510",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-ayasofia-turkish-kebap-torino/menu"
+    },
+    {
+      "id": "baffo-glovo",
+      "name": "Baffo Pizza & Kebab",
+      "address": "Piazza Camillo Bozzolo 5, Torino",
+      "location": {
+        "lat": 45.0374949,
+        "lng": 7.6713375
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4735803890",
+      "city": "Torino",
+      "sourceUrl": "https://glovoapp.com/en/it/torino/stores/baffo-pizza-kebab-tor"
+    },
+    {
+      "id": "bazooka-santottavio-32",
+      "name": "Bazooka Boom Pizza e Kebab",
+      "address": "Via Sant'Ottavio 32, Torino",
+      "location": {
+        "lat": 45.0694436,
+        "lng": 7.6953008
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4735867220",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-bazooka-boom-pizza-e-kebab-torino/menu"
+    },
+    {
+      "id": "bella-istanbul-2-mattirolo-12",
+      "name": "Bella Istanbul 2",
+      "address": "Piazza Luigi Mattirolo 12, Torino",
+      "location": {
+        "lat": 45.0982204,
+        "lng": 7.6677669
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4733875686",
+      "city": "Torino",
+      "sourceUrl": "https://piatti.menu/restaurants/torino/bella-istanbul-25/menu"
+    },
+    {
+      "id": "bella-istanbul-casale-123",
+      "name": "Bella Istanbul Pizza Kebab",
+      "address": "Corso Casale 123, 10132 Torino",
+      "location": {
+        "lat": 45.0683706,
+        "lng": 7.7149557
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4735092590",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-bella-istanbul-pizza-kebap-torino-10132/menu"
+    },
+    {
+      "id": "bintat-lingotto-fenoglietti-15",
+      "name": "Bintat Kebap Lingotto",
+      "address": "Via Ermanno Fenoglietti 15, 10126 Torino",
+      "location": {
+        "lat": 45.0345841,
+        "lng": 7.6665073
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/12748295601",
+      "city": "Torino",
+      "sourceUrl": "https://piatti.menu/restaurants/torino/bintat-kebap-lingotto/menu"
+    },
+    {
+      "id": "capital-vanchiglia-12",
+      "name": "Capital Pizza Kebab",
+      "address": "Via Vanchiglia 12, Torino",
+      "location": {
+        "lat": 45.0672917,
+        "lng": 7.6978736
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4735867143",
+      "city": "Torino",
+      "sourceUrl": "https://deliveroo.it/it/menu/torino/torino-centro/capital-pizza-kebab"
+    },
+    {
+      "id": "casa-kebap-zaza-vittorio",
+      "name": "Casa Del Kebap Zaza",
+      "address": "Corso Vittorio Emanuele II 40, Torino",
+      "location": {
+        "lat": 45.0613747,
+        "lng": 7.6834065
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/11247725825",
+      "city": "Torino",
+      "sourceUrl": "https://glovoapp.com/it/it/torino/stores/casa-del-kebap-zaza-tor"
+    },
+    {
+      "id": "casablanca-belgio-36",
+      "name": "Casablanca Pizza Kebab",
+      "address": "Corso Belgio 36, Torino",
+      "location": {
+        "lat": 45.0722171,
+        "lng": 7.7096925
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4733554876",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-casablanca-pizza-kebab-torino/menu"
+    },
+    {
+      "id": "da-leo-nizza-393c",
+      "name": "Da Leo - Pizza & Kebab",
+      "address": "Via Nizza393/C, Torino",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-da-leo---pizza-and-kebab-torino/menu"
+    },
+    {
+      "id": "doner-box-livorno-24",
+      "name": "Doner Box",
+      "address": "Via Livorno 24, Torino",
+      "location": {
+        "lat": 45.0850119,
+        "lng": 7.669026
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4734140797",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-doner-box-torino-10144/menu"
+    },
+    {
+      "id": "el-shesh-bidone-21e",
+      "name": "El Shesh Kebab",
+      "address": "Via Giorgio Bidone 21/E, Torino",
+      "location": {
+        "lat": 45.0526263,
+        "lng": 7.6790303
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/2714024337",
+      "city": "Torino",
+      "sourceUrl": "https://www.sluurpy.it/torino/ristorante/70053/el-shesh-kebab"
+    },
+    {
+      "id": "falco-tassoni-59f",
+      "name": "Falco Pizza Kebab",
+      "address": "Corso Alessandro Tassoni 59/F, Torino",
+      "location": {
+        "lat": 45.0834944,
+        "lng": 7.6552914
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4734227157",
+      "city": "Torino",
+      "sourceUrl": "https://deliveroo.it/en/menu/torino/torino-centro/falco-pizza-kebab-torino"
+    },
+    {
+      "id": "horas-vittorio-29",
+      "name": "Horas Kebab",
+      "address": "Corso Vittorio Emanuele II 29, Torino",
+      "city": "Torino",
+      "sourceUrl": "https://www.sluurpy.it/torino/ristorante/214866/horas-kebab/menu-prezzi",
+      "coordinateNote": "Geocodifica omonima nel comune di Andezeno scartata. La scheda aggregata usa il POI OSM di Torino."
+    },
+    {
+      "id": "il-cairo-po-26",
+      "name": "Il Cairo",
+      "address": "Via Po 26, Torino",
+      "location": {
+        "lat": 45.0673547,
+        "lng": 7.6911648
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4736054604",
+      "city": "Torino",
+      "sourceUrl": "https://glovoapp.com/it/it/torino/stores/il-cairo-tor"
+    },
+    {
+      "id": "il-mago-napione-27f",
+      "name": "Il Mago Ristorante Kebap & Pizza",
+      "address": "Via Giovanni Francesco Napione 27/F, 10124 Torino",
+      "location": {
+        "lat": 45.0680248,
+        "lng": 7.7017686
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4735869247",
+      "city": "Torino",
+      "sourceUrl": "https://ilmagoristorante-torino.it/"
+    },
+    {
+      "id": "istanbul-pizza-brescia-13",
+      "name": "Istanbul Pizza Kebab",
+      "address": "Corso Brescia 13, 10152 Torino",
+      "location": {
+        "lat": 45.0824844,
+        "lng": 7.6895047
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4733631356",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-istanbul-kebab-chicken-di-arshad-torino/menu"
+    },
+    {
+      "id": "istanbul-quick-cigna-45d",
+      "name": "Istanbul Quick Doner",
+      "address": "Via Francesco Cigna45/D, Torino",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-istanbul-quick-doner-torino-10152/menu"
+    },
+    {
+      "id": "istanbul-star-giulio-98",
+      "name": "Istanbul Star",
+      "address": "Largo Giulio Cesare 98/A, Torino",
+      "location": {
+        "lat": 45.0911416,
+        "lng": 7.6936087
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4732669348",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-istanbul-star-torino-10154/menu"
+    },
+    {
+      "id": "istanbul-frejus-113c",
+      "name": "İstanbul Pizza Kebap",
+      "address": "Via Fréjus 113/C, Torino",
+      "location": {
+        "lat": 45.0700258,
+        "lng": 7.6406219
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4734729284",
+      "city": "Torino",
+      "sourceUrl": "https://menuradar.it/place/NSN6875eIL4IAWwFTuI64L/"
+    },
+    {
+      "id": "kamber-po-46e",
+      "name": "Kamber - Pizza & Kebab",
+      "address": "Via Po 46/E, 10123 Torino",
+      "location": {
+        "lat": 45.0662646,
+        "lng": 7.6928449
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4736053553",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-kamber---pizza-and-kebab-torino/menu"
+    },
+    {
+      "id": "kamber-san-martino-7c",
+      "name": "Kamber Pizza Kebap Istanbul",
+      "address": "Corso San Martino 7/C, 10122 Torino",
+      "location": {
+        "lat": 45.0766805,
+        "lng": 7.6702186
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/154489987",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-kamber-pizza-kebap-istanbul-torino/menu"
+    },
+    {
+      "id": "hasan-vinzaglio-28",
+      "name": "Kebab, Pizza & Hamburger da Hasan",
+      "address": "Corso Vinzaglio 28, 10121 Torino",
+      "location": {
+        "lat": 45.0676985,
+        "lng": 7.6661342
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4736115533",
+      "city": "Torino",
+      "sourceUrl": "https://deliveroo.it/it/menu/torino/torino-centro/bistro-da-kassim-torino"
+    },
+    {
+      "id": "kebabbo-regina-66",
+      "name": "Kebabbo",
+      "address": "Corso Regina Margherita 66, Torino",
+      "location": {
+        "lat": 45.0727356,
+        "lng": 7.6963633
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4733526121",
+      "city": "Torino",
+      "sourceUrl": "https://kebabbo.it/pages/menu"
+    },
+    {
+      "id": "kebhouze-via-po-53",
+      "name": "Kebhouze - La Casa del Kebab Sant'Ottavio",
+      "address": "Via Po 53, Torino",
+      "location": {
+        "lat": 45.0664662,
+        "lng": 7.6931008
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4735867507",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-kebhouze---torino-torino/menu"
+    },
+    {
+      "id": "lartista-frejus-150",
+      "name": "L'Artista Pizza & Kebab",
+      "address": "Via Fréjus 150, Torino",
+      "location": {
+        "lat": 45.0699412,
+        "lng": 7.6382383
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4545414022",
+      "city": "Torino",
+      "sourceUrl": "https://lartista-pizza-e-kebab.it/"
+    },
+    {
+      "id": "farfalla-ibra-vanchiglia-19c",
+      "name": "La Farfalla da Ibra Pizza Kebap",
+      "address": "Via Vanchiglia 19/C, Torino",
+      "location": {
+        "lat": 45.0682161,
+        "lng": 7.6988515
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4735866906",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-la-farfalla-da-ibra-pizza-kebap-torino/menu"
+    },
+    {
+      "id": "terrasanta-monti-11",
+      "name": "La Terrasanta",
+      "address": "Via Vincenzo Monti 11, Torino",
+      "location": {
+        "lat": 45.0487692,
+        "lng": 7.6757673
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4735795427",
+      "city": "Torino",
+      "sourceUrl": "https://la-terrasanta.it/"
+    },
+    {
+      "id": "mesopotamia-grandoo-livorno-21",
+      "name": "Mesopotamia Grandoo",
+      "address": "Via Livorno 21, 10144 Torino",
+      "location": {
+        "lat": 45.0842434,
+        "lng": 7.6677226
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4734140803",
+      "city": "Torino",
+      "sourceUrl": "https://glovoapp.com/it/it/torino/stores/mesopotamia-grandoo-tor"
+    },
+    {
+      "id": "mister-kebab-bonafous-2m",
+      "name": "Mister Kebab",
+      "address": "Via Alfonso Bonafous 2/M, 10123 Torino",
+      "location": {
+        "lat": 45.0638619,
+        "lng": 7.6950512
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4736057914",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-mister-kebab-torino/menu"
+    },
+    {
+      "id": "mr-shawarma-vanchiglia-2bis",
+      "name": "Mr shawarma",
+      "address": "Via Vanchiglia 2/Bis, Torino",
+      "location": {
+        "lat": 45.0660506,
+        "lng": 7.6962771
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4735866862",
+      "city": "Torino",
+      "sourceUrl": "https://menuradar.it/place/zB2iU4KYlevS6Vwt0zf84C/"
+    },
+    {
+      "id": "mr-shawarma-gambasca-4b",
+      "name": "Mr. Shawarma",
+      "address": "Via Gambasca 4b, Torino",
+      "location": {
+        "lat": 45.065048,
+        "lng": 7.6534253
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/7785582326",
+      "city": "Torino",
+      "sourceUrl": "https://mr-shawarma.it/"
+    },
+    {
+      "id": "oscar-san-donato",
+      "name": "Oscar Pizza & Kebab",
+      "address": "Via San Donato 41/D, Torino",
+      "location": {
+        "lat": 45.0805529,
+        "lng": 7.6637968
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4734139317",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-oscar-pizza-and-kebab-torino-10144/menu"
+    },
+    {
+      "id": "osha-castelgomberto-158",
+      "name": "Osha Pizza Kebab Burger",
+      "address": "Via Castelgomberto 158, Torino",
+      "location": {
+        "lat": 45.0405196,
+        "lng": 7.6313302
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/2792538239",
+      "city": "Torino",
+      "sourceUrl": "https://www.npos.it/pizzeria/osha-pizza-kebab-burger/menu"
+    },
+    {
+      "id": "oui-baguette-borgosesia",
+      "name": "Oui Baguette",
+      "address": "Via Borgosesia 88, Torino",
+      "location": {
+        "lat": 45.0822825,
+        "lng": 7.6401755
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/1914065794",
+      "city": "Torino",
+      "sourceUrl": "https://oui-baguette.it/"
+    },
+    {
+      "id": "hima-barbera",
+      "name": "Pizzeria Hima",
+      "address": "Via Gaspero Barbera 3, Torino",
+      "location": {
+        "lat": 45.019534,
+        "lng": 7.6325998
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4734970843",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-pizzeriahima/menu"
+    },
+    {
+      "id": "garganica-massaia-66a",
+      "name": "Pizzeria Kebab Garganica",
+      "address": "Via Cardinal Massaia 66/A, Torino",
+      "city": "Torino",
+      "sourceUrl": "https://pizzeria-hamburgeria-garganica.it/"
+    },
+    {
+      "id": "svizzera",
+      "name": "Pizzeria Kebab Svizzera",
+      "address": "Corso Svizzera 153, Torino",
+      "location": {
+        "lat": 45.0890204,
+        "lng": 7.6586962
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4733876332",
+      "city": "Torino",
+      "sourceUrl": "https://glovoapp.com/it/it/torino/stores/pizzeria-kebab-svizzera-tor"
+    },
+    {
+      "id": "re-kebab-vittorio",
+      "name": "Re Kebab",
+      "address": "Corso Vittorio Emanuele II 129 bis, Torino",
+      "location": {
+        "lat": 45.0695091,
+        "lng": 7.6591794
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4734768694",
+      "city": "Torino",
+      "sourceUrl": "https://glovoapp.com/it/it/torino/stores/re-kebab-tor"
+    },
+    {
+      "id": "royal-nole",
+      "name": "Royal Pizzeria Grill Kebab",
+      "address": "Via Nole 75, Torino",
+      "location": {
+        "lat": 45.0913984,
+        "lng": 7.6551645
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4733867939",
+      "city": "Torino",
+      "sourceUrl": "https://royal-pizzeria-grill-kebab.it/"
+    },
+    {
+      "id": "san-giorgio-carle",
+      "name": "San Giorgio - Pizza & Kebab",
+      "address": "Via Fratelli Carlé 45/C, Torino",
+      "location": {
+        "lat": 45.0539872,
+        "lng": 7.6581894
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4735665244",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-pizzeriasangiorgio5/menu"
+    },
+    {
+      "id": "titanic-regina",
+      "name": "Titanic Pizza Kebap",
+      "address": "Corso Regina Margherita 243, Torino",
+      "location": {
+        "lat": 45.0849068,
+        "lng": 7.6581465
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4734144031",
+      "city": "Torino",
+      "sourceUrl": "https://glovoapp.com/en/it/torino/stores/titanic-pizza-kebap-tor"
+    },
+    {
+      "id": "turkish-anatolia-2-vanchiglia",
+      "name": "Turkish Anatolia 2",
+      "address": "Via Vanchiglia 40, Torino",
+      "location": {
+        "lat": 45.0700189,
+        "lng": 7.7013796
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4735866707",
+      "city": "Torino",
+      "sourceUrl": "https://deliveroo.it/it/menu/torino/torino-centro/turkish-anatolia-2-vanchiglia"
+    },
+    {
+      "id": "turkish-istanbul-matteotti",
+      "name": "Turkish Istanbul kebap",
+      "address": "Corso Matteotti 30, Torino",
+      "location": {
+        "lat": 45.0681351,
+        "lng": 7.6701481
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4736115684",
+      "city": "Torino",
+      "sourceUrl": "https://turkish-istanbul-kebap.it/"
+    },
+    {
+      "id": "turkish-fabrizi-114b",
+      "name": "Turkish Pizza Kebap",
+      "address": "Via Nicola Fabrizi 114 B, Torino",
+      "location": {
+        "lat": 45.081247,
+        "lng": 7.6421362
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4734135467",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-turkish-pizza-kebap-torino/menu"
+    },
+    {
+      "id": "turkish-urfa-gorizia",
+      "name": "Turkish Urfa",
+      "address": "Via Gorizia 56/B, Torino",
+      "location": {
+        "lat": 45.0501105,
+        "lng": 7.6411352
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/4734917536",
+      "city": "Torino",
+      "sourceUrl": "https://www.sluurpy.it/torino/ristorante/1443/turkish-urfa"
+    },
+    {
+      "id": "zoraiz-regina",
+      "name": "Zoraiz Sport Chicken Pizza Kebab",
+      "address": "Corso Regina Margherita 24, Torino",
+      "location": {
+        "lat": 45.0706758,
+        "lng": 7.7025737
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/node/2923533695",
+      "city": "Torino",
+      "sourceUrl": "https://zoraiz-sport-torino.it/"
+    }
+  ],
+  "coordinateSource": "OpenStreetMap / Nominatim",
+  "coordinatesCheckedAt": "2026-12-03"
+}

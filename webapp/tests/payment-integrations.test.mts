@@ -104,3 +104,17 @@ describe('permessi cliente nel locale risolto dal server', () => {
   it('non consente agli ospiti di scrivere profili e ai clienti di cambiare il menù', async () => { await withWorkspaceScope({...customerScope,authenticated:false},async()=>assert.equal((await businessPost(request({action:'profile',name:'Ospite',consentMarketing:false}))).status,401)); await withWorkspaceScope(customerScope,async()=>assert.equal((await studioPost(request({action:'settings',settings:defaultSettings()}))).status,403)); });
   it('non mostra gli ordini di altri clienti', async () => { await withWorkspaceScope(customerScope,async()=>{const r=await studioGet();const b=await r.json() as {orders:Order[]};assert.deepEqual(b.orders,[]);}); });
 });
+
+it('qualifica il premio collaboratore dopo una mensilità canonica, senza duplicarlo',async()=>{
+  firstMonthRefunded=false;
+  const saved=(await readRecord<Record<string,unknown>>('subscription','new-venue','new-venue'))!;
+  await writeRecord('subscription','new-venue','new-venue',{...saved.value,referralId:'ref_one_month',invoices:[]},saved.version);
+  const previous=(await readRecord('referral-program','platform-v1','platform-v1'))!;
+  await writeRecord('referral-program','platform-v1','platform-v1',{leads:[],referrals:[{id:'ref_one_month',ownerId:'collaborator:winner',customerId:'winner_customer',restaurantName:'Locale sintetico',status:'pending',paidMonths:0,createdAt:new Date().toISOString(),terms:{paidMonths:1,rewardCents:1500,expiryDays:90}}]},previous.version);
+  const stripe=new Stripe('sk_live_synthetic',{httpClient:Stripe.createFetchHttpClient()});
+  await processBillingInvoice(stripe,'in_month1');await processBillingInvoice(stripe,'in_month1');
+  const state=(await venueState('collaborator:winner'))!.value;
+  assert.equal(state.rewards.length,1);assert.equal(state.rewards[0].customerId,'winner_customer');assert.equal(state.rewards[0].valueCents,1500);
+  assert.equal((await readProgram('platform-v1')).referrals[0].paidMonths,1);assert.equal((await readProgram('platform-v1')).referrals[0].status,'rewarded');
+  firstMonthRefunded=true;await processBillingInvoice(stripe,'in_month1');assert.ok((await venueState('collaborator:winner'))!.value.rewards[0].revokedAt);
+});

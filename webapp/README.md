@@ -1,5 +1,7 @@
 # Kebab Studio web app
 
+**REBITES Demo, 3 dicembre:** prova isolata per visitatore, ripristino dal menu DEMO e rinnovo dopo 24 ore. Guida e QR sono nella stessa barra, senza una seconda fascia sul menù. Profilo → Presenta il servizio / Collabora distingue nome di prova e account con email verificata. Mappa metropolitana con 241 schede, filtri per comune, visite, fonti, orari e Vai su Google/Apple Maps. [Regole, ricerca e verifiche](../docs/31-demo-collaboratori-mappa.md). Le descrizioni storiche sotto vanno lette con gli aggiornamenti D38–D41.
+
 Percorsi attuali: `/` ingresso, `/demo` prova, `/gestione` locale con accesso, `/locale/[slug]` sito del ristorante, `/piattaforma` configurazione riservata dei fornitori. Installazione unica, adattatori predisposti e limiti del collaudo sono nel [registro piattaforma](../docs/30-piattaforma-pagamenti-accessi.md). Nessun file da modificare per ogni nuovo locale.
 
 Profilo cliente diviso per attività, inviti con registro delle sedi e presentazione commerciale distinta: [ricerca e preparazione alla vendita](../docs/27-ricerca-profilo-inviti-offerta.md), [collaudo](../docs/28-verifica-profilo-inviti-offerta.md). Avviare il frontend commerciale dalla radice con `npm run commerciale` (porta 5175, backend 5173). Le nuove richieste passano da `/api/platform`; non sono acquisti o invii email. Le verifiche manuali dei premi sono solo demo e rifiutate in produzione.

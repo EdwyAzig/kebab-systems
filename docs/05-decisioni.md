@@ -1,5 +1,19 @@
 # Decisioni e punti aperti
 
+## D41 — Ricerca metropolitana e indicazioni (3 dicembre 2026)
+
+La ricerca copre geograficamente i 312 comuni della città metropolitana nel dataset dei confini, non soltanto il comune di Torino. Si aggregano POI OpenStreetMap, raccolta dei menù e pagine commerciali pubbliche, conservando fonti e data dello snapshot. Le 262 schede inizialmente raccolte diventano 241 sedi dopo 21 unioni revisionate; 236 hanno coordinate, 58 hanno orari e i comuni rappresentati sono 54. Non è dichiarato un censimento completo delle attività aperte. Le cinque sedi senza posizione affidabile restano nell’elenco e possono aprire indicazioni per indirizzo. I nomi assenti e i civici incerti rimangono segnalati.
+
+La mappa usa Leaflet e cartografia OpenStreetMap con attribuzione, raggruppa punti vicini e si adatta al comune scelto. Vai offre Google Maps e Apple Maps mediante URL pubblici; non richiede geolocalizzazione. Gli orari sono quelli della fonte, con note per consegna/ritiro o dati discordanti; non si inventa uno stato Aperto ora. Le geocodifiche sono una raccolta una tantum, memorizzata e controllata contro i confini comunali, senza autocomplete Nominatim nel prodotto. Fonti e procedura riproducibile in [docs/31](31-demo-collaboratori-mappa.md).
+
+## D40 — REBITES Demo e collaborazione (3 dicembre 2026)
+
+Il nome nella prova è **REBITES**, secondo la correzione esplicita dell’utente. Guida, QR e Ricomincia si aprono dal marchio DEMO nella barra superiore; non c’è una seconda barra che comprime il menù. Ogni visitatore riceve un cookie opaco HttpOnly e uno spazio demo separato, con generazione rinnovata esplicitamente o dopo 24 ore. Il rinnovo cambia namespace e svuota la prova visibile; non è una cancellazione fisica dei vecchi record. Nome di prova e identità stabile del browser restano, senza diventare un login personale tra dispositivi.
+
+Collaboratore e inviti usano invece l’identità Supabase con email verificata. Per salvare il nome collaboratore, visite o inviti serve accedere; la mappa pubblica non espone nomi, email o token altrui. Più persone possono visitare e presentare la stessa sede, anche dopo un mancato assenso. Il conteggio rappresenta profili distinti con visita dichiarata, non sopralluoghi certificati. Una dichiarazione non può attribuire lo stato verde né un premio.
+
+Per i nuovi inviti il premio massimo di 15 euro segue **il link utilizzato dal gestore per avviare l’attivazione**, bloccato atomicamente per quella sede; non il primo segnalatore. Matura dopo **una mensilità pagata e verificata**, oltre al costo iniziale. Si deduplicano fatture e periodi e si revoca la qualifica in caso di rimborso. Le condizioni già fotografate nei vecchi inviti non vengono riscritte. D34 è superata per esclusività della collaborazione e soglia dei nuovi inviti. Il ritiro del menù resta da concordare con la piattaforma; non si promette spendibilità automatica in tutti i locali. I pagamenti con account esterni e il percorso email su dispositivi fisici restano da collaudare, senza dichiararli operativi grazie ai soli test simulati.
+
 ## D39 — Migrazioni Supabase applicate (3 dicembre 2026)
 
 Eseguiti `supabase_0001_init.sql` e `supabase_0002_atomic_orders.sql` sul progetto Kebab-Systems configurato nel server, in una sola transazione. La connessione diretta richiede IPv6 non disponibile in questo ambiente; l'installazione usa il pooler di sessione IPv4 con certificato CA Supabase e verifica TLS completa. Il progetto diverso visibile nel connettore non viene modificato.

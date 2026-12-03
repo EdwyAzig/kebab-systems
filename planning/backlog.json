@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "milestones": [
     {
       "id": "M0",
@@ -828,7 +828,7 @@
       "id": "DES-014",
       "title": "Rendere la demo ripetibile e aggiungere la presentazione ai locali",
       "milestone": "M1",
-      "status": "doing",
+      "status": "done",
       "dependsOn": [
         "DES-013",
         "BIZ-002"
@@ -837,10 +837,11 @@
         "Spazi demo distinti per visitatore, ripristino esplicito e automatico senza modificare locali reali",
         "Profilo di prova separato dal profilo collaboratore con email verificata; segnalazioni conservate dopo il reset",
         "QR e link dall’origine corrente, guida mobile e invito attribuito alla sede",
-        "Registro e mappa distinguono segnalazioni da fonti da verificare; premi solo su pagamenti qualificati",
-        "Verifiche di isolamento, reset, permessi, QR e UI a 320/390/768/1440 px"
+        "Registro e mappa metropolitana con stato, persone distinte, visite personali, orari di fonte e collegamenti Google/Apple Maps",
+        "Premio del nuovo invito dopo una mensilità verificata e costo iniziale; vincitore riservato al link di attivazione, senza doppia attribuzione",
+        "Verifiche di isolamento, reset, permessi, QR e UI a 320/390/768/1440 px; fonti e limiti di copertura dichiarati"
       ],
-      "evidence": "",
+      "evidence": "D40-D41; docs/31-demo-collaboratori-mappa.md. Demo per browser con rinnovo a 24 ore e reset; nome di prova separato dal collaboratore verificato. Mappa: 241 sedi in 54 comuni, 236 punti, 58 schede con orari, 21 unioni revisionate e controllo comunale delle geocodifiche. 160 test superati (116 precedenti, 17 pagamenti, 27 demo/collaborazione), 6 gruppi API locali; TypeScript e build Vinext riusciti. Presenta/Locali/Inviti e dialoghi guida/QR/reset verificati a 320/390/768/1440 px senza overflow. Verificati ingresso dal profilo, filtri Leinì/Chieri/Torino, scheda/orari, Google/Apple Maps, richiesta email per salvare, guida verso cucina, reset ed Escape. Nessun errore console nel percorso osservato. Account email su dispositivi fisici, provider e premi reali restano da collaudare nelle attività aperte.",
       "blocker": ""
     }
   ]

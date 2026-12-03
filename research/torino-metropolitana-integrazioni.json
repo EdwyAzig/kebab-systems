@@ -1,0 +1,232 @@
+{
+  "checkedAt": "2026-12-03",
+  "scope": "Schede e indirizzi aggiuntivi letti su pagine commerciali e directory pubbliche. Non è un censimento e non certifica l’apertura attuale.",
+  "restaurants": [
+    {
+      "id": "web-aladdin-leini",
+      "name": "Aladdin - Pizzeria Kebab",
+      "city": "Leinì",
+      "address": "Via Torino 9",
+      "sourceUrl": "https://www.cylex-italia.it/leini/aladdin---pizzeria-kebab-14327232.html",
+      "sources": [
+        "https://www.tripadvisor.it/Restaurant_Review-g1055445-d21318622-Reviews-Pizzeria_Kebab_Aladdin-Leini_Province_of_Turin_Piedmont.html",
+        "https://restaurantguru.it/Pizzeria-alladdin-Leini"
+      ],
+      "hoursNote": "Gli orari pubblicati dalle fonti divergono: confermare con il locale.",
+      "location": {
+        "lat": 45.1710957,
+        "lng": 7.7130365
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/38319087",
+      "addressNote": "Civico da confermare: le fonti riportano 9 oppure 13. Il punto indica Via Torino nel comune di Leinì, non la porta del locale."
+    },
+    {
+      "id": "web-cairo-leini",
+      "name": "Pizza Kebab Cairo Leinì",
+      "city": "Leinì",
+      "address": "Via Carlo Alberto 53",
+      "sourceUrl": "https://deliveroo.fr/en/menu/torino/torino-leini/pizza-kebab-cairo-leini",
+      "sources": [
+        "https://wanderlog.com/place/details/20499947/pizzeria-kebab-cairo"
+      ],
+      "addressNote": "Indirizzo da confermare: alcune directory confondono questa sede con Settimo Torinese.",
+      "location": {
+        "lat": 45.1826669,
+        "lng": 7.7157497
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/675472714"
+    },
+    {
+      "id": "web-orgada-montegrappa",
+      "name": "Orgada Kebab",
+      "city": "Settimo Torinese",
+      "address": "Via Monte Grappa 1",
+      "sourceUrl": "https://www.justeat.it/restaurants-orgada-kebab-settimo-torinese/menu",
+      "location": {
+        "lat": 45.139983,
+        "lng": 7.763749
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/215503798"
+    },
+    {
+      "id": "web-orgada-leini32",
+      "name": "KEBAB ORGADA",
+      "city": "Settimo Torinese",
+      "address": "Via Leinì 32",
+      "sourceUrl": "https://www.justeat.it/restaurants-ilziczacsettimo/menu",
+      "openingHours": "Mo-Su 11:20-15:00,18:15-22:30",
+      "hoursNote": "Orari di consegna pubblicati da Just Eat: non equivalgono agli orari di accesso al locale.",
+      "location": {
+        "lat": 45.1442164,
+        "lng": 7.746746
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/38318158"
+    },
+    {
+      "id": "web-kebab-settimo-leini1",
+      "name": "Pizzeria Kebab Settimo",
+      "city": "Settimo Torinese",
+      "address": "Via Leinì 1",
+      "sourceUrl": "https://www.justeat.it/restaurants-pizzeria-kebab--settimo-10036/menu",
+      "location": {
+        "lat": 45.1407041,
+        "lng": 7.7582489
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/1411815018"
+    },
+    {
+      "id": "web-ziczac-settimo",
+      "name": "Il Zic Zac Kebab",
+      "city": "Settimo Torinese",
+      "address": "Via Cascina Nuova 39M",
+      "sourceUrl": "https://www.justeat.it/restaurants-zic-zac-kebab-settimo-torinese/menu",
+      "location": {
+        "lat": 45.1473341,
+        "lng": 7.7699403
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/379336485"
+    },
+    {
+      "id": "web-bellasharm-settimo",
+      "name": "Bella Sharm",
+      "city": "Settimo Torinese",
+      "address": "Via Giacomo Matteotti 13",
+      "sourceUrl": "https://www.justeat.it/restaurants-bella-sharm---settimo-torinese-10036/menu",
+      "location": {
+        "lat": 45.1372837,
+        "lng": 7.77219
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/173496501"
+    },
+    {
+      "id": "web-nuovasharm-settimo",
+      "name": "Nuova Sharm",
+      "city": "Settimo Torinese",
+      "address": "Via Italia 64",
+      "sourceUrl": "https://www.justeat.it/restaurants-nuova-sharm-1-settimo-torinese/menu",
+      "location": {
+        "lat": 45.1365293,
+        "lng": 7.768899
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/133620533"
+    },
+    {
+      "id": "web-apo-settimo",
+      "name": "Da Apo - Pizza & Kebap",
+      "city": "Settimo Torinese",
+      "address": "Via Italia 9",
+      "sourceUrl": "https://www.justeat.it/restaurants-da-apo---pizza-and-kebap-10036/menu",
+      "location": {
+        "lat": 45.1383527,
+        "lng": 7.772944
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/309844693"
+    },
+    {
+      "id": "web-delizia-chieri",
+      "name": "Pizzeria La Delizia",
+      "city": "Chieri",
+      "address": "Via Balbo 3",
+      "sourceUrl": "https://www.justeat.it/restaurants-pizzeria-la-delizia-chieri-10023/menu",
+      "location": {
+        "lat": 45.0126139,
+        "lng": 7.8232045
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/521676441"
+    },
+    {
+      "id": "web-walid-chieri",
+      "name": "Paninoteca da Walid",
+      "city": "Chieri",
+      "address": "Via Secondo Caselle 2",
+      "sourceUrl": "https://trova-aperto.it/chieri/kebab",
+      "location": {
+        "lat": 44.9953476,
+        "lng": 7.8155759
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/91375958"
+    },
+    {
+      "id": "web-mimmo-chieri",
+      "name": "Mimmo Kebab Street Food",
+      "city": "Chieri",
+      "address": "Via Padana Inferiore 116",
+      "sourceUrl": "https://trova-aperto.it/chieri/mimmo-kebab-street-food-3073848",
+      "openingHours": "Mo-Th,Su 19:00-04:30; Fr-Sa 19:00-06:00",
+      "hoursNote": "Orari pubblicati da una directory, da confermare sul posto.",
+      "location": {
+        "lat": 44.9984995,
+        "lng": 7.8501258
+      },
+      "locationPrecision": "house",
+      "locationSource": "https://www.openstreetmap.org/way/855780622"
+    },
+    {
+      "id": "web-momo-chieri",
+      "name": "Momo Kebab",
+      "city": "Chieri",
+      "address": "Corso Matteotti",
+      "sourceUrl": "https://restaurantguru.it/Momo-Kebab-Chieri",
+      "addressNote": "Numero civico non rilevato: posizione indicativa della via.",
+      "location": {
+        "lat": 45.0156448,
+        "lng": 7.8283767
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/524995229"
+    },
+    {
+      "id": "web-mido-venaria",
+      "name": "Pizzeria Kebab Mido",
+      "city": "Venaria Reale",
+      "address": "Via G. Amati 127",
+      "sourceUrl": "https://www.justeat.it/restaurants-pizzeria-kebab-mido-venaria-reale/menu"
+    },
+    {
+      "id": "web-egitto-cirie",
+      "name": "Egitto Pizza Kebab - Ciriè",
+      "city": "Ciriè",
+      "address": "Via Martiri della Libertà 55",
+      "sourceUrl": "https://egitto-pizza-kebabcirie.it/",
+      "openingHours": "Mo-Su 18:30-22:10",
+      "hoursNote": "Orari di ritiro indicati dal sito del locale. Consegna e apertura possono avere orari diversi."
+    },
+    {
+      "id": "web-marim-venaria",
+      "name": "Marim Pizza Kebab",
+      "city": "Venaria Reale",
+      "address": "Via Canale Aldo 8b",
+      "sourceUrl": "https://www.justeat.it/restaurants-marim-pizza-kebab-venaria-reale-10078/menu",
+      "location": {
+        "lat": 45.1287896,
+        "lng": 7.6387349
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/1530319798"
+    },
+    {
+      "id": "web-egitto-san-maurizio",
+      "name": "Pizzeria Egitto Kebab - San Maurizio",
+      "city": "San Maurizio Canavese",
+      "address": "Via Vittorio Emanuele 13",
+      "sourceUrl": "https://www.justeat.it/restaurants-pizzeria-kebab-egitto-san---maurizio-10077/menu",
+      "location": {
+        "lat": 45.2181165,
+        "lng": 7.6328572
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/46694585"
+    }
+  ]
+}

@@ -1,27 +1,1180 @@
 {
-  "checkedAt": "2026-11-24",
+  "checkedAt": "2026-12-03",
+  "scope": "Città metropolitana di Torino: ricerca su tutti i 312 comuni tramite OpenStreetMap, raccolta dei menù e integrazioni web. Copertura delle fonti disponibili, non un censimento completo dei locali fisici.",
+  "sourceSnapshotAt": "2026-05-31T22:37:44Z",
+  "coordinateSource": "OpenStreetMap / Nominatim",
+  "coordinatesCheckedAt": "2026-12-03",
+  "boundarySource": "https://github.com/guglielmo/geojson-italy/blob/main/geojson/limits_P_1_municipalities.geojson",
+  "statistics": {
+    "total": 241,
+    "municipalities": 54,
+    "withCoordinates": 236,
+    "withHours": 58
+  },
   "restaurants": [
     {
-      "id": "ali-baba-pizza-kebab-bonafous-3",
-      "name": "Ali Baba Pizza e Kebab",
-      "address": "Via Alfonso Bonafous 3, 10123 Torino",
+      "id": "osm-node-12514524431",
+      "name": "Bella Sharm",
+      "city": "Almese",
+      "address": "Via dei Caduti 1",
       "location": {
-        "lat": 45.0637261,
-        "lng": 7.6950877
+        "lat": 45.1176596,
+        "lng": 7.3963228
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/12514524431",
+      "openingHours": "Mo-Su 10:30-22:00",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-3390056542",
+      "name": "Locale kebab · nome da verificare",
+      "city": "Avigliana",
+      "address": "Corso Laghi",
+      "location": {
+        "lat": 45.0832368,
+        "lng": 7.4008767
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/3390056542",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-9314691704",
+      "name": "Pizza Kebab Paradiso 2",
+      "city": "Bardonecchia",
+      "address": "Piazza Europa 13",
+      "location": {
+        "lat": 45.0761125,
+        "lng": 6.7093513
+      },
+      "openingHours": "10:30-15:00,17:00-24:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/9314691704",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-9687939760",
+      "name": "Ci voleva",
+      "city": "Beinasco",
+      "address": "Viale Papa Giovanni Ventitreesimo 21e",
+      "location": {
+        "lat": 45.0070265,
+        "lng": 7.5992251
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/9687939760",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-1908206794",
+      "name": "Locale kebab · nome da verificare",
+      "city": "Borgaro Torinese",
+      "address": "Via Santa Cristina",
+      "location": {
+        "lat": 45.1516508,
+        "lng": 7.6609015
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/1908206794",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-12581825436",
+      "name": "Mille Gusti Pizza Kebab & Grill",
+      "city": "Borgofranco d'Ivrea",
+      "address": "Via Aosta 75",
+      "location": {
+        "lat": 45.5137713,
+        "lng": 7.8551725
+      },
+      "website": "https://www.millegustikebab.it/",
+      "sourceUrl": "https://www.openstreetmap.org/node/12581825436",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-6022162930",
+      "name": "Pizza Rock",
+      "city": "Bruino",
+      "address": "Via Orbassano",
+      "location": {
+        "lat": 45.0181744,
+        "lng": 7.4827303
+      },
+      "openingHours": "Tu-Su 18:30-23:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/6022162930",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-9725002061",
+      "name": "Occhio di Horus",
+      "city": "Bussoleno",
+      "address": "Via Traforo 59",
+      "location": {
+        "lat": 45.1387714,
+        "lng": 7.1501239
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/9725002061",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-7106645681",
+      "name": "Il Zic Zac",
+      "city": "Buttigliera Alta",
+      "address": "Corso Torino 10",
+      "location": {
+        "lat": 45.0832341,
+        "lng": 7.4277605
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/7106645681",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-8715487743",
+      "name": "...che Pizza!!",
+      "city": "Caluso",
+      "address": "Via Cesare Battisti 14",
+      "location": {
+        "lat": 45.305579,
+        "lng": 7.8904892
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/8715487743",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-11197349808",
+      "name": "Locale kebab · nome da verificare",
+      "city": "Carmagnola",
+      "address": "Corso Giacomo Matteotti",
+      "location": {
+        "lat": 44.8471779,
+        "lng": 7.7257531
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/11197349808",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4560706104",
+      "name": "Pronto pizza",
+      "city": "Caselle Torinese",
+      "address": "Via Roma",
+      "location": {
+        "lat": 45.1780669,
+        "lng": 7.6471154
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/4560706104",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-12615366807",
+      "name": "Pizzeria Egitto",
+      "city": "Castellamonte",
+      "address": "Via Giuseppe Romana 3",
+      "location": {
+        "lat": 45.3819389,
+        "lng": 7.7132393
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/12615366807",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-12307442082",
+      "name": "Locale kebab · nome da verificare",
+      "city": "Cavagnolo",
+      "address": "Via Pietro Borlo",
+      "location": {
+        "lat": 45.1545492,
+        "lng": 8.0502532
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/12307442082",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-3755081690",
+      "name": "Arlecchino Pizzeria King Kebab Di Chianocco",
+      "city": "Chianocco",
+      "address": "Strada Statale 25 del Moncenisio",
+      "location": {
+        "lat": 45.1340219,
+        "lng": 7.1830758
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/3755081690",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-5109200980",
+      "name": "City2 Istanbul Turkish Kebab",
+      "city": "Chieri",
+      "address": "Via Vittorio Emanuele II 66",
+      "location": {
+        "lat": 45.0091809,
+        "lng": 7.8266466
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/5109200980",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-5652517159",
+      "name": "K2 Pizza & Kebab",
+      "city": "Chieri",
+      "address": "Via Giuseppe Garibaldi 9",
+      "location": {
+        "lat": 45.0153144,
+        "lng": 7.8278174
+      },
+      "openingHours": "Mo-Sa 11:30-15:00, Mo-Su 18:30-22:30",
+      "sourceUrl": "https://www.openstreetmap.org/node/5652517159",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "web-mimmo-chieri",
+      "name": "Mimmo Kebab Street Food",
+      "city": "Chieri",
+      "address": "Via Padana Inferiore 116",
+      "sourceUrl": "https://trova-aperto.it/chieri/mimmo-kebab-street-food-3073848",
+      "openingHours": "Mo-Th,Su 19:00-04:30; Fr-Sa 19:00-06:00",
+      "hoursNote": "Orari pubblicati da una directory, da confermare sul posto.",
+      "location": {
+        "lat": 44.9984995,
+        "lng": 7.8501258
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4736057909"
+      "locationSource": "https://www.openstreetmap.org/way/855780622"
+    },
+    {
+      "id": "web-momo-chieri",
+      "name": "Momo Kebab",
+      "city": "Chieri",
+      "address": "Corso Matteotti",
+      "sourceUrl": "https://restaurantguru.it/Momo-Kebab-Chieri",
+      "addressNote": "Numero civico non rilevato: posizione indicativa della via.",
+      "location": {
+        "lat": 45.0156448,
+        "lng": 7.8283767
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/524995229"
+    },
+    {
+      "id": "web-walid-chieri",
+      "name": "Paninoteca da Walid",
+      "city": "Chieri",
+      "address": "Via Secondo Caselle 2",
+      "sourceUrl": "https://trova-aperto.it/chieri/kebab",
+      "location": {
+        "lat": 44.9953476,
+        "lng": 7.8155759
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/91375958"
+    },
+    {
+      "id": "osm-node-10056512270",
+      "name": "Pizza&Kebab Bella notte",
+      "city": "Chieri",
+      "address": "Via Guglielmo Marconi 8",
+      "location": {
+        "lat": 45.0149837,
+        "lng": 7.8259826
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/10056512270",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "web-delizia-chieri",
+      "name": "Pizzeria La Delizia",
+      "city": "Chieri",
+      "address": "Via Balbo 3",
+      "sourceUrl": "https://www.justeat.it/restaurants-pizzeria-la-delizia-chieri-10023/menu",
+      "location": {
+        "lat": 45.0126139,
+        "lng": 7.8232045
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/521676441"
+    },
+    {
+      "id": "osm-node-13691909459",
+      "name": "Pizzeria Ristorante Kebab Sharm el-Sheikh",
+      "city": "Chiomonte",
+      "address": "Via Giuseppe Augusto Levis 28",
+      "location": {
+        "lat": 45.1176676,
+        "lng": 6.9834795
+      },
+      "openingHours": "11:00-15:00,18:00-23:30",
+      "website": "https://www.facebook.com/profile.php?id=61587317098200",
+      "sourceUrl": "https://www.openstreetmap.org/node/13691909459",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-5163375514",
+      "name": "La Sfinge",
+      "city": "Chiusa di San Michele",
+      "address": "Via Susa 73",
+      "location": {
+        "lat": 45.1060855,
+        "lng": 7.3166687
+      },
+      "openingHours": "Su-Fr 10:30-24:00; Sa 10:30-24:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/5163375514",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-13270926856",
+      "name": "Bella Istanbul",
+      "city": "Chivasso",
+      "address": "Via Momo",
+      "location": {
+        "lat": 45.1928628,
+        "lng": 7.890904
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/13270926856",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-13270957637",
+      "name": "Kebabistan",
+      "city": "Chivasso",
+      "address": "Via Cesare Pavese",
+      "location": {
+        "lat": 45.1900957,
+        "lng": 7.8939652
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/13270957637",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-13252994127",
+      "name": "Turkish Pizza Kebap",
+      "city": "Chivasso",
+      "address": "Stradale Torino",
+      "location": {
+        "lat": 45.1900079,
+        "lng": 7.8833838
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/13252994127",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "web-egitto-cirie",
+      "name": "Egitto Pizza Kebab - Ciriè",
+      "city": "Ciriè",
+      "address": "Via Martiri della Libertà 55",
+      "sourceUrl": "https://egitto-pizza-kebabcirie.it/",
+      "openingHours": "Mo-Su 18:30-22:10",
+      "hoursNote": "Orari di ritiro indicati dal sito del locale. Consegna e apertura possono avere orari diversi."
+    },
+    {
+      "id": "osm-node-13040936388",
+      "name": "da Simo",
+      "city": "Collegno",
+      "address": "Via Roma",
+      "location": {
+        "lat": 45.0768464,
+        "lng": 7.570345
+      },
+      "website": "https://www.justeat.it/restaurants-pizzeriadasimo/menu",
+      "sourceUrl": "https://www.openstreetmap.org/node/13040936388",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-2562731291",
+      "name": "Horus",
+      "city": "Collegno",
+      "address": "Corso Francia 267",
+      "location": {
+        "lat": 45.0720038,
+        "lng": 7.5627112
+      },
+      "openingHours": "Mo-Su 17:30-23:30",
+      "sourceUrl": "https://www.openstreetmap.org/node/2562731291",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-12168397026",
+      "name": "Kebap Paradiso",
+      "city": "Collegno",
+      "address": "Corso Francia",
+      "location": {
+        "lat": 45.0736007,
+        "lng": 7.6015714
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/12168397026",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-6092391149",
+      "name": "La Famosa Pizzeria",
+      "city": "Collegno",
+      "address": "Via Giacomo Leopardi 30",
+      "location": {
+        "lat": 45.0770002,
+        "lng": 7.6050602
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/6092391149",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-7136985034",
+      "name": "Miss 2",
+      "city": "Collegno",
+      "address": "Corso Francia 94",
+      "location": {
+        "lat": 45.0739022,
+        "lng": 7.5964172
+      },
+      "openingHours": "Mo-Th 11:30-15:00,18:00-02:00; Fr 11:30-15:00,18:00-04:00; Sa 18:00-04:00; Su 18:00-02:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/7136985034",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-10557694571",
+      "name": "La Marsalam 2",
+      "city": "Cumiana",
+      "address": "Via Domenico Berti",
+      "location": {
+        "lat": 44.984466,
+        "lng": 7.3742122
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/10557694571",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-6684304728",
+      "name": "Pizza Kebab Horas",
+      "city": "Cuorgnè",
+      "address": "Via Ivrea 68",
+      "location": {
+        "lat": 45.3922448,
+        "lng": 7.6513249
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/6684304728",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4572490468",
+      "name": "Turkish Ayasofya pizza Kebap",
+      "city": "Cuorgnè",
+      "address": "Via Torino 28",
+      "location": {
+        "lat": 45.3886823,
+        "lng": 7.6544039
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/4572490468",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-5982015922",
+      "name": "Pizza Pazza",
+      "city": "Grugliasco",
+      "address": "Via Francesco Cravero",
+      "location": {
+        "lat": 45.0632453,
+        "lng": 7.5853376
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/5982015922",
+      "locationPrecision": "poi",
+      "aliases": [
+        "Pizza Pazza"
+      ],
+      "sources": [
+        "https://www.openstreetmap.org/node/4455753057",
+        "https://www.openstreetmap.org/node/5982015922"
+      ]
+    },
+    {
+      "id": "osm-node-2660064542",
+      "name": "Casa del Kebap",
+      "city": "Ivrea",
+      "address": "Corso Massimo d'Azeglio 62",
+      "location": {
+        "lat": 45.4679431,
+        "lng": 7.884595
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/2660064542",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-12679629019",
+      "name": "Gustavo Pizzeria Macelleria Griglieria",
+      "city": "Ivrea",
+      "address": "Via Guido Gozzano",
+      "location": {
+        "lat": 45.4639387,
+        "lng": 7.8714111
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/12679629019",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-2660064610",
+      "name": "Kebap da Alì",
+      "city": "Ivrea",
+      "address": "Corso Massimo d'Azeglio 15",
+      "location": {
+        "lat": 45.4674262,
+        "lng": 7.8813458
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/2660064610",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-13153298731",
+      "name": "Locale kebab · nome da verificare",
+      "city": "Ivrea",
+      "address": "Via Torino",
+      "location": {
+        "lat": 45.4606598,
+        "lng": 7.8764698
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/13153298731",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-1888749978",
+      "name": "Sharm",
+      "city": "Ivrea",
+      "address": "Corso Costantino Nigra",
+      "location": {
+        "lat": 45.4620559,
+        "lng": 7.8752336
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/1888749978",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-2642222167",
+      "name": "Turkish Kebap-Pizza",
+      "city": "Ivrea",
+      "address": "Corso Costantino Nigra 17",
+      "location": {
+        "lat": 45.4642009,
+        "lng": 7.8728412
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/2642222167",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-8806183571",
+      "name": "La Sfinge",
+      "city": "Lanzo Torinese",
+      "address": "Via Giacomo Matteotti 32",
+      "location": {
+        "lat": 45.2726336,
+        "lng": 7.4839834
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/8806183571",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "web-aladdin-leini",
+      "name": "Aladdin - Pizzeria Kebab",
+      "city": "Leinì",
+      "address": "Via Torino 9",
+      "sourceUrl": "https://www.cylex-italia.it/leini/aladdin---pizzeria-kebab-14327232.html",
+      "sources": [
+        "https://www.tripadvisor.it/Restaurant_Review-g1055445-d21318622-Reviews-Pizzeria_Kebab_Aladdin-Leini_Province_of_Turin_Piedmont.html",
+        "https://restaurantguru.it/Pizzeria-alladdin-Leini"
+      ],
+      "hoursNote": "Gli orari pubblicati dalle fonti divergono: confermare con il locale.",
+      "location": {
+        "lat": 45.1710957,
+        "lng": 7.7130365
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/38319087",
+      "addressNote": "Civico da confermare: le fonti riportano 9 oppure 13. Il punto indica Via Torino nel comune di Leinì, non la porta del locale."
+    },
+    {
+      "id": "web-cairo-leini",
+      "name": "Pizza Kebab Cairo Leinì",
+      "city": "Leinì",
+      "address": "Via Carlo Alberto 53",
+      "sourceUrl": "https://deliveroo.fr/en/menu/torino/torino-leini/pizza-kebab-cairo-leini",
+      "sources": [
+        "https://wanderlog.com/place/details/20499947/pizzeria-kebab-cairo"
+      ],
+      "addressNote": "Indirizzo da confermare: alcune directory confondono questa sede con Settimo Torinese.",
+      "location": {
+        "lat": 45.1826669,
+        "lng": 7.7157497
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/675472714"
+    },
+    {
+      "id": "osm-node-13185424706",
+      "name": "Istanbul Casa del Kebap",
+      "city": "Luserna San Giovanni",
+      "address": "",
+      "location": {
+        "lat": 44.8134964,
+        "lng": 7.2468377
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/13185424706",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-9721748915",
+      "name": "Locale kebab · nome da verificare",
+      "city": "Luserna San Giovanni",
+      "address": "Via Primo Maggio",
+      "location": {
+        "lat": 44.8135365,
+        "lng": 7.2469652
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/9721748915",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-10237588582",
+      "name": "Istanbul",
+      "city": "Moncalieri",
+      "address": "Corso Dante",
+      "location": {
+        "lat": 45.0138118,
+        "lng": 7.6588121
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/10237588582",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-11745908961",
+      "name": "Istanbul Pizza Kebab",
+      "city": "Moncalieri",
+      "address": "Via Giuseppe Mazzini",
+      "location": {
+        "lat": 45.0082481,
+        "lng": 7.6581585
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/11745908961",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4878217676",
+      "name": "kebabbaro grill",
+      "city": "Moncalieri",
+      "address": "Piazza Bengasi",
+      "location": {
+        "lat": 45.0161569,
+        "lng": 7.6615781
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/4878217676",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-9631136688",
+      "name": "Cento88",
+      "city": "Nichelino",
+      "address": "Via Torino 188",
+      "location": {
+        "lat": 44.9949591,
+        "lng": 7.6466969
+      },
+      "website": "https://pizzeria-kebab-cento88.business.site/",
+      "sourceUrl": "https://www.openstreetmap.org/node/9631136688",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-9796733501",
+      "name": "Mister Mimmo 3",
+      "city": "Nole",
+      "address": "Piazza Vittorio Emanuele II",
+      "location": {
+        "lat": 45.244111,
+        "lng": 7.5729637
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/9796733501",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-way-1289135421",
+      "name": "Arzu Kebap Pizza Bar",
+      "city": "Orbassano",
+      "address": "Strada Torino",
+      "location": {
+        "lat": 45.0135142,
+        "lng": 7.5624578
+      },
+      "sourceUrl": "https://www.openstreetmap.org/way/1289135421",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-3048893618",
+      "name": "Alì Babà",
+      "city": "Pianezza",
+      "address": "Via Antonio Gramsci",
+      "location": {
+        "lat": 45.0997911,
+        "lng": 7.5486537
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/3048893618",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-13014436327",
+      "name": "Il Cairo",
+      "city": "Pinerolo",
+      "address": "Piazza Giuseppe Garibaldi",
+      "location": {
+        "lat": 44.8878816,
+        "lng": 7.3368566
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/13014436327",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-9440150241",
+      "name": "Il Nilo",
+      "city": "Pinerolo",
+      "address": "Via Saluzzo 36",
+      "location": {
+        "lat": 44.8823397,
+        "lng": 7.3311212
+      },
+      "openingHours": "Mo-Th 10:00-24:00; Fr,Sa 10:00-00:30; Su 10:00-24:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/9440150241",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-2074459766",
+      "name": "Kebab Nour",
+      "city": "Pinerolo",
+      "address": "Corso Torino",
+      "location": {
+        "lat": 44.8867353,
+        "lng": 7.3439066
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/2074459766",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-9898320382",
+      "name": "Yasmine",
+      "city": "Pinerolo",
+      "address": "Via Trieste 11",
+      "location": {
+        "lat": 44.8860217,
+        "lng": 7.3320696
+      },
+      "openingHours": "Mo-Sa 10:00-15:00,18:00-23:00; Su 17:00-23:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/9898320382",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-11162515968",
+      "name": "City istanbul turkish",
+      "city": "Piossasco",
+      "address": "Via Pinerolo",
+      "location": {
+        "lat": 44.9846985,
+        "lng": 7.4588703
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/11162515968",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-12817935100",
+      "name": "Locale kebab · nome da verificare",
+      "city": "Piscina",
+      "address": "Via Umberto I",
+      "location": {
+        "lat": 44.9203329,
+        "lng": 7.4249508
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/12817935100",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-6057903990",
+      "name": "Pizza Kebab Poirino",
+      "city": "Poirino",
+      "address": "Via Indipendenza 15a",
+      "location": {
+        "lat": 44.9200983,
+        "lng": 7.8453262
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/6057903990",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-1979988438",
+      "name": "Il Nilo",
+      "city": "Rivarolo Canavese",
+      "address": "Corso Torino",
+      "location": {
+        "lat": 45.3280536,
+        "lng": 7.7260238
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/1979988438",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4537821015",
+      "name": "Memis Rivoli",
+      "city": "Rivoli",
+      "address": "Corso Susa 92 B",
+      "location": {
+        "lat": 45.0762483,
+        "lng": 7.5188605
+      },
+      "openingHours": "Mo-Sa 11:00-24:00, Sa,Su 00:00-02:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/4537821015",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4545661790",
+      "name": "Risto- bar Kebap pizza grill",
+      "city": "Rivoli",
+      "address": "Corso Venticinque Aprile",
+      "location": {
+        "lat": 45.0684002,
+        "lng": 7.5208762
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/4545661790",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-9910573827",
+      "name": "Rivoli Kebap pizza & hamburger",
+      "city": "Rivoli",
+      "address": "Corso Francia",
+      "location": {
+        "lat": 45.0706085,
+        "lng": 7.5204861
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/9910573827",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-13786628354",
+      "name": "Sharm el Sheikh Pizza e Kebab",
+      "city": "Rivoli",
+      "address": "Piazza Repubblica 6",
+      "location": {
+        "lat": 45.0702034,
+        "lng": 7.5405632
+      },
+      "openingHours": "Sa-Su 18:00 - 23:00 | Mo 11:00 - 15:00 | Tu-Fr 11:00-15:00 e 18:00 - 23:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/13786628354",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-3989556272",
+      "name": "Turkish kebap Rivoli memis 2",
+      "city": "Rivoli",
+      "address": "Corso Susa 137/B",
+      "location": {
+        "lat": 45.0774528,
+        "lng": 7.5151786
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/3989556272",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "web-egitto-san-maurizio",
+      "name": "Pizzeria Egitto Kebab - San Maurizio",
+      "city": "San Maurizio Canavese",
+      "address": "Via Vittorio Emanuele 13",
+      "sourceUrl": "https://www.justeat.it/restaurants-pizzeria-kebab-egitto-san---maurizio-10077/menu",
+      "location": {
+        "lat": 45.2181165,
+        "lng": 7.6328572
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/46694585"
+    },
+    {
+      "id": "osm-node-538160370",
+      "name": "Paninoteca",
+      "city": "San Mauro Torinese",
+      "address": "Corso Lombardia",
+      "location": {
+        "lat": 45.1155642,
+        "lng": 7.7490061
+      },
+      "openingHours": "Mo-Fr 12:00-14:30",
+      "sourceUrl": "https://www.openstreetmap.org/node/538160370",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4354445431",
+      "name": "Il Cairo",
+      "city": "Sant'Ambrogio di Torino",
+      "address": "Via Torino",
+      "location": {
+        "lat": 45.0977982,
+        "lng": 7.361038
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/4354445431",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-10991687926",
+      "name": "Horas",
+      "city": "Sant'Antonino di Susa",
+      "address": "Via Torino 82",
+      "location": {
+        "lat": 45.106835,
+        "lng": 7.2697646
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/10991687926",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4951187910",
+      "name": "King 2",
+      "city": "Sant'Antonino di Susa",
+      "address": "Via Moncenisio 13",
+      "location": {
+        "lat": 45.1088244,
+        "lng": 7.2586202
+      },
+      "openingHours": "Mo-Su 11:45-14:30, 18:00-24:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/4951187910",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-9127089965",
+      "name": "Sharm El Sheikh",
+      "city": "Sant'Antonino di Susa",
+      "address": "Via Torino 76a",
+      "location": {
+        "lat": 45.1068145,
+        "lng": 7.269435
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/9127089965",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-13873006015",
+      "name": "Tutankebab",
+      "city": "Santena",
+      "address": "Via Pezzana",
+      "location": {
+        "lat": 44.9497336,
+        "lng": 7.7726892
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/13873006015",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "web-bellasharm-settimo",
+      "name": "Bella Sharm",
+      "city": "Settimo Torinese",
+      "address": "Via Giacomo Matteotti 13",
+      "sourceUrl": "https://www.justeat.it/restaurants-bella-sharm---settimo-torinese-10036/menu",
+      "location": {
+        "lat": 45.1372837,
+        "lng": 7.77219
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/173496501"
+    },
+    {
+      "id": "web-apo-settimo",
+      "name": "Da Apo - Pizza & Kebap",
+      "city": "Settimo Torinese",
+      "address": "Via Italia 9",
+      "sourceUrl": "https://www.justeat.it/restaurants-da-apo---pizza-and-kebap-10036/menu",
+      "location": {
+        "lat": 45.1383527,
+        "lng": 7.772944
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/309844693"
+    },
+    {
+      "id": "web-ziczac-settimo",
+      "name": "Il Zic Zac Kebab",
+      "city": "Settimo Torinese",
+      "address": "Via Cascina Nuova 39M",
+      "sourceUrl": "https://www.justeat.it/restaurants-zic-zac-kebab-settimo-torinese/menu",
+      "location": {
+        "lat": 45.1473341,
+        "lng": 7.7699403
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/379336485"
+    },
+    {
+      "id": "web-orgada-leini32",
+      "name": "KEBAB ORGADA",
+      "city": "Settimo Torinese",
+      "address": "Via Leinì 32",
+      "sourceUrl": "https://www.justeat.it/restaurants-ilziczacsettimo/menu",
+      "openingHours": "Mo-Su 11:20-15:00,18:15-22:30",
+      "hoursNote": "Orari di consegna pubblicati da Just Eat: non equivalgono agli orari di accesso al locale.",
+      "location": {
+        "lat": 45.1442164,
+        "lng": 7.746746
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/38318158"
+    },
+    {
+      "id": "web-nuovasharm-settimo",
+      "name": "Nuova Sharm",
+      "city": "Settimo Torinese",
+      "address": "Via Italia 64",
+      "sourceUrl": "https://www.justeat.it/restaurants-nuova-sharm-1-settimo-torinese/menu",
+      "location": {
+        "lat": 45.1365293,
+        "lng": 7.768899
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/133620533"
+    },
+    {
+      "id": "web-orgada-montegrappa",
+      "name": "Orgada Kebab",
+      "city": "Settimo Torinese",
+      "address": "Via Monte Grappa 1",
+      "sourceUrl": "https://www.justeat.it/restaurants-orgada-kebab-settimo-torinese/menu",
+      "location": {
+        "lat": 45.139983,
+        "lng": 7.763749
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/215503798"
+    },
+    {
+      "id": "web-kebab-settimo-leini1",
+      "name": "Pizzeria Kebab Settimo",
+      "city": "Settimo Torinese",
+      "address": "Via Leinì 1",
+      "sourceUrl": "https://www.justeat.it/restaurants-pizzeria-kebab--settimo-10036/menu",
+      "location": {
+        "lat": 45.1407041,
+        "lng": 7.7582489
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/1411815018"
+    },
+    {
+      "id": "osm-node-1914364118",
+      "name": "a' pizz",
+      "city": "Susa",
+      "address": "Via Roma 84",
+      "location": {
+        "lat": 45.1382243,
+        "lng": 7.0502081
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/1914364118",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-2728500019",
+      "name": "King 1",
+      "city": "Susa",
+      "address": "Corso Francia 3",
+      "location": {
+        "lat": 45.1386008,
+        "lng": 7.0480662
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/2728500019",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-2916040418",
+      "name": "Paradiso",
+      "city": "Susa",
+      "address": "Via Fratelli Vallero 6",
+      "location": {
+        "lat": 45.1351661,
+        "lng": 7.0479809
+      },
+      "openingHours": "Su-Sa 10:30-15:00,17:00-23:30",
+      "sourceUrl": "https://www.openstreetmap.org/node/2916040418",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4734970639",
+      "name": "'O Scugnizzo",
+      "city": "Torino",
+      "address": "Via Giovanni Roveda 18e",
+      "location": {
+        "lat": 45.0209015,
+        "lng": 7.6082974
+      },
+      "openingHours": "Tu-Su 18:30-22:30",
+      "sourceUrl": "https://www.openstreetmap.org/node/4734970639",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-13564017522",
+      "name": "abu",
+      "city": "Torino",
+      "address": "Via Michele Buniva",
+      "location": {
+        "lat": 45.0705391,
+        "lng": 7.6994671
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/13564017522",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-6851390370",
+      "name": "Abu",
+      "city": "Torino",
+      "address": "Via Gioachino Rossini",
+      "location": {
+        "lat": 45.0688498,
+        "lng": 7.6906244
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/6851390370",
+      "locationPrecision": "poi",
+      "openingHours": "Mo-Sa 09:30-24:00, Sa,Su 10:00-24:00",
+      "aliases": [
+        "Locale kebab · nome da verificare",
+        "Abu"
+      ],
+      "sources": [
+        "https://www.openstreetmap.org/node/6851390367",
+        "https://www.openstreetmap.org/node/6851390370"
+      ]
+    },
+    {
+      "id": "osm-node-8419218588",
+      "name": "Aladin",
+      "city": "Torino",
+      "address": "Piazza Bengasi 2/b",
+      "location": {
+        "lat": 45.0177987,
+        "lng": 7.6611458
+      },
+      "openingHours": "Mo-Su,PH 11:00-24:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/8419218588",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4023496634",
+      "name": "Aladino",
+      "city": "Torino",
+      "address": "Corso Unione Sovietica 497a",
+      "location": {
+        "lat": 45.0187472,
+        "lng": 7.6313006
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/4023496634",
+      "locationPrecision": "poi"
     },
     {
       "id": "ali-baba-best-maroncelli-55",
       "name": "Ali Babà - Best Pizza & Kebab",
+      "city": "Torino",
       "address": "Corso Piero Maroncelli 55, 10127 Torino",
       "location": {
-        "lat": 45.0187704,
-        "lng": 7.6595162
+        "lat": 45.0187401,
+        "lng": 7.6595397
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4735767754"
+      "openingHours": "We-Su 11:00-17:00; Mo-Tu 11:00-24:00; PH off",
+      "sourceUrl": "https://www.justeat.it/restaurants-ali-baba-torino-10127/menu",
+      "locationPrecision": "poi",
+      "aliases": [
+        "Ali Babà - Best Pizza & Kebab",
+        "Aliba'ba"
+      ],
+      "sources": [
+        "https://www.justeat.it/restaurants-ali-baba-torino-10127/menu",
+        "https://www.openstreetmap.org/node/7858219994"
+      ]
     },
     {
       "id": "ali-baba-il-principe-bonafous-2",
@@ -32,7 +1185,29 @@
         "lng": 7.6950034
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4736057918"
+      "locationSource": "https://www.openstreetmap.org/node/4736057918",
+      "city": "Torino",
+      "sourceUrl": "https://ali-baba-il-principe.it/"
+    },
+    {
+      "id": "ali-baba-pizza-kebab-bonafous-3",
+      "name": "Ali Baba Pizza e Kebab",
+      "city": "Torino",
+      "address": "Via Alfonso Bonafous 3, 10123 Torino",
+      "location": {
+        "lat": 45.0637192,
+        "lng": 7.6950999
+      },
+      "sourceUrl": "https://www.justeat.it/restaurants-alibabapizzaekebabtorino/menu",
+      "locationPrecision": "poi",
+      "aliases": [
+        "Ali Baba Pizza e Kebab",
+        "Ali Baba"
+      ],
+      "sources": [
+        "https://www.justeat.it/restaurants-alibabapizzaekebabtorino/menu",
+        "https://www.openstreetmap.org/node/5941325243"
+      ]
     },
     {
       "id": "apna-punjab-regina-251f",
@@ -43,7 +1218,9 @@
         "lng": 7.6568611
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4734143609"
+      "locationSource": "https://www.openstreetmap.org/node/4734143609",
+      "city": "Torino",
+      "sourceUrl": "https://apnapunjab.eu/"
     },
     {
       "id": "arzu-massaua-1d",
@@ -54,7 +1231,34 @@
         "lng": 7.6204596
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4734601788"
+      "locationSource": "https://www.openstreetmap.org/node/4734601788",
+      "city": "Torino",
+      "sourceUrl": "https://arzu-kebab-massaua.it/"
+    },
+    {
+      "id": "osm-way-333042904",
+      "name": "Arzu Kebap",
+      "city": "Torino",
+      "address": "Via Onorato Vigliani 114a",
+      "location": {
+        "lat": 45.0173282,
+        "lng": 7.6474363
+      },
+      "openingHours": "Mo-Sa 11:00-21:30",
+      "sourceUrl": "https://www.openstreetmap.org/way/333042904",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-9793753951",
+      "name": "Asiago",
+      "city": "Torino",
+      "address": "Via Asiago",
+      "location": {
+        "lat": 45.0700418,
+        "lng": 7.6123492
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/9793753951",
+      "locationPrecision": "poi"
     },
     {
       "id": "ayasofia-palestro-2",
@@ -65,7 +1269,21 @@
         "lng": 7.6731044
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4736084510"
+      "locationSource": "https://www.openstreetmap.org/node/4736084510",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-ayasofia-turkish-kebap-torino/menu"
+    },
+    {
+      "id": "osm-node-12902268025",
+      "name": "Ayat - Pizza & Kebab",
+      "city": "Torino",
+      "address": "Via Onorato Vigliani 35 int. 9",
+      "location": {
+        "lat": 45.0221444,
+        "lng": 7.6402976
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/12902268025",
+      "locationPrecision": "poi"
     },
     {
       "id": "baffo-glovo",
@@ -76,18 +1294,74 @@
         "lng": 7.6713375
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4735803890"
+      "locationSource": "https://www.openstreetmap.org/node/4735803890",
+      "city": "Torino",
+      "sourceUrl": "https://glovoapp.com/en/it/torino/stores/baffo-pizza-kebab-tor"
     },
     {
       "id": "bazooka-santottavio-32",
       "name": "Bazooka Boom Pizza e Kebab",
+      "city": "Torino",
       "address": "Via Sant'Ottavio 32, Torino",
       "location": {
-        "lat": 45.0694436,
-        "lng": 7.6953008
+        "lat": 45.0694624,
+        "lng": 7.6953699
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4735867220"
+      "sourceUrl": "https://www.justeat.it/restaurants-bazooka-boom-pizza-e-kebab-torino/menu",
+      "locationPrecision": "poi",
+      "aliases": [
+        "Bazooka Boom Pizza e Kebab",
+        "Bazooka Boom"
+      ],
+      "sources": [
+        "https://www.justeat.it/restaurants-bazooka-boom-pizza-e-kebab-torino/menu",
+        "https://www.openstreetmap.org/node/11742292827"
+      ]
+    },
+    {
+      "id": "osm-node-10613621537",
+      "name": "Bella Instanbul 1",
+      "city": "Torino",
+      "address": "Via Nichelino",
+      "location": {
+        "lat": 45.0239808,
+        "lng": 7.6374862
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/10613621537",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-9209993596",
+      "name": "Bella Istanbul",
+      "city": "Torino",
+      "address": "Corso Traiano 57d",
+      "location": {
+        "lat": 45.0241965,
+        "lng": 7.6447708
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/9209993596",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-2097854625",
+      "name": "Bella Istanbul",
+      "city": "Torino",
+      "address": "Via Antonio Cecchi 66",
+      "location": {
+        "lat": 45.0890721,
+        "lng": 7.6792975
+      },
+      "openingHours": "Mo-Su 11:00-03:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/2097854625",
+      "locationPrecision": "poi",
+      "aliases": [
+        "Bella Istanbul",
+        "Bella istanbul - pizza kebab"
+      ],
+      "sources": [
+        "https://www.openstreetmap.org/node/2097854625",
+        "https://www.openstreetmap.org/node/9576569834"
+      ]
     },
     {
       "id": "bella-istanbul-2-mattirolo-12",
@@ -98,7 +1372,9 @@
         "lng": 7.6677669
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4733875686"
+      "locationSource": "https://www.openstreetmap.org/node/4733875686",
+      "city": "Torino",
+      "sourceUrl": "https://piatti.menu/restaurants/torino/bella-istanbul-25/menu"
     },
     {
       "id": "bella-istanbul-casale-123",
@@ -109,7 +1385,33 @@
         "lng": 7.7149557
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4735092590"
+      "locationSource": "https://www.openstreetmap.org/node/4735092590",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-bella-istanbul-pizza-kebap-torino-10132/menu"
+    },
+    {
+      "id": "osm-node-6057961781",
+      "name": "Bella Napoli",
+      "city": "Torino",
+      "address": "Via Monteponi",
+      "location": {
+        "lat": 45.0145898,
+        "lng": 7.6251389
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/6057961781",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-13431374944",
+      "name": "Bintat",
+      "city": "Torino",
+      "address": "Pista di Prova del Lingotto",
+      "location": {
+        "lat": 45.0338125,
+        "lng": 7.6661356
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/13431374944",
+      "locationPrecision": "poi"
     },
     {
       "id": "bintat-lingotto-fenoglietti-15",
@@ -120,7 +1422,29 @@
         "lng": 7.6665073
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/12748295601"
+      "locationSource": "https://www.openstreetmap.org/node/12748295601",
+      "city": "Torino",
+      "sourceUrl": "https://piatti.menu/restaurants/torino/bintat-kebap-lingotto/menu"
+    },
+    {
+      "id": "osm-node-10783627191",
+      "name": "Bosforo",
+      "city": "Torino",
+      "address": "Via Montevideo",
+      "location": {
+        "lat": 45.036548,
+        "lng": 7.6522571
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/10783627191",
+      "locationPrecision": "poi",
+      "aliases": [
+        "Locale kebab · nome da verificare",
+        "Bosforo"
+      ],
+      "sources": [
+        "https://www.openstreetmap.org/node/10769149173",
+        "https://www.openstreetmap.org/node/10783627191"
+      ]
     },
     {
       "id": "capital-vanchiglia-12",
@@ -131,7 +1455,45 @@
         "lng": 7.6978736
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4735867143"
+      "locationSource": "https://www.openstreetmap.org/node/4735867143",
+      "city": "Torino",
+      "sourceUrl": "https://deliveroo.it/it/menu/torino/torino-centro/capital-pizza-kebab"
+    },
+    {
+      "id": "osm-node-10751394650",
+      "name": "Carducci",
+      "city": "Torino",
+      "address": "Corso Bramante",
+      "location": {
+        "lat": 45.0430657,
+        "lng": 7.6717258
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/10751394650",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-5167401337",
+      "name": "Casa del Kebap 27",
+      "city": "Torino",
+      "address": "Via Francesco Cigna",
+      "location": {
+        "lat": 45.0941406,
+        "lng": 7.6871306
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/5167401337",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-12511843934",
+      "name": "Casa del Kebap da Zaza 1",
+      "city": "Torino",
+      "address": "Corso Germano Sommeiller",
+      "location": {
+        "lat": 45.0553773,
+        "lng": 7.6714363
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/12511843934",
+      "locationPrecision": "poi"
     },
     {
       "id": "casa-kebap-zaza-vittorio",
@@ -142,7 +1504,22 @@
         "lng": 7.6834065
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/11247725825"
+      "locationSource": "https://www.openstreetmap.org/node/11247725825",
+      "city": "Torino",
+      "sourceUrl": "https://glovoapp.com/it/it/torino/stores/casa-del-kebap-zaza-tor"
+    },
+    {
+      "id": "osm-node-13888371902",
+      "name": "Casa tua",
+      "city": "Torino",
+      "address": "Via Bologna 39f",
+      "location": {
+        "lat": 45.0820703,
+        "lng": 7.6943981
+      },
+      "openingHours": "Mo-Fr 11:30-00:00; Sa-Su 11:30-00:30",
+      "sourceUrl": "https://www.openstreetmap.org/node/13888371902",
+      "locationPrecision": "poi"
     },
     {
       "id": "casablanca-belgio-36",
@@ -153,78 +1530,471 @@
         "lng": 7.7096925
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4733554876"
+      "locationSource": "https://www.openstreetmap.org/node/4733554876",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-casablanca-pizza-kebab-torino/menu"
+    },
+    {
+      "id": "osm-node-11627702040",
+      "name": "Civico in Piazza",
+      "city": "Torino",
+      "address": "Piazza Santa Giulia",
+      "location": {
+        "lat": 45.0695389,
+        "lng": 7.6998212
+      },
+      "openingHours": "Tu-Th,Su 18:00-02:00, Fr,Sa 18:00-04:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/11627702040",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4736110472",
+      "name": "Da Aydin",
+      "city": "Torino",
+      "address": "Via Venti Settembre 1g",
+      "location": {
+        "lat": 45.0635777,
+        "lng": 7.6778904
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/4736110472",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4735021695",
+      "name": "Da Babo Pizza & Kebab",
+      "city": "Torino",
+      "address": "Piazza Tancredi Galimberti 15c",
+      "location": {
+        "lat": 45.033727,
+        "lng": 7.6550329
+      },
+      "openingHours": "Mo-Su 10:00-02:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/4735021695",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-way-294970304",
+      "name": "Da Demir",
+      "city": "Torino",
+      "address": "Piazza Adriano 6f",
+      "location": {
+        "lat": 45.0710963,
+        "lng": 7.6540125
+      },
+      "openingHours": "Mo-Sa 11:00-14:00,17:00-22:00",
+      "website": "https://dademir.it/",
+      "sourceUrl": "https://www.openstreetmap.org/way/294970304",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-way-451196254",
+      "name": "Da Demir",
+      "city": "Torino",
+      "address": "Via Frejus 4",
+      "location": {
+        "lat": 45.0713688,
+        "lng": 7.6530524
+      },
+      "openingHours": "Mo-Sa 11:00-14:30,17:30-23:00; Su 17:30-23:00",
+      "website": "https://dademir.it/",
+      "sourceUrl": "https://www.openstreetmap.org/way/451196254",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-3949941926",
+      "name": "Da Leo",
+      "city": "Torino",
+      "address": "Piazza Giampietro Chironi 5",
+      "location": {
+        "lat": 45.0794141,
+        "lng": 7.6421155
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/3949941926",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-12072965900",
+      "name": "Da Leo",
+      "city": "Torino",
+      "address": "Via Nizza",
+      "location": {
+        "lat": 45.0188683,
+        "lng": 7.6622492
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/12072965900",
+      "locationPrecision": "poi"
     },
     {
       "id": "da-leo-nizza-393c",
       "name": "Da Leo - Pizza & Kebab",
-      "address": "Via Nizza393/C, Torino"
+      "address": "Via Nizza393/C, Torino",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-da-leo---pizza-and-kebab-torino/menu"
+    },
+    {
+      "id": "osm-node-7227465105",
+      "name": "Deniz",
+      "city": "Torino",
+      "address": "Via Monginevro 13",
+      "location": {
+        "lat": 45.0651433,
+        "lng": 7.6527485
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/7227465105",
+      "locationPrecision": "poi"
     },
     {
       "id": "doner-box-livorno-24",
       "name": "Doner Box",
+      "city": "Torino",
       "address": "Via Livorno 24, Torino",
       "location": {
-        "lat": 45.0850119,
-        "lng": 7.669026
+        "lat": 45.085202,
+        "lng": 7.6690023
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4734140797"
+      "sourceUrl": "https://www.justeat.it/restaurants-doner-box-torino-10144/menu",
+      "locationPrecision": "poi",
+      "aliases": [
+        "Doner Box"
+      ],
+      "sources": [
+        "https://www.justeat.it/restaurants-doner-box-torino-10144/menu",
+        "https://www.openstreetmap.org/node/7843863726"
+      ]
     },
     {
-      "id": "el-shesh-bidone-21e",
+      "id": "osm-node-10102995353",
+      "name": "Efes",
+      "city": "Torino",
+      "address": "Corso Palermo 34b",
+      "location": {
+        "lat": 45.0817076,
+        "lng": 7.6929821
+      },
+      "openingHours": "Mo-Su 11:00-00:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/10102995353",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-2714024337",
       "name": "El Shesh Kebab",
-      "address": "Via Giorgio Bidone 21/E, Torino",
+      "address": "Via Giorgio Bidone 21/e",
       "location": {
         "lat": 45.0526263,
         "lng": 7.6790303
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/2714024337"
+      "locationPrecision": "poi",
+      "locationSource": "https://www.openstreetmap.org/node/2714024337",
+      "city": "Torino",
+      "sourceUrl": "https://www.openstreetmap.org/node/2714024337",
+      "aliases": [
+        "El Shesh Kebab"
+      ],
+      "sources": [
+        "https://www.sluurpy.it/torino/ristorante/70053/el-shesh-kebab",
+        "https://www.openstreetmap.org/node/2714024337"
+      ]
     },
     {
       "id": "falco-tassoni-59f",
       "name": "Falco Pizza Kebab",
+      "city": "Torino",
       "address": "Corso Alessandro Tassoni 59/F, Torino",
       "location": {
-        "lat": 45.0834944,
-        "lng": 7.6552914
+        "lat": 45.0834953,
+        "lng": 7.6552717
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4734227157"
+      "openingHours": "Mo-Sa 11:00-00:00; Su 15:00-00:00",
+      "website": "https://falcopizzakebab.wordpress.com/",
+      "sourceUrl": "https://deliveroo.it/en/menu/torino/torino-centro/falco-pizza-kebab-torino",
+      "locationPrecision": "poi",
+      "aliases": [
+        "Falco Pizza Kebab",
+        "FALCO PIZZA KEBAB"
+      ],
+      "sources": [
+        "https://deliveroo.it/en/menu/torino/torino-centro/falco-pizza-kebab-torino",
+        "https://www.openstreetmap.org/node/13634000259"
+      ]
+    },
+    {
+      "id": "osm-node-9714306678",
+      "name": "Fame chimica",
+      "city": "Torino",
+      "address": "Via Giuseppe Baretti 23",
+      "location": {
+        "lat": 45.0574259,
+        "lng": 7.6818571
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/9714306678",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-9254778503",
+      "name": "Friend's Pizza Kebab",
+      "city": "Torino",
+      "address": "Via Onorato Vigliani 172",
+      "location": {
+        "lat": 45.0171002,
+        "lng": 7.6530071
+      },
+      "openingHours": "Mo-Su 11:00-24:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/9254778503",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-11703441993",
+      "name": "Griglia Saif",
+      "city": "Torino",
+      "address": "Lungo Dora Napoli",
+      "location": {
+        "lat": 45.0820876,
+        "lng": 7.6859228
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/11703441993",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-13347906616",
+      "name": "Harrods Pizza Kebab",
+      "city": "Torino",
+      "address": "Corso Inghilterra 27",
+      "location": {
+        "lat": 45.0730794,
+        "lng": 7.6655701
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/13347906616",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-1914340757",
+      "name": "Horas",
+      "city": "Torino",
+      "address": "Via Claudio Luigi Berthollet 24",
+      "location": {
+        "lat": 45.0584374,
+        "lng": 7.6827732
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/1914340757",
+      "locationPrecision": "poi"
     },
     {
       "id": "horas-vittorio-29",
       "name": "Horas Kebab",
+      "city": "Torino",
       "address": "Corso Vittorio Emanuele II 29, Torino",
       "location": {
-        "lat": 45.0365114,
-        "lng": 7.8702164
+        "lat": 45.0610329,
+        "lng": 7.6828755
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/5173887449"
+      "sourceUrl": "https://www.sluurpy.it/torino/ristorante/214866/horas-kebab/menu-prezzi",
+      "locationPrecision": "poi",
+      "coordinateNote": "Geocodifica omonima nel comune di Andezeno scartata. La scheda aggregata usa il POI OSM di Torino.",
+      "aliases": [
+        "Horas Kebab"
+      ],
+      "sources": [
+        "https://www.sluurpy.it/torino/ristorante/214866/horas-kebab/menu-prezzi",
+        "https://www.openstreetmap.org/node/6990585013"
+      ]
     },
     {
       "id": "il-cairo-po-26",
       "name": "Il Cairo",
+      "city": "Torino",
       "address": "Via Po 26, Torino",
       "location": {
-        "lat": 45.0673547,
-        "lng": 7.6911648
+        "lat": 45.0674393,
+        "lng": 7.6910764
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4736054604"
+      "openingHours": "Su-Th 10:00-02:00, Fr,Sa 10:00-06:00",
+      "sourceUrl": "https://glovoapp.com/it/it/torino/stores/il-cairo-tor",
+      "locationPrecision": "poi",
+      "aliases": [
+        "Il Cairo",
+        "Bella Istanbul 2"
+      ],
+      "sources": [
+        "https://glovoapp.com/it/it/torino/stores/il-cairo-tor",
+        "https://www.openstreetmap.org/node/13176512218",
+        "https://www.openstreetmap.org/node/10945314883"
+      ]
+    },
+    {
+      "id": "osm-node-5497039911",
+      "name": "Il mago pizza kebab",
+      "city": "Torino",
+      "address": "Via Valentino Carrera",
+      "location": {
+        "lat": 45.0803545,
+        "lng": 7.6234497
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/5497039911",
+      "locationPrecision": "poi"
     },
     {
       "id": "il-mago-napione-27f",
       "name": "Il Mago Ristorante Kebap & Pizza",
+      "city": "Torino",
       "address": "Via Giovanni Francesco Napione 27/F, 10124 Torino",
       "location": {
-        "lat": 45.0680248,
-        "lng": 7.7017686
+        "lat": 45.0680252,
+        "lng": 7.7017697
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4735869247"
+      "openingHours": "Mo-Su 11:00-16:00, 18:00-01:30",
+      "sourceUrl": "https://ilmagoristorante-torino.it/",
+      "locationPrecision": "poi",
+      "aliases": [
+        "Il Mago Ristorante Kebap & Pizza",
+        "Il Mago"
+      ],
+      "sources": [
+        "https://ilmagoristorante-torino.it/",
+        "https://www.openstreetmap.org/node/9177121671"
+      ]
+    },
+    {
+      "id": "osm-node-5817695840",
+      "name": "Il Pascia",
+      "city": "Torino",
+      "address": "Via Corte d'Appello",
+      "location": {
+        "lat": 45.0663213,
+        "lng": 7.6928004
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/5817695840",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-320878239",
+      "name": "Istambul Kebap",
+      "city": "Torino",
+      "address": "Corso San Martino 5",
+      "location": {
+        "lat": 45.0751109,
+        "lng": 7.6692819
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/320878239",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-2097331568",
+      "name": "Istanbul",
+      "city": "Torino",
+      "address": "Via Antonio Cecchi",
+      "location": {
+        "lat": 45.0866812,
+        "lng": 7.6811767
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/2097331568",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-2097363617",
+      "name": "Istanbul",
+      "city": "Torino",
+      "address": "Via Francesco Cigna 45",
+      "location": {
+        "lat": 45.0841172,
+        "lng": 7.6796634
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/2097363617",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-3484028902",
+      "name": "Istanbul",
+      "city": "Torino",
+      "address": "Corso Cosenza",
+      "location": {
+        "lat": 45.0345742,
+        "lng": 7.6438887
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/3484028902",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-6942747150",
+      "name": "Istanbul",
+      "city": "Torino",
+      "address": "Corso Duca degli Abruzzi 86",
+      "location": {
+        "lat": 45.0550961,
+        "lng": 7.6571404
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/6942747150",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-12989999248",
+      "name": "Istanbul",
+      "city": "Torino",
+      "address": "Via Vanchiglia",
+      "location": {
+        "lat": 45.0658051,
+        "lng": 7.6959776
+      },
+      "openingHours": "Mo-Su 18:00-03:30",
+      "sourceUrl": "https://www.openstreetmap.org/node/12989999248",
+      "locationPrecision": "poi",
+      "aliases": [
+        "La farfalla Da ibra",
+        "Capital",
+        "Istanbul"
+      ],
+      "sources": [
+        "https://www.openstreetmap.org/node/11646617306",
+        "https://www.openstreetmap.org/node/9401968653",
+        "https://www.openstreetmap.org/node/12989999248"
+      ]
+    },
+    {
+      "id": "osm-node-13340047973",
+      "name": "Istanbul",
+      "city": "Torino",
+      "address": "Corso Francia",
+      "location": {
+        "lat": 45.0756151,
+        "lng": 7.650552
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/13340047973",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-13722676548",
+      "name": "Istanbul",
+      "city": "Torino",
+      "address": "Via Val Lagarina",
+      "location": {
+        "lat": 45.0726522,
+        "lng": 7.6111835
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/13722676548",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-8518101649",
+      "name": "Istanbul famoso",
+      "city": "Torino",
+      "address": "Corso Unione Sovietica",
+      "location": {
+        "lat": 45.0458879,
+        "lng": 7.6615455
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/8518101649",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-6218610967",
+      "name": "Istanbul M.",
+      "city": "Torino",
+      "address": "Via Salbertrand 3",
+      "location": {
+        "lat": 45.0756417,
+        "lng": 7.6354926
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/6218610967",
+      "locationPrecision": "poi"
     },
     {
       "id": "istanbul-pizza-brescia-13",
@@ -235,12 +2005,74 @@
         "lng": 7.6895047
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4733631356"
+      "locationSource": "https://www.openstreetmap.org/node/4733631356",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-istanbul-kebab-chicken-di-arshad-torino/menu"
+    },
+    {
+      "id": "osm-node-1245593528",
+      "name": "Istanbul Pizza Kebab",
+      "city": "Torino",
+      "address": "Via Saverio Mercadante",
+      "location": {
+        "lat": 45.0950727,
+        "lng": 7.7018601
+      },
+      "openingHours": "Mo-Su 11:00-23:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/1245593528",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4799694578",
+      "name": "Istanbul Pizza Kebap",
+      "city": "Torino",
+      "address": "Via Catania 15",
+      "location": {
+        "lat": 45.0756598,
+        "lng": 7.6956795
+      },
+      "openingHours": "Mo-Su 11:30-23:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/4799694578",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "istanbul-frejus-113c",
+      "name": "İstanbul Pizza Kebap",
+      "city": "Torino",
+      "address": "Via Fréjus 113/C, Torino",
+      "location": {
+        "lat": 45.0700231,
+        "lng": 7.6406016
+      },
+      "sourceUrl": "https://menuradar.it/place/NSN6875eIL4IAWwFTuI64L/",
+      "locationPrecision": "poi",
+      "aliases": [
+        "İstanbul Pizza Kebap",
+        "Istanbul Pizza Kebap"
+      ],
+      "sources": [
+        "https://menuradar.it/place/NSN6875eIL4IAWwFTuI64L/",
+        "https://www.openstreetmap.org/node/4457138112"
+      ]
     },
     {
       "id": "istanbul-quick-cigna-45d",
       "name": "Istanbul Quick Doner",
-      "address": "Via Francesco Cigna45/D, Torino"
+      "address": "Via Francesco Cigna45/D, Torino",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-istanbul-quick-doner-torino-10152/menu"
+    },
+    {
+      "id": "osm-node-9732868050",
+      "name": "Istanbul Santasophia",
+      "city": "Torino",
+      "address": "Via Madama Cristina 17",
+      "location": {
+        "lat": 45.0579938,
+        "lng": 7.6832269
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/9732868050",
+      "locationPrecision": "poi"
     },
     {
       "id": "istanbul-star-giulio-98",
@@ -251,18 +2083,21 @@
         "lng": 7.6936087
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4732669348"
+      "locationSource": "https://www.openstreetmap.org/node/4732669348",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-istanbul-star-torino-10154/menu"
     },
     {
-      "id": "istanbul-frejus-113c",
-      "name": "İstanbul Pizza Kebap",
-      "address": "Via Fréjus 113/C, Torino",
+      "id": "osm-node-13760236652",
+      "name": "Istanbul Star 2",
+      "city": "Torino",
+      "address": "Via Francesco De Sanctis",
       "location": {
-        "lat": 45.0700258,
-        "lng": 7.6406219
+        "lat": 45.0700602,
+        "lng": 7.6183487
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4734729284"
+      "sourceUrl": "https://www.openstreetmap.org/node/13760236652",
+      "locationPrecision": "poi"
     },
     {
       "id": "kamber-po-46e",
@@ -273,7 +2108,9 @@
         "lng": 7.6928449
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4736053553"
+      "locationSource": "https://www.openstreetmap.org/node/4736053553",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-kamber---pizza-and-kebab-torino/menu"
     },
     {
       "id": "kamber-san-martino-7c",
@@ -284,7 +2121,66 @@
         "lng": 7.6702186
       },
       "locationPrecision": "street",
-      "locationSource": "https://www.openstreetmap.org/way/154489987"
+      "locationSource": "https://www.openstreetmap.org/way/154489987",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-kamber-pizza-kebap-istanbul-torino/menu"
+    },
+    {
+      "id": "osm-node-2792538239",
+      "name": "Kebab - Pizzeria Osha",
+      "address": "Via Castelgomberto 158",
+      "location": {
+        "lat": 45.0405196,
+        "lng": 7.6313302
+      },
+      "locationPrecision": "poi",
+      "locationSource": "https://www.openstreetmap.org/node/2792538239",
+      "city": "Torino",
+      "sourceUrl": "https://www.openstreetmap.org/node/2792538239",
+      "aliases": [
+        "Osha Pizza Kebab Burger",
+        "Kebab - Pizzeria Osha"
+      ],
+      "sources": [
+        "https://www.npos.it/pizzeria/osha-pizza-kebab-burger/menu",
+        "https://www.openstreetmap.org/node/2792538239"
+      ]
+    },
+    {
+      "id": "osm-node-3927206676",
+      "name": "Kebab Aladino",
+      "city": "Torino",
+      "address": "Via Giacomo Medici 83",
+      "location": {
+        "lat": 45.0798141,
+        "lng": 7.6442609
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/3927206676",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4799713781",
+      "name": "Kebab dell'Università",
+      "city": "Torino",
+      "address": "Via Sant'Ottavio 31a",
+      "location": {
+        "lat": 45.0696247,
+        "lng": 7.6953227
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/4799713781",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-13375731720",
+      "name": "Kebab Grill",
+      "city": "Torino",
+      "address": "Via Pozzo Strada",
+      "location": {
+        "lat": 45.0743027,
+        "lng": 7.6286529
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/13375731720",
+      "locationPrecision": "poi"
     },
     {
       "id": "hasan-vinzaglio-28",
@@ -295,18 +2191,89 @@
         "lng": 7.6661342
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4736115533"
+      "locationSource": "https://www.openstreetmap.org/node/4736115533",
+      "city": "Torino",
+      "sourceUrl": "https://deliveroo.it/it/menu/torino/torino-centro/bistro-da-kassim-torino"
     },
     {
       "id": "kebabbo-regina-66",
       "name": "Kebabbo",
+      "city": "Torino",
       "address": "Corso Regina Margherita 66, Torino",
       "location": {
-        "lat": 45.0727356,
-        "lng": 7.6963633
+        "lat": 45.0727924,
+        "lng": 7.6962887
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4733526121"
+      "openingHours": "Mo-Su 11:00-01:00",
+      "sourceUrl": "https://kebabbo.it/pages/menu",
+      "locationPrecision": "poi",
+      "website": "https://kebabbo.it/",
+      "aliases": [
+        "Kebabbo",
+        "Orgada Pizza",
+        "Apna Punjab",
+        "Istanbul Star",
+        "MyMood",
+        "Anatolia",
+        "Zoraiz Sport"
+      ],
+      "sources": [
+        "https://kebabbo.it/pages/menu",
+        "https://www.openstreetmap.org/node/12717112672",
+        "https://www.openstreetmap.org/node/11998802885",
+        "https://www.openstreetmap.org/node/11564985568",
+        "https://www.openstreetmap.org/node/11363994469",
+        "https://www.openstreetmap.org/node/10765653905",
+        "https://www.openstreetmap.org/node/9485503645",
+        "https://www.openstreetmap.org/node/4803556840"
+      ]
+    },
+    {
+      "id": "osm-node-5879195092",
+      "name": "Kebap Grill Pizza",
+      "address": "Via Nole 75",
+      "location": {
+        "lat": 45.0914003,
+        "lng": 7.6551429
+      },
+      "locationPrecision": "poi",
+      "locationSource": "https://www.openstreetmap.org/node/4733867939",
+      "city": "Torino",
+      "sourceUrl": "https://www.openstreetmap.org/node/5879195092",
+      "openingHours": "Mo-Su 11:15-05:00",
+      "aliases": [
+        "Royal Pizzeria Grill Kebab",
+        "Kebap Grill Pizza"
+      ],
+      "sources": [
+        "https://royal-pizzeria-grill-kebab.it/",
+        "https://www.openstreetmap.org/node/5879195092"
+      ]
+    },
+    {
+      "id": "osm-node-10964134260",
+      "name": "KebaP TorinO",
+      "city": "Torino",
+      "address": "Corso Massimo D'Azeglio",
+      "location": {
+        "lat": 45.0466612,
+        "lng": 7.6782937
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/10964134260",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4735867243",
+      "name": "Kebhouze - Aldo Moro",
+      "city": "Torino",
+      "address": "Via Sant'Ottavio 12b",
+      "location": {
+        "lat": 45.067231,
+        "lng": 7.6935195
+      },
+      "website": "https://kebhouze.com/",
+      "sourceUrl": "https://www.openstreetmap.org/node/4735867243",
+      "locationPrecision": "poi"
     },
     {
       "id": "kebhouze-via-po-53",
@@ -317,18 +2284,43 @@
         "lng": 7.6931008
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4735867507"
+      "locationSource": "https://www.openstreetmap.org/node/4735867507",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-kebhouze---torino-torino/menu"
+    },
+    {
+      "id": "osm-node-3451906134",
+      "name": "Kirkuk Kaffé",
+      "city": "Torino",
+      "address": "Via Carlo Alberto 16/BIS-18",
+      "location": {
+        "lat": 45.0667185,
+        "lng": 7.6848221
+      },
+      "openingHours": "Tu-Fr 12:00-15:00; Mo-Sa 19:00-00:00",
+      "website": "https://www.kirkukkaffe.com/",
+      "sourceUrl": "https://www.openstreetmap.org/node/3451906134",
+      "locationPrecision": "poi"
     },
     {
       "id": "lartista-frejus-150",
       "name": "L'Artista Pizza & Kebab",
+      "city": "Torino",
       "address": "Via Fréjus 150, Torino",
       "location": {
-        "lat": 45.0699412,
-        "lng": 7.6382383
+        "lat": 45.0699443,
+        "lng": 7.6382722
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4545414022"
+      "sourceUrl": "https://lartista-pizza-e-kebab.it/",
+      "locationPrecision": "poi",
+      "aliases": [
+        "L'Artista Pizza & Kebab",
+        "L'artista - Pizza Kebab"
+      ],
+      "sources": [
+        "https://lartista-pizza-e-kebab.it/",
+        "https://www.openstreetmap.org/node/4545414031"
+      ]
     },
     {
       "id": "farfalla-ibra-vanchiglia-19c",
@@ -339,29 +2331,240 @@
         "lng": 7.6988515
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4735866906"
+      "locationSource": "https://www.openstreetmap.org/node/4735866906",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-la-farfalla-da-ibra-pizza-kebap-torino/menu"
     },
     {
       "id": "terrasanta-monti-11",
       "name": "La Terrasanta",
+      "city": "Torino",
       "address": "Via Vincenzo Monti 11, Torino",
       "location": {
-        "lat": 45.0487692,
-        "lng": 7.6757673
+        "lat": 45.0487611,
+        "lng": 7.6759934
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4735795427"
+      "sourceUrl": "https://la-terrasanta.it/",
+      "locationPrecision": "poi",
+      "aliases": [
+        "La Terrasanta",
+        "La Terra Santa"
+      ],
+      "sources": [
+        "https://la-terrasanta.it/",
+        "https://www.openstreetmap.org/node/11245690038"
+      ]
+    },
+    {
+      "id": "osm-node-3809839685",
+      "name": "Lahori Karahi",
+      "city": "Torino",
+      "address": "Via San Pio V",
+      "location": {
+        "lat": 45.0613817,
+        "lng": 7.6796414
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/3809839685",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-12728447697",
+      "name": "Lingotto",
+      "city": "Torino",
+      "address": "Via Finalmarina",
+      "location": {
+        "lat": 45.032626,
+        "lng": 7.6682807
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/12728447697",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-295341350",
+      "name": "Locale kebab · nome da verificare",
+      "city": "Torino",
+      "address": "Via Bologna",
+      "location": {
+        "lat": 45.0928305,
+        "lng": 7.7147272
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/295341350",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-3448876168",
+      "name": "Locale kebab · nome da verificare",
+      "city": "Torino",
+      "address": "Via Pio Foà 73 B",
+      "location": {
+        "lat": 45.0436715,
+        "lng": 7.6764213
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/3448876168",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4732594069",
+      "name": "Locale kebab · nome da verificare",
+      "city": "Torino",
+      "address": "Corso Vercelli 81f",
+      "location": {
+        "lat": 45.091633,
+        "lng": 7.6894566
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/4732594069",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4735830232",
+      "name": "Locale kebab · nome da verificare",
+      "city": "Torino",
+      "address": "Via Tommaso Valperga di Caluso 1 bis/D",
+      "location": {
+        "lat": 45.0538563,
+        "lng": 7.6761392
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/4735830232",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-5913464185",
+      "name": "Locale kebab · nome da verificare",
+      "city": "Torino",
+      "address": "Corso Caio Plinio",
+      "location": {
+        "lat": 45.0182341,
+        "lng": 7.6569357
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/5913464185",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-9606265781",
+      "name": "Locale kebab · nome da verificare",
+      "city": "Torino",
+      "address": "Piazza Edmondo De Amicis 121 bis",
+      "location": {
+        "lat": 45.047134,
+        "lng": 7.6733243
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/9606265781",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-12863265027",
+      "name": "Locale kebab · nome da verificare",
+      "city": "Torino",
+      "address": "Strada di Settimo",
+      "location": {
+        "lat": 45.1009469,
+        "lng": 7.7247958
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/12863265027",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-12913066756",
+      "name": "Locale kebab · nome da verificare",
+      "city": "Torino",
+      "address": "Via Cristoforo Colombo",
+      "location": {
+        "lat": 45.0589303,
+        "lng": 7.6583692
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/12913066756",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-13235024969",
+      "name": "Locale kebab · nome da verificare",
+      "city": "Torino",
+      "address": "Via Madama Cristina",
+      "location": {
+        "lat": 45.052788,
+        "lng": 7.6793212
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/13235024969",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-10690666927",
+      "name": "Magno",
+      "city": "Torino",
+      "address": "Sottopasso Repubblica",
+      "location": {
+        "lat": 45.0768441,
+        "lng": 7.6844909
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/10690666927",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-5702866322",
+      "name": "Marsa Alam",
+      "city": "Torino",
+      "address": "Corso canonico Giuseppe Allamano 38c",
+      "location": {
+        "lat": 45.0508754,
+        "lng": 7.6259993
+      },
+      "openingHours": "06:00-01:00; Fr,Sa 06:00-04:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/5702866322",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-way-293857931",
+      "name": "Massaua Kebap",
+      "city": "Torino",
+      "address": "Piazza Massaua",
+      "location": {
+        "lat": 45.0742489,
+        "lng": 7.619069
+      },
+      "openingHours": "PH,Mo-Su 01:00-05:00+",
+      "sourceUrl": "https://www.openstreetmap.org/way/293857931",
+      "locationPrecision": "poi",
+      "aliases": [
+        "Arzu Kebab",
+        "Massaua Kebap"
+      ],
+      "sources": [
+        "https://www.openstreetmap.org/node/5496170207",
+        "https://www.openstreetmap.org/way/293857931"
+      ]
+    },
+    {
+      "id": "osm-node-308206427",
+      "name": "Mesopotamia Grandoo",
+      "city": "Torino",
+      "address": "Corso San Maurizio 25",
+      "location": {
+        "lat": 45.0717949,
+        "lng": 7.6929056
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/308206427",
+      "locationPrecision": "poi"
     },
     {
       "id": "mesopotamia-grandoo-livorno-21",
       "name": "Mesopotamia Grandoo",
+      "city": "Torino",
       "address": "Via Livorno 21, 10144 Torino",
       "location": {
-        "lat": 45.0842434,
-        "lng": 7.6677226
+        "lat": 45.084319,
+        "lng": 7.6677758
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4734140803"
+      "openingHours": "Mo-Su 12:00-22:00",
+      "website": "https://www.facebook.com/Msptamia21/",
+      "sourceUrl": "https://glovoapp.com/it/it/torino/stores/mesopotamia-grandoo-tor",
+      "locationPrecision": "poi",
+      "aliases": [
+        "Mesopotamia Grandoo"
+      ],
+      "sources": [
+        "https://glovoapp.com/it/it/torino/stores/mesopotamia-grandoo-tor",
+        "https://www.openstreetmap.org/node/4734140800"
+      ]
     },
     {
       "id": "mister-kebab-bonafous-2m",
@@ -372,7 +2575,9 @@
         "lng": 7.6950512
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4736057914"
+      "locationSource": "https://www.openstreetmap.org/node/4736057914",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-mister-kebab-torino/menu"
     },
     {
       "id": "mr-shawarma-vanchiglia-2bis",
@@ -383,133 +2588,488 @@
         "lng": 7.6962771
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4735866862"
+      "locationSource": "https://www.openstreetmap.org/node/4735866862",
+      "city": "Torino",
+      "sourceUrl": "https://menuradar.it/place/zB2iU4KYlevS6Vwt0zf84C/"
     },
     {
-      "id": "mr-shawarma-gambasca-4b",
-      "name": "Mr. Shawarma",
-      "address": "Via Gambasca 4b, Torino",
+      "id": "osm-node-7785582326",
+      "name": "Mr Shawarma",
+      "address": "Via Gambasca 4b",
       "location": {
         "lat": 45.065048,
         "lng": 7.6534253
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/7785582326"
+      "locationPrecision": "poi",
+      "locationSource": "https://www.openstreetmap.org/node/7785582326",
+      "city": "Torino",
+      "sourceUrl": "https://www.openstreetmap.org/node/7785582326",
+      "aliases": [
+        "Mr. Shawarma",
+        "Mr Shawarma"
+      ],
+      "sources": [
+        "https://mr-shawarma.it/",
+        "https://www.openstreetmap.org/node/7785582326"
+      ]
+    },
+    {
+      "id": "osm-node-9377259018",
+      "name": "Mr. Shawarna",
+      "city": "Torino",
+      "address": "Via Vanchiglia 2 bis/G",
+      "location": {
+        "lat": 45.0660592,
+        "lng": 7.6963215
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/9377259018",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-3473618220",
+      "name": "My Friend",
+      "city": "Torino",
+      "address": "Corso Carlo e Nello Rosselli 86",
+      "location": {
+        "lat": 45.052919,
+        "lng": 7.6573499
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/3473618220",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-7051055450",
+      "name": "O' Pizza",
+      "city": "Torino",
+      "address": "Corso Regina Margherita 290",
+      "location": {
+        "lat": 45.0866506,
+        "lng": 7.6544938
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/7051055450",
+      "locationPrecision": "poi"
     },
     {
       "id": "oscar-san-donato",
       "name": "Oscar Pizza & Kebab",
+      "city": "Torino",
       "address": "Via San Donato 41/D, Torino",
       "location": {
-        "lat": 45.0805529,
-        "lng": 7.6637968
+        "lat": 45.0805393,
+        "lng": 7.6638028
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4734139317"
+      "sourceUrl": "https://www.justeat.it/restaurants-oscar-pizza-and-kebab-torino-10144/menu",
+      "locationPrecision": "poi",
+      "aliases": [
+        "Oscar Pizza & Kebab",
+        "Oscar"
+      ],
+      "sources": [
+        "https://www.justeat.it/restaurants-oscar-pizza-and-kebab-torino-10144/menu",
+        "https://www.openstreetmap.org/node/13702359631"
+      ]
     },
     {
-      "id": "osha-castelgomberto-158",
-      "name": "Osha Pizza Kebab Burger",
-      "address": "Via Castelgomberto 158, Torino",
-      "location": {
-        "lat": 45.0405196,
-        "lng": 7.6313302
-      },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/2792538239"
-    },
-    {
-      "id": "oui-baguette-borgosesia",
+      "id": "osm-node-1914065794",
       "name": "Oui Baguette",
-      "address": "Via Borgosesia 88, Torino",
+      "address": "Via Borgosesia 88",
       "location": {
         "lat": 45.0822825,
         "lng": 7.6401755
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/1914065794"
+      "locationPrecision": "poi",
+      "locationSource": "https://www.openstreetmap.org/node/1914065794",
+      "city": "Torino",
+      "sourceUrl": "https://www.openstreetmap.org/node/1914065794",
+      "aliases": [
+        "Oui Baguette"
+      ],
+      "sources": [
+        "https://oui-baguette.it/",
+        "https://www.openstreetmap.org/node/1914065794"
+      ]
+    },
+    {
+      "id": "osm-node-12310403780",
+      "name": "Oui Baguette",
+      "city": "Torino",
+      "address": "Corso Belgio",
+      "location": {
+        "lat": 45.0722578,
+        "lng": 7.7081687
+      },
+      "openingHours": "Tu-Su 10:30-24:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/12310403780",
+      "locationPrecision": "poi",
+      "website": "https://www.ouibaguettetorino.it/",
+      "aliases": [
+        "Casablanca Kebab",
+        "Oui Baguette"
+      ],
+      "sources": [
+        "https://www.openstreetmap.org/node/11717376838",
+        "https://www.openstreetmap.org/node/12310403780"
+      ]
+    },
+    {
+      "id": "osm-node-4735086195",
+      "name": "Paninaro di Sassi",
+      "city": "Torino",
+      "address": "Via Tommaso Agudio 58k",
+      "location": {
+        "lat": 45.0805267,
+        "lng": 7.7297672
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/4735086195",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-11694620043",
+      "name": "Pizza Baffo",
+      "city": "Torino",
+      "address": "Piazza Camillo Bozzolo",
+      "location": {
+        "lat": 45.0375528,
+        "lng": 7.6713384
+      },
+      "openingHours": "Mo-Su,PH 09:00-23:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/11694620043",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4735019841",
+      "name": "Pizza Kebab Gastronomia",
+      "city": "Torino",
+      "address": "Via Filadelfia 57a",
+      "location": {
+        "lat": 45.0384118,
+        "lng": 7.6550138
+      },
+      "openingHours": "Tu-Su 18:00-23:30; Mo 00:00-24:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/4735019841",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4732670698",
+      "name": "Pizza Kebab Istanbul Ayasofya",
+      "city": "Torino",
+      "address": "Corso Giulio Cesare 142a",
+      "location": {
+        "lat": 45.0948821,
+        "lng": 7.6956462
+      },
+      "openingHours": "Mo-Su 11:00-2:30",
+      "sourceUrl": "https://www.openstreetmap.org/node/4732670698",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-3147953814",
+      "name": "Pizza Speedy",
+      "city": "Torino",
+      "address": "Corso Orbassano",
+      "location": {
+        "lat": 45.0499589,
+        "lng": 7.6513647
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/3147953814",
+      "locationPrecision": "poi"
     },
     {
       "id": "hima-barbera",
       "name": "Pizzeria Hima",
+      "city": "Torino",
       "address": "Via Gaspero Barbera 3, Torino",
       "location": {
-        "lat": 45.019534,
-        "lng": 7.6325998
+        "lat": 45.0195646,
+        "lng": 7.6325885
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4734970843"
+      "sourceUrl": "https://www.justeat.it/restaurants-pizzeriahima/menu",
+      "locationPrecision": "poi",
+      "aliases": [
+        "Pizzeria Hima"
+      ],
+      "sources": [
+        "https://www.justeat.it/restaurants-pizzeriahima/menu",
+        "https://www.openstreetmap.org/node/3757061887"
+      ]
+    },
+    {
+      "id": "osm-node-9334766861",
+      "name": "Pizzeria Jasmin",
+      "city": "Torino",
+      "address": "Via Ribordone",
+      "location": {
+        "lat": 45.1147858,
+        "lng": 7.7072455
+      },
+      "openingHours": "Mo-Su 11:00-24:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/9334766861",
+      "locationPrecision": "poi"
     },
     {
       "id": "garganica-massaia-66a",
       "name": "Pizzeria Kebab Garganica",
-      "address": "Via Cardinal Massaia 66/A, Torino"
+      "address": "Via Cardinal Massaia 66/A, Torino",
+      "city": "Torino",
+      "sourceUrl": "https://pizzeria-hamburgeria-garganica.it/"
+    },
+    {
+      "id": "osm-node-6629824467",
+      "name": "Pizzeria Kebab Garganica",
+      "city": "Torino",
+      "address": "Via Cardinale Guglielmo Massaia 66",
+      "location": {
+        "lat": 45.0992042,
+        "lng": 7.6711337
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/6629824467",
+      "locationPrecision": "poi"
     },
     {
       "id": "svizzera",
       "name": "Pizzeria Kebab Svizzera",
+      "city": "Torino",
       "address": "Corso Svizzera 153, Torino",
       "location": {
-        "lat": 45.0890204,
-        "lng": 7.6586962
+        "lat": 45.0889736,
+        "lng": 7.6585947
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4733876332"
+      "sourceUrl": "https://glovoapp.com/it/it/torino/stores/pizzeria-kebab-svizzera-tor",
+      "locationPrecision": "poi",
+      "aliases": [
+        "Pizzeria Kebab Svizzera",
+        "Svizzera"
+      ],
+      "sources": [
+        "https://glovoapp.com/it/it/torino/stores/pizzeria-kebab-svizzera-tor",
+        "https://www.openstreetmap.org/node/13146885548"
+      ]
+    },
+    {
+      "id": "osm-node-1466778767",
+      "name": "Ramses",
+      "city": "Torino",
+      "address": "Via Bernardino Galliari",
+      "location": {
+        "lat": 45.059505,
+        "lng": 7.6831228
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/1466778767",
+      "locationPrecision": "poi",
+      "aliases": [
+        "Ciccio",
+        "Hanif",
+        "Ramses"
+      ],
+      "sources": [
+        "https://www.openstreetmap.org/node/1466778758",
+        "https://www.openstreetmap.org/node/1466778756",
+        "https://www.openstreetmap.org/node/1466778767"
+      ]
     },
     {
       "id": "re-kebab-vittorio",
       "name": "Re Kebab",
+      "city": "Torino",
       "address": "Corso Vittorio Emanuele II 129 bis, Torino",
       "location": {
-        "lat": 45.0695091,
-        "lng": 7.6591794
+        "lat": 45.0694492,
+        "lng": 7.6592234
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4734768694"
+      "sourceUrl": "https://glovoapp.com/it/it/torino/stores/re-kebab-tor",
+      "locationPrecision": "poi",
+      "aliases": [
+        "Re Kebab"
+      ],
+      "sources": [
+        "https://glovoapp.com/it/it/torino/stores/re-kebab-tor",
+        "https://www.openstreetmap.org/node/6654632094"
+      ]
     },
     {
-      "id": "royal-nole",
-      "name": "Royal Pizzeria Grill Kebab",
-      "address": "Via Nole 75, Torino",
+      "id": "osm-node-4968863922",
+      "name": "Risto pizza Kebab EgyOne",
+      "city": "Torino",
+      "address": "Corso Siracusa 120",
       "location": {
-        "lat": 45.0913984,
-        "lng": 7.6551645
+        "lat": 45.0438679,
+        "lng": 7.6345008
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4733867939"
+      "openingHours": "Mo-Su 11:00-03:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/4968863922",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-1913734830",
+      "name": "Romo",
+      "city": "Torino",
+      "address": "Via San Marino",
+      "location": {
+        "lat": 45.0396782,
+        "lng": 7.6399384
+      },
+      "openingHours": "Sa-Mo 00:00-04:00,11:00-24:00; Tu-Fr 00:00-03:00,11:00-24:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/1913734830",
+      "locationPrecision": "poi"
     },
     {
       "id": "san-giorgio-carle",
       "name": "San Giorgio - Pizza & Kebab",
+      "city": "Torino",
       "address": "Via Fratelli Carlé 45/C, Torino",
       "location": {
-        "lat": 45.0539872,
-        "lng": 7.6581894
+        "lat": 45.0539742,
+        "lng": 7.6581653
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4735665244"
+      "openingHours": "Tu-Sa 11:30-15:00, 18:30-24:00",
+      "sourceUrl": "https://www.justeat.it/restaurants-pizzeriasangiorgio5/menu",
+      "locationPrecision": "poi",
+      "aliases": [
+        "San Giorgio - Pizza & Kebab",
+        "San Giorgio"
+      ],
+      "sources": [
+        "https://www.justeat.it/restaurants-pizzeriasangiorgio5/menu",
+        "https://www.openstreetmap.org/node/1627707021"
+      ]
     },
     {
-      "id": "titanic-regina",
-      "name": "Titanic Pizza Kebap",
-      "address": "Corso Regina Margherita 243, Torino",
+      "id": "osm-node-13339910252",
+      "name": "Shivam Indian Spicy",
+      "city": "Torino",
+      "address": "Via San Domenico",
+      "location": {
+        "lat": 45.0747869,
+        "lng": 7.6802582
+      },
+      "openingHours": "Mo-Th 11:00-12:00; Fr-Su 11:00-13:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/13339910252",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-7042172941",
+      "name": "Sindbad",
+      "city": "Torino",
+      "address": "Via Milano 10",
+      "location": {
+        "lat": 45.0740498,
+        "lng": 7.681945
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/7042172941",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4734924354",
+      "name": "Sofia pizzeria kebab",
+      "city": "Torino",
+      "address": "Via Barletta 51c",
+      "location": {
+        "lat": 45.0475907,
+        "lng": 7.6435488
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/4734924354",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-3946017786",
+      "name": "Star Pizza Kebap",
+      "city": "Torino",
+      "address": "Piazza Rivoli 14c",
+      "location": {
+        "lat": 45.0761263,
+        "lng": 7.6426207
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/3946017786",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4732670504",
+      "name": "Sultan Kebap",
+      "city": "Torino",
+      "address": "Corso Novara 29a",
+      "location": {
+        "lat": 45.0865622,
+        "lng": 7.6937997
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/4732670504",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-3150782717",
+      "name": "Superkebabbaro",
+      "city": "Torino",
+      "address": "Via Pordenone",
+      "location": {
+        "lat": 45.0404579,
+        "lng": 7.6377119
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/3150782717",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4734144031",
+      "name": "TITANIC — Pizza Kebap",
+      "address": "Corso Regina Margherita 243",
       "location": {
         "lat": 45.0849068,
         "lng": 7.6581465
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4734144031"
+      "locationPrecision": "poi",
+      "locationSource": "https://www.openstreetmap.org/node/4734144031",
+      "city": "Torino",
+      "sourceUrl": "https://www.openstreetmap.org/node/4734144031",
+      "aliases": [
+        "Titanic Pizza Kebap",
+        "TITANIC — Pizza Kebap"
+      ],
+      "sources": [
+        "https://glovoapp.com/en/it/torino/stores/titanic-pizza-kebap-tor",
+        "https://www.openstreetmap.org/node/4734144031"
+      ]
+    },
+    {
+      "id": "osm-node-8544393314",
+      "name": "Torino steakhouse",
+      "city": "Torino",
+      "address": "Corso Sebastopoli",
+      "location": {
+        "lat": 45.0438688,
+        "lng": 7.6483321
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/8544393314",
+      "locationPrecision": "poi"
     },
     {
       "id": "turkish-anatolia-2-vanchiglia",
       "name": "Turkish Anatolia 2",
+      "city": "Torino",
       "address": "Via Vanchiglia 40, Torino",
       "location": {
-        "lat": 45.0700189,
-        "lng": 7.7013796
+        "lat": 45.0700065,
+        "lng": 7.7013655
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4735866707"
+      "openingHours": "Mo-Su 11:00-04:00",
+      "sourceUrl": "https://deliveroo.it/it/menu/torino/torino-centro/turkish-anatolia-2-vanchiglia",
+      "locationPrecision": "poi",
+      "aliases": [
+        "Turkish Anatolia 2"
+      ],
+      "sources": [
+        "https://deliveroo.it/it/menu/torino/torino-centro/turkish-anatolia-2-vanchiglia",
+        "https://www.openstreetmap.org/node/4735866706"
+      ]
+    },
+    {
+      "id": "osm-node-13785075023",
+      "name": "Turkish Istanbul",
+      "city": "Torino",
+      "address": "Corso Monte Grappa",
+      "location": {
+        "lat": 45.0820373,
+        "lng": 7.638322
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/13785075023",
+      "locationPrecision": "poi"
     },
     {
       "id": "turkish-istanbul-matteotti",
@@ -520,7 +3080,41 @@
         "lng": 7.6701481
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4736115684"
+      "locationSource": "https://www.openstreetmap.org/node/4736115684",
+      "city": "Torino",
+      "sourceUrl": "https://turkish-istanbul-kebap.it/"
+    },
+    {
+      "id": "osm-node-11940090844",
+      "name": "Turkish Kebap",
+      "city": "Torino",
+      "address": "Via Claudio Luigi Berthollet",
+      "location": {
+        "lat": 45.0598856,
+        "lng": 7.6785976
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/11940090844",
+      "locationPrecision": "poi",
+      "aliases": [
+        "BMY",
+        "Turkish Kebap"
+      ],
+      "sources": [
+        "https://www.openstreetmap.org/node/1467593762",
+        "https://www.openstreetmap.org/node/11940090844"
+      ]
+    },
+    {
+      "id": "osm-node-4023618533",
+      "name": "Turkish Pizza Kebab",
+      "city": "Torino",
+      "address": "Via Nicola Fabrizi 114",
+      "location": {
+        "lat": 45.0812894,
+        "lng": 7.6421596
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/4023618533",
+      "locationPrecision": "poi"
     },
     {
       "id": "turkish-fabrizi-114b",
@@ -531,18 +3125,43 @@
         "lng": 7.6421362
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4734135467"
+      "locationSource": "https://www.openstreetmap.org/node/4734135467",
+      "city": "Torino",
+      "sourceUrl": "https://www.justeat.it/restaurants-turkish-pizza-kebap-torino/menu"
     },
     {
       "id": "turkish-urfa-gorizia",
       "name": "Turkish Urfa",
+      "city": "Torino",
       "address": "Via Gorizia 56/B, Torino",
       "location": {
         "lat": 45.0501105,
         "lng": 7.6411352
       },
-      "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/4734917536"
+      "openingHours": "Mo-Su 11:30-23:00",
+      "website": "https://www.facebook.com/Turkish-URFA-PIZZA-KEBAP-295561263958522/",
+      "sourceUrl": "https://www.sluurpy.it/torino/ristorante/1443/turkish-urfa",
+      "locationPrecision": "poi",
+      "aliases": [
+        "Turkish Urfa"
+      ],
+      "sources": [
+        "https://www.sluurpy.it/torino/ristorante/1443/turkish-urfa",
+        "https://www.openstreetmap.org/node/4734917536"
+      ]
+    },
+    {
+      "id": "osm-node-9885797137",
+      "name": "TURKISH URFA'",
+      "city": "Torino",
+      "address": "Via Saccarelli 14b",
+      "location": {
+        "lat": 45.0797125,
+        "lng": 7.6661374
+      },
+      "openingHours": "Mo-Su 11:00-23:45",
+      "sourceUrl": "https://www.openstreetmap.org/node/9885797137",
+      "locationPrecision": "poi"
     },
     {
       "id": "zoraiz-regina",
@@ -553,9 +3172,136 @@
         "lng": 7.7025737
       },
       "locationPrecision": "house",
-      "locationSource": "https://www.openstreetmap.org/node/2923533695"
+      "locationSource": "https://www.openstreetmap.org/node/2923533695",
+      "city": "Torino",
+      "sourceUrl": "https://zoraiz-sport-torino.it/"
+    },
+    {
+      "id": "osm-node-7023844192",
+      "name": "Kebab Mizo",
+      "city": "Torre Pellice",
+      "address": "Corso Antonio Gramsci",
+      "location": {
+        "lat": 44.820469,
+        "lng": 7.2261237
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/7023844192",
+      "locationPrecision": "poi",
+      "aliases": [
+        "Locale kebab · nome da verificare",
+        "Kebab Mizo"
+      ],
+      "sources": [
+        "https://www.openstreetmap.org/node/7023844191",
+        "https://www.openstreetmap.org/node/7023844192"
+      ]
+    },
+    {
+      "id": "osm-node-4349824524",
+      "name": "Pari & Dispari",
+      "city": "Trana",
+      "address": "Via Sangano 36",
+      "location": {
+        "lat": 45.0329295,
+        "lng": 7.4346589
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/4349824524",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-7792685056",
+      "name": "Baku",
+      "city": "Valperga",
+      "address": "Goffredo Villa 21",
+      "location": {
+        "lat": 45.3717244,
+        "lng": 7.6579369
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/7792685056",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "web-marim-venaria",
+      "name": "Marim Pizza Kebab",
+      "city": "Venaria Reale",
+      "address": "Via Canale Aldo 8b",
+      "sourceUrl": "https://www.justeat.it/restaurants-marim-pizza-kebab-venaria-reale-10078/menu",
+      "location": {
+        "lat": 45.1287896,
+        "lng": 7.6387349
+      },
+      "locationPrecision": "street",
+      "locationSource": "https://www.openstreetmap.org/way/1530319798"
+    },
+    {
+      "id": "web-mido-venaria",
+      "name": "Pizzeria Kebab Mido",
+      "city": "Venaria Reale",
+      "address": "Via G. Amati 127",
+      "sourceUrl": "https://www.justeat.it/restaurants-pizzeria-kebab-mido-venaria-reale/menu"
+    },
+    {
+      "id": "osm-node-13431516380",
+      "name": "Pizzeria Kebab Sharm",
+      "city": "Verolengo",
+      "address": "Corso Delio Verna",
+      "location": {
+        "lat": 45.1897415,
+        "lng": 7.9647127
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/13431516380",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-4878253075",
+      "name": "maraches pizza kebab",
+      "city": "Vinovo",
+      "address": "Via Primo Mazzolari",
+      "location": {
+        "lat": 44.9467919,
+        "lng": 7.6320963
+      },
+      "openingHours": "Mo-Su 00:00-24:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/4878253075",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-13250476852",
+      "name": "Locale kebab · nome da verificare",
+      "city": "Volpiano",
+      "address": "Via San Guglielmo",
+      "location": {
+        "lat": 45.2021159,
+        "lng": 7.7752425
+      },
+      "sourceUrl": "https://www.openstreetmap.org/node/13250476852",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-13721136233",
+      "name": "Nuova Sharm",
+      "city": "Volpiano",
+      "address": "Corso Regina Margherita 20",
+      "location": {
+        "lat": 45.1993387,
+        "lng": 7.7746199
+      },
+      "openingHours": "Mo-Su 11:00-23:00",
+      "sourceUrl": "https://www.openstreetmap.org/node/13721136233",
+      "locationPrecision": "poi"
+    },
+    {
+      "id": "osm-node-13721111260",
+      "name": "Pizzeria Nuova Sharm Volpiano",
+      "city": "Volpiano",
+      "address": "Via Umberto Primo 3",
+      "location": {
+        "lat": 45.2018941,
+        "lng": 7.7763829
+      },
+      "openingHours": "Tu-Su 11:00-00:00 Mo 24h",
+      "sourceUrl": "https://www.openstreetmap.org/node/13721111260",
+      "locationPrecision": "poi"
     }
-  ],
-  "coordinateSource": "OpenStreetMap / Nominatim",
-  "coordinatesCheckedAt": "2026-12-03"
+  ]
 }
