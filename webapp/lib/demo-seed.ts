@@ -2,7 +2,7 @@ import type { Settings } from './catalog';
 import { defaultSettings } from './catalog';
 import type { Order, OrderLine } from './domain';
 import type { FriesPackaging } from './menu-editing';
-import demoMenuEnablement from '../data/demo-menu-enablement.json';
+import demoMenuEnablement from '../data/demo-menu-enablement.json' with { type: 'json' };
 
 /** Linee tipiche viste nella demo locale Istanbul Kebab. */
 function line(partial: Partial<OrderLine> & Pick<OrderLine, 'productId' | 'name' | 'unitPriceCents' | 'choices'>): OrderLine {
@@ -25,7 +25,7 @@ function line(partial: Partial<OrderLine> & Pick<OrderLine, 'productId' | 'name'
  * Derivati dagli ordini reali del D1 locale (Kebap, Falafel, menù pizza, pizza kebap),
  * con nomi cliente presentabili e stati misti così la board cucina non parte vuota.
  */
-export function buildDemoSeedOrders(now = Date.now()): Order[] {
+export function buildDemoSeedOrders(now = Date.now(), workspaceId = ''): Order[] {
   const iso = (offsetMs: number) => new Date(now + offsetMs).toISOString();
   const minute = 60_000;
 
@@ -250,7 +250,7 @@ export function buildDemoSeedOrders(now = Date.now()): Order[] {
         }),
       ],
     },
-  ];
+  ].map(order => ({ ...order, id: workspaceId ? `${order.id}:${workspaceId}` : order.id })) as Order[];
 }
 
 export function isDemoSeedOrderId(id: string) {

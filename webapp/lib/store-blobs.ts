@@ -107,7 +107,7 @@ export async function listOrders(ownerId: string): Promise<Order[]> {
   let rows = await readOrders(ownerId);
   if (rows.length === 0) {
     const { buildDemoSeedOrders } = await import('./demo-seed');
-    rows = buildDemoSeedOrders().map((order) => ({
+    rows = buildDemoSeedOrders(Date.now(), ownerId).map((order) => ({
       id: order.id,
       idempotencyKey: `seed-${order.id}`,
       requestHash: `seed-${order.id}`,

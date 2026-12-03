@@ -17,7 +17,9 @@
     "test": "node --experimental-strip-types --test tests/business.test.mts tests/customer-menu.test.mts tests/domain.test.mts tests/drink-availability.test.mts tests/kebab-combinations.test.mts tests/kebab-preview.test.mts tests/kitchen.test.mts tests/meal-builder.test.mts tests/menu-search.test.mts tests/pickup-slots.test.mts tests/product-meal.test.mts tests/product-preview.test.mts tests/referrals.test.mts tests/stripe-connect.test.mts",
     "test:payments": "node --experimental-strip-types --import ./tests/register-resolver.mjs --test tests/payment-integrations.test.mts",
     "platform:db:check": "node scripts/install-platform-db.mjs",
-    "platform:db:install": "node scripts/install-platform-db.mjs --apply"
+    "platform:db:install": "node scripts/install-platform-db.mjs --apply",
+    "test:demo": "node --experimental-strip-types --import ./tests/register-resolver.mjs --test tests/demo-collaboration.test.mts",
+    "test:demo:api": "node scripts/test-demo-api.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
@@ -47,7 +49,9 @@
     "tailwind-merge": "3.6.0",
     "vaul": "^1.1.2",
     "zod": "^3.25.76",
-    "postgres": "4.2.0"
+    "postgres": "4.2.0",
+    "qrcode-svg": "1.1.0",
+    "leaflet": "1.9.4"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.37.1",
@@ -70,7 +74,9 @@
     "typescript": "5.9.3",
     "vinext": "1.0.0-beta.5",
     "vite": "8.0.13",
-    "wrangler": "4.92.0"
+    "wrangler": "4.92.0",
+    "@types/leaflet": "1.9.23",
+    "@types/geojson": "7946.0.16"
   },
   "type": "module",
   "overrides": {

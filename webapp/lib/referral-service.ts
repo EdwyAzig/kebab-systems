@@ -5,13 +5,16 @@ import { readRecord, writeRecord } from './platform-store';
 import { demoIdentity, mutateVenue, venueState } from './customer-service';
 import { assertReferralAvailable, commercialPlans, directoryEntry, merchantRequest, normalizeBusiness, referralBusiness, sameBusinessLocation } from './referral-domain';
 import type { Referral, ReferralStage } from './referral-domain';
+import { workspaceScope } from './workspace-scope';
+import type { CollaborationVisit } from './collaboration-domain';
 
-export type StoredReferral = Referral & { ownerId: string; terms: { rewardCents: number; paidMonths: number; expiryDays: number } };
+export type ReferralPresentation = { ownerId: string; customerId: string; inviteToken: string };
+export type StoredReferral = Referral & { ownerId: string; terms: { rewardCents: number; paidMonths: number; expiryDays: number }; presentations?: ReferralPresentation[]; activation?: { merchantOwnerId: string; ownerId: string; customerId: string } };
 type Lead = ReturnType<typeof merchantRequest> & { id: string; createdAt: string; referralId?: string };
-type Program = { referrals: StoredReferral[]; leads: Lead[] };
+export type Program = { referrals: StoredReferral[]; leads: Lead[]; visits?: CollaborationVisit[] };
 export function programContext(user: ChatGPTUser | null) {
-  const demo = Boolean(user && demoIdentity(user));
-  const scope = demo ? `demo:${user!.userId}` : process.env.PLATFORM_SCOPE_ID?.trim() || 'platform-v1';
+  const demo = Boolean(user && workspaceScope()?.mode === 'demo');
+  const scope = demo ? `demo:${workspaceScope()?.ownerId ?? user!.userId}` : process.env.PLATFORM_SCOPE_ID?.trim() || 'platform-v1';
   return { scope, demo };
 }
 export async function readProgram(scope: string): Promise<Program> {
@@ -27,17 +30,25 @@ export async function mutateProgram<T>(scope: string, mutation: (program: Progra
   }
   throw new BusinessError('Richiesta in conflitto. Riprova.', 409);
 }
-function customerReferral(referral: StoredReferral): Referral {
-  return { id: referral.id, customerId: referral.customerId, restaurantName: referral.restaurantName, createdAt: referral.createdAt, status: referral.status, paidMonths: referral.paidMonths, city: referral.city, address: referral.address, businessKey: referral.businessKey, stage: referral.stage, inviteToken: referral.inviteToken, updatedAt: referral.updatedAt, retryAfter: referral.retryAfter, reason: referral.reason, reviewedAt: referral.reviewedAt, rewardId: referral.rewardId, terms: referral.terms };
+export function referralPresentations(referral: StoredReferral): ReferralPresentation[] {
+  return referral.presentations ?? (referral.inviteToken ? [{ownerId:referral.ownerId,customerId:referral.customerId,inviteToken:referral.inviteToken}] : []);
+}
+export function programInvitation(program: Program, token: unknown) {
+  if(typeof token!=='string'||!/^[a-f\d]{64}$/.test(token))return undefined;
+  for(const referral of program.referrals){const presentation=referralPresentations(referral).find(item=>item.inviteToken===token);if(presentation)return {referral,presentation};}
+  return undefined;
+}
+export function customerReferral(referral: StoredReferral, presentation?: ReferralPresentation): Referral {
+  return { id: referral.id, customerId: presentation?.customerId ?? referral.customerId, restaurantName: referral.restaurantName, createdAt: referral.createdAt, status: referral.status, paidMonths: referral.paidMonths, city: referral.city, address: referral.address, businessKey: referral.businessKey, stage: referral.stage, inviteToken: presentation?.inviteToken ?? referral.inviteToken, updatedAt: referral.updatedAt, retryAfter: referral.retryAfter, reason: referral.reason, reviewedAt: referral.reviewedAt, rewardId: referral.rewardId, terms: referral.terms, location: referral.location, attribution: referral.activation ? referral.activation.customerId === (presentation?.customerId ?? referral.customerId) ? 'yours' : 'other' : 'open' };
 }
 export async function programSummary(user: ChatGPTUser, customerId?: string, manage = false, ownerId = user.userId) {
   const { scope } = programContext(user);
   const program = await readProgram(scope);
   const canReview = demoIdentity(user) || process.env.PLATFORM_ADMIN_USER_ID === user.userId;
   return {
-    referrals: program.referrals.filter(r => r.customerId === customerId && r.ownerId === ownerId).map(customerReferral),
+    referrals: program.referrals.flatMap(r => { const own=referralPresentations(r).find(item=>item.customerId===customerId&&item.ownerId===ownerId);return own ? [customerReferral(r,own)] : r.customerId===customerId&&r.ownerId===ownerId ? [customerReferral(r)] : []; }),
     directory: [...program.leads.filter(l => !l.referralId).map(l => ({ id: l.id, restaurantName: l.restaurantName, city: l.city, address: l.address, status: 'pending' as const, stage: 'interested' as const })), ...[...new Map(program.referrals.map(r => [r.businessKey ?? r.id, r])).values()].map(directoryEntry)].slice(-200),
-    ...(manage && canReview ? { reviewReferrals: program.referrals.filter(r => r.ownerId === user.userId).map(customerReferral), merchantRequests: program.leads.map(({ id, restaurantName, city, planId, createdAt, referralId }) => ({ id, restaurantName, city, planId, createdAt, referralId })) } : {}),
+    ...(manage && canReview ? { reviewReferrals: program.referrals.filter(r => r.ownerId === user.userId).map(r=>customerReferral(r)), merchantRequests: program.leads.map(({ id, restaurantName, city, planId, createdAt, referralId }) => ({ id, restaurantName, city, planId, createdAt, referralId })) } : {}),
   };
 }
 export async function submitReferral(user: ChatGPTUser, customerId: string, settings: Settings, body: Record<string, unknown>, ownerId = user.userId) {
@@ -61,7 +72,7 @@ export async function commercialInfo(user: ChatGPTUser | null, token: string | n
   let invitation;
   if (token) {
     if (!/^[a-f\d]{64}$/.test(token)) throw new BusinessError('Invito non valido.', 404);
-    const referral = (await readProgram(context.scope)).referrals.find(r => r.inviteToken === token);
+    const referral = programInvitation(await readProgram(context.scope),token)?.referral;
     if (!referral || referral.status === 'rejected') throw new BusinessError('Questo invito non è disponibile. Puoi richiedere informazioni senza invito.', 404);
     invitation = { restaurantName: referral.restaurantName, city: referral.city, address: referral.address, alreadySubmitted: referral.stage !== 'received' || referral.status !== 'pending' };
   }
@@ -74,15 +85,15 @@ export async function submitMerchant(user: ChatGPTUser | null, body: Record<stri
   return mutateProgram(scope, program => {
     const previous = program.leads.find(l => l.requestId === clean.requestId);
     if (previous) {
-      if (previous.businessKey !== clean.businessKey || previous.email !== clean.email || previous.planId !== clean.planId || previous.referralId !== program.referrals.find(r => r.inviteToken === body.inviteToken)?.id) throw new BusinessError('La richiesta è cambiata. Ricarica la pagina prima di inviarla.', 409);
+      if (previous.businessKey !== clean.businessKey || previous.email !== clean.email || previous.planId !== clean.planId || previous.referralId !== programInvitation(program,body.inviteToken)?.referral.id) throw new BusinessError('La richiesta è cambiata. Ricarica la pagina prima di inviarla.', 409);
       return { ok: true, mode: demo ? 'demo' : 'live', requestId: previous.id };
     }
     if (program.leads.some(l => sameBusinessLocation(l.businessKey, clean.businessKey))) throw new BusinessError('Abbiamo già una richiesta per questa sede. Non occorre inviarla di nuovo.', 409);
     if (program.leads.length >= 500) throw new BusinessError('Le richieste sono temporaneamente sospese.', 429);
     let referral: StoredReferral | undefined;
     if (body.inviteToken) {
-      referral = program.referrals.find(r => r.inviteToken === body.inviteToken);
-      if (!referral || referral.status !== 'pending' || referral.stage !== 'received' || referral.businessKey !== clean.businessKey) throw new BusinessError('L’invito non corrisponde a questa sede o è già stato utilizzato.', 409);
+      referral = programInvitation(program,body.inviteToken)?.referral;
+      if (!referral || referral.status !== 'pending' || referral.stage !== 'received' || !sameBusinessLocation(referral.businessKey,clean.businessKey)) throw new BusinessError('L’invito non corrisponde a questa sede o è già stato utilizzato.', 409);
     } else if (program.referrals.some(r => sameBusinessLocation(r.businessKey, clean.businessKey) && r.status !== 'rejected')) {
       throw new BusinessError('Questa sede ha un invito attivo: apri il collegamento ricevuto per mantenere l’attribuzione.', 409);
     }

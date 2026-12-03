@@ -1,3 +1,8 @@
+let demoWorkspaceId = '';
+export function setDemoWorkspaceId(value: string) { demoWorkspaceId = value; }
+export function demoRequestHeaders(): Record<string, string> {
+  return typeof window !== 'undefined' && /^\/demo(?:\/|$)/.test(window.location.pathname) && demoWorkspaceId ? { 'X-Demo-Workspace': demoWorkspaceId } : {};
+}
 export function apiUrl(resource: string, query: Record<string, string> = {}) {
   const path = typeof window === 'undefined' ? '' : window.location.pathname;
   const match = path.match(/^\/locale\/([a-z0-9-]+)(?:\/|$)/);

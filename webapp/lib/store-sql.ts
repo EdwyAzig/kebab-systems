@@ -38,7 +38,7 @@ export async function listOrders(ownerId: string): Promise<Order[]> {
   let rows = await db.select().from(demoOrders).where(eq(demoOrders.ownerId, ownerId)).orderBy(desc(demoOrders.createdAt)).limit(100);
   if (rows.length === 0 && !liveWorkspace()) {
     const { buildDemoSeedOrders } = await import('./demo-seed');
-    for (const order of buildDemoSeedOrders()) {
+    for (const order of buildDemoSeedOrders(Date.now(), ownerId)) {
       await db.insert(demoOrders).values({
         id: order.id,
         ownerId,

@@ -43,7 +43,7 @@ export function defaultBusinessSettings(): BusinessSettings {
     },
     promotions: [], accounts: { enabled: true },
     loyalty: { enabled: false, name: 'Punti fedeltà', centsPerPoint: 100, rewardPoints: 100, rewardCents: 500, expiryDays: 365 },
-    referrals: { enabled: true, rewardCents: 1500, paidMonths: 2, expiryDays: 90 },
+    referrals: { enabled: true, rewardCents: 1500, paidMonths: 1, expiryDays: 90 },
     packing: { enabled: false, checkAccessories: true },
     kitchen: { batchPreparationEnabled: false },
   };

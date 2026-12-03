@@ -1,5 +1,11 @@
 # Decisioni e punti aperti
 
+## D39 — Migrazioni Supabase applicate (3 dicembre 2026)
+
+Eseguiti `supabase_0001_init.sql` e `supabase_0002_atomic_orders.sql` sul progetto Kebab-Systems configurato nel server, in una sola transazione. La connessione diretta richiede IPv6 non disponibile in questo ambiente; l'installazione usa il pooler di sessione IPv4 con certificato CA Supabase e verifica TLS completa. Il progetto diverso visibile nel connettore non viene modificato.
+
+Le tre tabelle mantengono RLS e accesso diretto riservato alla service role. La funzione ordini usa `security invoker`, percorso di ricerca vuoto e permesso di esecuzione limitato al server. Dieci verifiche su Postgres hanno superato idempotenza, capacità, numerazione, stato corrente e isolamento dei conteggi tra due locali sintetici; tutti i dati di prova sono stati annullati con rollback. API delle tre tabelle operative e chiamata RPC pubblica rifiutata. Restano aperti accessi staff, isolamento applicativo su due locali/dispositivi e collaudo dei pagamenti: l'installazione non completa da sola le attività del pilota. Evidenze nel [registro della piattaforma](30-piattaforma-pagamenti-accessi.md).
+
 ## D38 — Spazi distinti, icone e collegamenti configurabili (2 dicembre 2026)
 
 Prevale l’ultima richiesta dell’utente: Controlli operativi e Banco rapido non vengono sviluppati e le pagine DA FARE escono dalla navigazione. QR e consegne restano rinviati. Profilo e sottosezioni della gestione usano icone grandi e nomi brevi sul telefono, con approfondimenti espandibili. Demo (`/demo`), gestione con accesso (`/gestione`), sito pubblico del locale (`/locale/[slug]`) e presentazione commerciale sono distinti; il motore rimane comune.
@@ -8,7 +14,7 @@ D35 è superata per marchio e spendibilità: non si adotta il nome commerciale s
 
 Le sessioni reali usano Supabase Auth verificato dal server, cookie opaco HttpOnly e credenziali cifrate. I dati pubblici escludono elenco dei codici promozionali e identificatori Connect. Il canone del servizio resta separato dal cibo; il premio referral legge fatture e acquisizioni canoniche, distingue test/produzione, deduplica periodi e gestisce revoche. Condizioni di vendita e IVA sono da configurare prima di rendere disponibile il checkout commerciale.
 
-La migrazione Postgres atomica è predisposta ma non applicata: la connessione disponibile non è risolvibile. Mancano ancora account e collaudo con i fornitori, permessi staff distinti e gli altri casi del pilota. Le relative attività restano aperte. Implementazione, fonti, installazione unica e limiti: [registro della piattaforma](30-piattaforma-pagamenti-accessi.md).
+La migrazione Postgres atomica è stata successivamente applicata e verificata in D39. Mancano ancora account e collaudo con i fornitori, permessi staff distinti e gli altri casi del pilota. Le relative attività restano aperte. Implementazione, fonti, installazione unica e limiti: [registro della piattaforma](30-piattaforma-pagamenti-accessi.md).
 
 ## D37 - Persistenza centrale Supabase (2 dicembre 2026)
 

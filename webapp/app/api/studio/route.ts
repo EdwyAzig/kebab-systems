@@ -18,7 +18,7 @@ export async function GET(): Promise<Response> {
     const settings = await loadSettings(workspaceOwner(user.userId)); const allOrders = await listOrders(workspaceOwner(user.userId));
     const customer = workspaceScope()?.mode === 'live' && workspaceScope()?.role !== 'owner';
     const id = customer ? await identityId(user) : '';
-    return response({ settings: customer ? publicSettings(settings) : settings, orders: customer ? allOrders.filter(order => order.accessCustomerId === id || order.customerId === id) : allOrders, slotOccupancy: allOrders.map(order => ({ status: order.status, pickup: order.pickup })) });
+    return response({ settings: customer ? publicSettings(settings) : settings, orders: customer ? allOrders.filter(order => order.accessCustomerId === id || order.customerId === id) : allOrders, slotOccupancy: allOrders.map(order => ({ status: order.status, pickup: order.pickup })), ...(workspaceScope()?.mode === 'demo' ? { demoWorkspaceId: workspaceScope()!.ownerId } : {}) });
   } catch (e) { console.error('Studio read failed', e instanceof Error ? e.message : 'unknown'); return response({ error: 'Caricamento non riuscito. Riprova tra poco.' }, 503); }
 }
 export async function POST(request: Request): Promise<Response> {

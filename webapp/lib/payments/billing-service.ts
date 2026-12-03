@@ -10,6 +10,7 @@ import { loadSettings } from '../store';
 import { ownedVenue } from '../venue-registry';
 import { qualifyingMonths, type BillingMonth } from '../billing-domain';
 import { providerConfig, requirePlatformAdmin } from './provider-config';
+import { reserveReferralAttribution } from '../collaboration';
 
 type BillingConfig = { mode: 'test' | 'live'; termsUrl: string; taxBehavior: 'inclusive' | 'exclusive'; webhookSecret: string; prices: Record<string, { monthly: string; setup: string }> };
 type SubscriptionLink = { attemptId: string; ownerId: string; planId: string; referralId?: string; sessionId: string; customerId?: string; subscriptionId?: string; mode: 'test' | 'live'; createdAt: string; termsUrl: string; invoices: (BillingMonth & { chargeId: string })[] };
@@ -46,12 +47,7 @@ export async function subscribe(user: ChatGPTUser, body: Record<string, unknown>
   const location = referralBusiness({ restaurantName: settings.name, city: identity.city, address: identity.address });
   let referralId: string | undefined;
   if (body.inviteToken) {
-    const referral = (await readProgram(programContext(null).scope)).referrals.find(r => r.inviteToken === body.inviteToken);
-    if (!referral || referral.status !== 'pending' || !sameBusinessLocation(referral.businessKey, location.businessKey) || referral.ownerId === venue.ownerId || referral.customerId === await identityId(user)) throw new BusinessError('L’invito non è attribuibile a questo locale.', 409);
-    referralId = referral.id;
-    const claim = await readRecord<{ ownerId: string }>('referral-subscription', referralId, 'platform-payments');
-    if (claim && claim.value.ownerId !== venue.ownerId) throw new BusinessError('L’invito è già associato a un’attivazione.', 409);
-    if (!claim) await writeRecord('referral-subscription', referralId, 'platform-payments', { ownerId: venue.ownerId });
+    referralId = await reserveReferralAttribution(body.inviteToken,venue.ownerId,await identityId(user),location.city,location.address);
   }
   const reservation: SubscriptionLink = { attemptId: old?.value.sessionId ? crypto.randomUUID() : old?.value.attemptId ?? crypto.randomUUID(), ownerId: venue.ownerId, planId: String(body.planId), referralId, sessionId: '', mode: config.mode, createdAt: new Date().toISOString(), termsUrl: config.termsUrl, invoices: [] };
   if (old && !old.value.sessionId && Date.now() - Date.parse(old.value.createdAt) < 30000) throw new BusinessError('Attivazione in corso. Riprova tra pochi secondi.', 409);

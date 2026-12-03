@@ -8,6 +8,8 @@ export type Referral = {
   inviteToken?: string; updatedAt?: string; retryAfter?: string; reason?: string;
   reviewedAt?: string; rewardId?: string; evidence?: string;
   billingRevision?: number;
+  location?: { lat: number; lng: number };
+  attribution?: 'open' | 'yours' | 'other';
   terms?: { rewardCents: number; paidMonths: number; expiryDays: number };
 };
 export const commercialPlans = [
@@ -29,7 +31,13 @@ export function referralBusiness(body: Record<string, unknown>) {
   const city = text(body.city, 'la città', 2, 80);
   const address = text(body.address, 'l’indirizzo completo di numero civico', 4, 150);
   if (!/\d/.test(address)) throw new BusinessError('Inserisci anche il numero civico del locale.');
-  return { restaurantName, city, address, businessKey: [restaurantName, city, address].map(normalizeBusiness).join('|') };
+  let location: { lat: number; lng: number } | undefined;
+  if (body.location !== undefined && body.location !== null) {
+    const point = body.location as Record<string, unknown>;
+    if (typeof point.lat !== 'number' || typeof point.lng !== 'number' || !Number.isFinite(point.lat) || !Number.isFinite(point.lng) || Math.abs(point.lat) > 90 || Math.abs(point.lng) > 180) throw new BusinessError('Posizione sulla mappa non valida.');
+    location = { lat: point.lat, lng: point.lng };
+  }
+  return { restaurantName, city, address, businessKey: [restaurantName, city, address].map(normalizeBusiness).join('|'), ...(location ? { location } : {}) };
 }
 export function assertReferralAvailable(referrals: Referral[], businessKey: string, customerId: string, now = new Date()) {
   if (referrals.filter(r => r.customerId === customerId && ['pending', 'qualified'].includes(r.status)).length >= 5) throw new BusinessError('Hai già cinque segnalazioni aperte. Attendi il loro esito.');
@@ -50,7 +58,7 @@ export function directoryLabel(referral: Pick<Referral, 'status' | 'stage'>) {
   return referralLabel(referral);
 }
 export function directoryEntry(referral: Referral) {
-  return { id: referral.id, restaurantName: referral.restaurantName, city: referral.city ?? '', address: referral.address ?? '', status: referral.status, stage: referral.stage, retryAfter: referral.retryAfter };
+  return { id: referral.id, restaurantName: referral.restaurantName, city: referral.city ?? '', address: referral.address ?? '', status: referral.status, stage: referral.stage, retryAfter: referral.retryAfter, ...(referral.location ? { location: referral.location } : {}) };
 }
 export function merchantRequest(body: Record<string, unknown>) {
   const business = referralBusiness(body);
