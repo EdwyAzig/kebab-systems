@@ -2,6 +2,8 @@
 
 Data: 30 novembre 2026. Decisione D29.
 
+Aggiornamento del 3 dicembre: l’indirizzo pubblico comunicato dall’utente è `https://rebites.netlify.app/demo`. Il sito Reflaxel lo configura in `VITE_REBITES_DEMO_URL` e lo apre a schermo intero da `/rebites/demo`, conservando gli inviti. La navigazione diretta mantiene la sessione `SameSite=Lax` anche nei browser che bloccano cookie incorporati tra siti diversi. La policy di framing ammette soltanto il sito stesso e le due origini HTTPS Reflaxel, senza rendere meno restrittivi i cookie.
+
 ## Cosa fa questa configurazione
 
 La demo può essere distribuita su Netlify come applicazione Next.js, separata dal percorso locale Vinext/Cloudflare Workers.
