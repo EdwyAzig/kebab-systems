@@ -1,3 +1,4 @@
+import { liveWorkspace } from './workspace-scope';
 import { eq, and, desc } from 'drizzle-orm';
 import { getDb } from '../db/d1';
 import { demoOrders, restaurantSettings } from '../db/schema';
@@ -14,6 +15,7 @@ import { BusinessError, businessSettings } from './business-settings';
 export async function loadSettings(ownerId: string): Promise<Settings> {
   const rows = await getDb().select().from(restaurantSettings).where(eq(restaurantSettings.ownerId, ownerId)).limit(1);
   if (!rows[0]) {
+    if (liveWorkspace()) throw new DomainError('Completa prima la configurazione del locale.', 409);
     const { buildDemoSeedSettings } = await import('./demo-seed');
     const seeded = buildDemoSeedSettings();
     await saveSettings(ownerId, seeded);
@@ -34,7 +36,7 @@ function hydrateOrder(row: { payload: string; status: string; version: number })
 export async function listOrders(ownerId: string): Promise<Order[]> {
   const db = getDb();
   let rows = await db.select().from(demoOrders).where(eq(demoOrders.ownerId, ownerId)).orderBy(desc(demoOrders.createdAt)).limit(100);
-  if (rows.length === 0) {
+  if (rows.length === 0 && !liveWorkspace()) {
     const { buildDemoSeedOrders } = await import('./demo-seed');
     for (const order of buildDemoSeedOrders()) {
       await db.insert(demoOrders).values({
@@ -140,6 +142,9 @@ export async function createOrder(ownerId: string, data: {
   channel?: 'web' | 'counter';
   customerNote?: string;
   customerId?: string;
+    accessCustomerId?: string;
+    paymentProvider?: Order['paymentProvider'];
+    paymentMode?: Order['paymentMode'];
   promotionCode?: string;
   rewardCode?: string;
 }): Promise<Order> {
@@ -160,7 +165,7 @@ export async function createOrder(ownerId: string, data: {
     pickup: data.pickup,
     expectedTotalCents: data.expectedTotalCents,
     channel: data.channel ?? 'web',
-    customerId: data.customerId ?? '', promotionCode: data.promotionCode ?? '', rewardCode: data.rewardCode ?? '',
+    customerId: data.customerId ?? '', accessCustomerId: data.accessCustomerId ?? '', paymentProvider: data.paymentProvider ?? '', paymentMode: data.paymentMode ?? '', promotionCode: data.promotionCode ?? '', rewardCode: data.rewardCode ?? '',
   })));
   const requestHash = [...new Uint8Array(hashBuffer)].map((b) => b.toString(16).padStart(2, '0')).join('');
   const findExisting = async () => (await getDb().select().from(demoOrders).where(and(eq(demoOrders.ownerId, ownerId), eq(demoOrders.idempotencyKey, data.key))).limit(1))[0];
@@ -182,6 +187,9 @@ export async function createOrder(ownerId: string, data: {
   const createdAt = new Date().toISOString();
   const pickupNumber = await nextPickupNumber(ownerId, createdAt);
   const order: Order = {
+    accessCustomerId: data.accessCustomerId,
+    paymentProvider: data.paymentProvider,
+    paymentMode: data.paymentMode,
     idempotencyKey: data.key,
     id: crypto.randomUUID(),
     code: `A${crypto.randomUUID().slice(0, 5).toUpperCase()}`,

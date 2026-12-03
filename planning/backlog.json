@@ -424,8 +424,8 @@
         "Due locali non leggono né modificano dati reciproci anche tramite richieste dirette",
         "Collegamento cliente privato limitato al singolo ordine"
       ],
-      "evidence": "",
-      "blocker": ""
+      "evidence": "Avvio D37: backend store-supabase + platform_records su Postgres; schema drizzle/supabase_0001_init.sql; wiring KEBAB_PERSISTENCE=supabase. Mancano service role in env, applicazione schema sul progetto, ruoli staff e collaudo isolamento due locali. D38 / docs/30-piattaforma-pagamenti-accessi.md: implementazioni predisposte e test con trasporto simulato; installazione database e collaudo account/dispositivi reali ancora da completare.",
+      "blocker": "Completare SQL su Supabase, SUPABASE_SERVICE_ROLE_KEY e verifiche accesso multi-locale/ruoli."
     },
     {
       "id": "DEV-009",
@@ -458,8 +458,8 @@
         "Importo, valuta e locale confrontati con ordine server",
         "Nessuna indicazione pagato dal solo ritorno del browser"
       ],
-      "evidence": "",
-      "blocker": ""
+      "evidence": "Scaffold avviato (D36): catalogo con loghi e ordine per convenienza; modulo Stripe Connect Accounts v2, API onboarding/checkout e webhook firmati; stripeConnect preservato lato server; helper testati. Collaudo end-to-end con chiavi di test e dipendenze DEV-008/DEV-009 ancora da completare — non segnare done. D38 / docs/30-piattaforma-pagamenti-accessi.md: implementazioni predisposte e test con trasporto simulato; installazione database e collaudo account/dispositivi reali ancora da completare.",
+      "blocker": "Serve collaudo con STRIPE_SECRET_KEY/STRIPE_WEBHOOK_SECRET di test e persistenza centrale (DEV-008)."
     },
     {
       "id": "PAY-002",
@@ -698,7 +698,7 @@
         "Accesso unico effettivo con sessioni sicure e ordini privati per cliente e locale",
         "Provider e domini configurati; verifiche su due locali e dispositivi distinti"
       ],
-      "evidence": "",
+      "evidence": "D38 / docs/30-piattaforma-pagamenti-accessi.md: implementazioni predisposte e test con trasporto simulato; installazione database e collaudo account/dispositivi reali ancora da completare.",
       "blocker": ""
     },
     {
@@ -714,7 +714,7 @@
         "Premio emesso una sola volta dopo abbonamento qualificato pagato",
         "Finanziamento piattaforma, validità e riscossione nei locali aderenti verificati"
       ],
-      "evidence": "",
+      "evidence": "D38 / docs/30-piattaforma-pagamenti-accessi.md: implementazioni predisposte e test con trasporto simulato; installazione database e collaudo account/dispositivi reali ancora da completare.",
       "blocker": ""
     },
     {
@@ -792,9 +792,9 @@
     },
     {
       "id": "DES-013",
-      "title": "Semplificare il profilo mobile con icone e testi brevi",
+      "title": "Semplificare profilo e gestione mobile con icone e testi brevi",
       "milestone": "M2",
-      "status": "doing",
+      "status": "done",
       "dependsOn": [
         "DES-012"
       ],
@@ -803,7 +803,25 @@
         "Meno testi ripetuti e azioni principali con simboli comprensibili",
         "Navigazione completa senza scorrimento orizzontale, tastiera e controlli tecnici appropriati"
       ],
-      "evidence": "",
+      "evidence": "docs/30-piattaforma-pagamenti-accessi.md; D38. 36 combinazioni del profilo, 20 delle impostazioni e 16 di Clienti senza overflow; sei del checkout e quattro della presentazione. Accesso riservato e quindici comande osservati. Rimossi Controlli operativi e Banco rapido. TypeScript e build verificati durante il lavoro; collaudo finale registrato in docs/30. TypeScript e build finali superati, 132 test; nessun errore console nel collaudo principale.",
+      "blocker": ""
+    },
+    {
+      "id": "BIZ-002",
+      "title": "Predisporre configurazione guidata, accessi e adattatori della piattaforma",
+      "milestone": "M2",
+      "status": "done",
+      "dependsOn": [
+        "BIZ-001",
+        "DES-012"
+      ],
+      "acceptance": [
+        "Demo, area locale con accesso e sito commerciale hanno percorsi distinti",
+        "Configurazione iniziale dei fornitori riservata e cifrata; il singolo locale non modifica file",
+        "Adattatori Stripe, Mollie e PayPal, verifica canonica e inviti coperti da test con trasporto simulato",
+        "Prerequisiti esterni e funzioni del pilota residue documentati senza dichiarare incassi attivi"
+      ],
+      "evidence": "docs/30-piattaforma-pagamenti-accessi.md; D38. 16 nuove prove con trasporto e archivio simulati e 116 precedenti superate; TypeScript e build finali riusciti; sette verifiche HTTP e scansione di 153 file della build senza valori segreti. Percorsi e interfaccia verificati nel browser. Nessun account business creato; installazione database, accessi staff e collaudo esterno rimangono nelle attività del pilota aperte.",
       "blocker": ""
     }
   ]

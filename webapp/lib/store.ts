@@ -1,4 +1,4 @@
-import { useBlobPersistence } from './runtime';
+import { useBlobPersistence, useSupabasePersistence } from './runtime';
 import type { Settings } from './catalog';
 import type { CartLine, Order, OrderStatus, PaymentStatus } from './domain';
 import { claimBenefits, releaseBenefits } from './order-benefits';
@@ -7,6 +7,7 @@ type StoreModule = typeof import('./store-blobs');
 
 async function backend(): Promise<StoreModule> {
   if (useBlobPersistence()) return import('./store-blobs');
+  if (useSupabasePersistence()) return import('./store-supabase') as unknown as Promise<StoreModule>;
   return import('./store-sql');
 }
 
@@ -33,6 +34,9 @@ export async function createOrder(
     channel?: 'web' | 'counter';
     customerNote?: string;
     customerId?: string;
+    accessCustomerId?: string;
+    paymentProvider?: Order['paymentProvider'];
+    paymentMode?: Order['paymentMode'];
     promotionCode?: string;
     rewardCode?: string;
   },

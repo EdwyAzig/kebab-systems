@@ -4,7 +4,7 @@ import { BusinessError, businessSettings } from './business-settings.ts';
 import { serviceDate } from './service-calendar.ts';
 
 export type OrderBenefits = { customerId?: string; promotionCode?: string; rewardCode?: string };
-export type Reward = { id: string; code: string; customerId: string; ownerId: string; name: string; valueCents: number; createdAt: string; expiresAt: string; source: 'loyalty' | 'referral'; pointsSpent: number; pointDebits?: { orderId: string; points: number }[]; usedByKey?: string };
+export type Reward = { id: string; code: string; customerId: string; ownerId: string; name: string; valueCents: number; createdAt: string; expiresAt: string; source: 'loyalty' | 'referral'; pointsSpent: number; pointDebits?: { orderId: string; points: number }[]; usedByKey?: string; revokedAt?: string };
 export function promotionDiscount(settings: Settings, lines: OrderLine[], options: OrderBenefits, previousOrders: Order[], now = new Date()) {
   const subtotalCents = lines.reduce((sum, line) => sum + line.totalCents, 0);
   const code = options.promotionCode?.trim().toUpperCase();

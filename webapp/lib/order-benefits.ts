@@ -5,7 +5,7 @@ import { BusinessError, businessSettings } from './business-settings';
 import { loyaltySnapshot, promotionDiscount } from './business-domain';
 import { emptyVenueState, mutateVenue, venueState } from './customer-service';
 
-export type BusinessOrderInput = { lines: CartLine[]; customerId?: string; promotionCode?: string; rewardCode?: string; key: string };
+export type BusinessOrderInput = { lines: CartLine[]; customerId?: string; promotionCode?: string; rewardCode?: string; paymentProvider?: Order['paymentProvider']; key: string };
 export async function quoteBenefits(ownerId: string, settings: Settings, data: BusinessOrderInput, orders: Order[]) {
   if (data.promotionCode !== undefined && (typeof data.promotionCode !== 'string' || data.promotionCode.length > 30)) throw new BusinessError('Codice promozionale non valido.');
   if (data.rewardCode !== undefined && (typeof data.rewardCode !== 'string' || data.rewardCode.length > 40)) throw new BusinessError('Codice premio non valido.');
@@ -16,17 +16,19 @@ export async function quoteBenefits(ownerId: string, settings: Settings, data: B
   if (data.rewardCode) {
     const state = (await venueState(ownerId))?.value ?? emptyVenueState();
     const reward = state.rewards.find(r => r.code === data.rewardCode?.trim().toUpperCase() && r.customerId === data.customerId && r.ownerId === ownerId);
-    if (!reward || Date.parse(reward.expiresAt) <= Date.now() || (reward.usedByKey && reward.usedByKey !== data.key)) throw new BusinessError('Buono non disponibile, scaduto o già utilizzato.');
+    if (!reward || reward.revokedAt || Date.parse(reward.expiresAt) <= Date.now() || (reward.usedByKey && reward.usedByKey !== data.key)) throw new BusinessError('Buono non disponibile, scaduto o già utilizzato.');
     if (reward.source === 'loyalty' && reward.pointDebits?.some(debit => !orders.some(o => o.id === debit.orderId && o.customerId === data.customerId && o.status === 'collected' && o.paymentStatus === 'paid'))) throw new BusinessError('Il buono non è disponibile dopo l’annullamento o il rimborso dell’ordine che ha generato i punti.');
     rewardCode = reward.code;
     priced.discountCents = Math.min(priced.subtotalCents, reward.valueCents);
     priced.totalCents = priced.subtotalCents - priced.discountCents;
   }
   const config = businessSettings(settings);
+  if (data.paymentProvider && priced.totalCents < 50) throw new BusinessError('Per questo importo scegli il pagamento al ritiro.');
   if (priced.subtotalCents < config.payments.minimumOrderCents) throw new BusinessError('La spesa minima del locale non è stata raggiunta.');
-  if (!config.payments.payAtPickup) throw new BusinessError('Il pagamento al ritiro è disattivato. Collega un servizio online prima di accettare nuovi ordini.');
-  if (!config.payments.cashAtPickup && !config.payments.cardAtPickup) throw new BusinessError('Il locale non ha abilitato un metodo di pagamento al ritiro.');
-  if (config.payments.maximumPickupCents > 0 && priced.totalCents > config.payments.maximumPickupCents) throw new BusinessError('Questo ordine supera il limite consentito per il pagamento al ritiro. Contatta il locale.');
+  if (!data.paymentProvider) {
+    if (!config.payments.payAtPickup || (!config.payments.cashAtPickup && !config.payments.cardAtPickup)) throw new BusinessError('Il pagamento al ritiro non è disponibile.');
+    if (config.payments.maximumPickupCents > 0 && priced.totalCents > config.payments.maximumPickupCents) throw new BusinessError('Questo ordine supera il limite consentito per il pagamento al ritiro.');
+  }
   return { lines: base.lines, ...priced, ...(rewardCode ? { rewardCode } : {}), ...(data.customerId ? { customerId: data.customerId } : {}), loyalty: loyaltySnapshot(settings, priced.totalCents, data.customerId) };
 }
 export async function claimBenefits(ownerId: string, settings: Settings, data: BusinessOrderInput, orders: Order[]) {

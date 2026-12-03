@@ -52,7 +52,7 @@ Per ogni prodotto singolo il gestore può attivare **Consenti menù**. Il client
 
 ## Perimetro
 
-L'estensione della demo del 1 dicembre 2026 (D31) comprende il gestionale azienda, il confronto dei pagamenti, promozioni, profilo e programmi clienti dimostrativi e confezionamento facoltativo. Controlli operativi e Banco rapido rimangono pagine DA FARE; tavoli con QR, dispositivi e consegne sono rinviati. Il perimetro del pilota reale sotto resta subordinato ai relativi accessi, integrazioni e collaudi: la presenza di una funzione nella demo non ne certifica l'attivazione in produzione.
+L'estensione della demo del 1 dicembre 2026 (D31) comprende il gestionale azienda, il confronto dei pagamenti, promozioni, profilo e programmi clienti dimostrativi e confezionamento facoltativo. Controlli operativi e Banco rapido sono esclusi dalla navigazione (D38); tavoli con QR, dispositivi e consegne sono rinviati. Il perimetro del pilota reale sotto resta subordinato ai relativi accessi, integrazioni e collaudi: la presenza di una funzione nella demo non ne certifica l'attivazione in produzione.
 
 | Nella prima versione pilota | Dopo il test dei piloti |
 | --- | --- |

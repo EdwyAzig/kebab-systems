@@ -11,7 +11,7 @@ document.querySelectorAll('[data-plan]').forEach(button => button.addEventListen
 async function initialize() {
   try {
     const [response, configuration] = await Promise.all([fetch(`/api/platform${token ? `?invito=${encodeURIComponent(token)}` : ''}`, { cache: 'no-store' }), fetch('/config.json')]);
-    if (configuration.ok) { const config = await configuration.json(); document.querySelector('#demo-link').href = config.demoUrl; }
+    if (configuration.ok) { const config = await configuration.json(); document.querySelector('#demo-link').href = config.demoUrl; const activation = document.querySelector('#real-activation'); if (activation) activation.href = config.managementUrl + (token ? '?invito=' + encodeURIComponent(token) : ''); }
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'Presentazione non disponibile. Riprova tra poco.');
     mode = data.mode;

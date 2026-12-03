@@ -4,6 +4,28 @@
 
 .account-hub>.account-tabs{min-width:0;max-width:100%}.account-hero>div{min-width:0}.account-hub .account-hero h1{overflow-wrap:anywhere}
 
+/* Nella shell cliente lo scroll della pagina è bloccato: lo spazio profilo scorre qui. */
+.customer-account.account-hub {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* I figli non devono restringersi: altrimenti le schede diventano una striscia rosa. */
+.customer-account.account-hub > * {
+  flex-shrink: 0;
+}
+
+.customer-account.account-hub > .account-tabs {
+  overflow-x: auto;
+  overflow-y: visible;
+  min-height: 58px;
+}
+
 @media(max-width:700px){.account-invite-grid>div{display:contents}.account-invite-grid>aside{grid-row:2}.account-invite-grid>div>.business-section:last-child{grid-row:3}}
 
 /* Su telefono le sezioni sono pulsanti con icone e una parola per destinazione. */

@@ -7,6 +7,7 @@ export type Referral = {
   city?: string; address?: string; businessKey?: string; stage?: ReferralStage;
   inviteToken?: string; updatedAt?: string; retryAfter?: string; reason?: string;
   reviewedAt?: string; rewardId?: string; evidence?: string;
+  billingRevision?: number;
   terms?: { rewardCents: number; paidMonths: number; expiryDays: number };
 };
 export const commercialPlans = [

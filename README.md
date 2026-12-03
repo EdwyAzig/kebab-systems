@@ -1,5 +1,7 @@
 # Sistema di lavoro Kebab
 
+Il 2 dicembre sono stati semplificati profilo e gestione sul telefono e separati ingresso, demo e area dei locali. Il [registro della piattaforma](docs/30-piattaforma-pagamenti-accessi.md) descrive accesso centrale, configurazione dei fornitori dall’interfaccia e adattatori Stripe/Mollie/PayPal predisposti. Gli account business e il collaudo esterno non sono ancora disponibili; nessun incasso reale è dichiarato attivo. L’installazione iniziale si fa una volta per la piattaforma, senza modificare file per ogni cliente.
+
 Il 2 dicembre sono stati aggiornati profilo cliente, inviti con premio dimostrativo e creazione menù in quattro passaggi. La presentazione commerciale è un frontend separato in [platform-site](platform-site/README.md): gestionale locale su 5173, presentazione su 5175. [Cosa manca prima della vendita](docs/27-ricerca-profilo-inviti-offerta.md) e [verifiche](docs/28-verifica-profilo-inviti-offerta.md). Prezzi proposti: 30 €/mese + 50 € di creazione sito oppure 50 €/mese + 100 € di creazione sito, con inclusioni e condizioni da specificare.
 
 Costruiamo un servizio di ordinazione diretta per piccoli locali: sito con il marchio del ristorante, ordini dal telefono e dal banco, pannello cucina e gestione del menu. Il motore è comune e i contenuti si personalizzano tramite configurazione.
@@ -20,7 +22,7 @@ Gli Ordini hanno una [vista dedicata al telefono](docs/26-verifica-ordini-mobile
 
 ## Da dove partire
 
-La Gestione comprende ora impostazioni azienda, calendario, confronto di fornitori e metodi di pagamento, promozioni, programmi clienti e confezionamento facoltativo. Controlli operativi e Banco rapido sono predisposti come pagine DA FARE. Profili, punti e referral restano riconoscibili come demo; gli incassi online e il login unico tra domini richiedono i collegamenti reali. Vedi [funzioni e collaudo del gestionale](docs/22-verifica-gestione-azienda.md).
+La Gestione comprende impostazioni azienda, calendario, confronto dei pagamenti, promozioni, programmi clienti e confezionamento facoltativo. Controlli operativi e Banco rapido sono esclusi dalla navigazione su richiesta dell’utente. Il collaudo iniziale è in [funzioni del gestionale](docs/22-verifica-gestione-azienda.md); l’evoluzione dei collegamenti e i limiti di produzione sono nel registro del 2 dicembre sopra.
 
 La Gestione comprende **Aggiungi menù**: crea una proposta da un prodotto esistente, scegli gli abbinamenti venduti dal locale, i supplementi e la composizione della foto. Percorso, salvataggio e controlli sono documentati nel [collaudo della creazione menù](docs/14-verifica-creazione-menu.md).
 

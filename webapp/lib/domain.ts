@@ -11,6 +11,9 @@ export type OrderStatus = 'received' | 'preparing' | 'ready' | 'collected' | 're
 export type PaymentStatus = 'unpaid' | 'paid' | 'refunded';
 /** Customer order. Preparation (`status`) and payment (`paymentStatus`) stay independent. */
 export type Order = {
+  accessCustomerId?: string;
+  paymentProvider?: 'stripe' | 'mollie' | 'paypal' | 'satispay';
+  paymentMode?: 'test' | 'live';
   customerId?: string;
   idempotencyKey?: string;
   rewardCode?: string;

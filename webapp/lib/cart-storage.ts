@@ -4,6 +4,8 @@ export const CART_SESSION_KEY = 'kebab-studio-cart';
 export const PICKUP_NAME_KEY = 'kebab-studio-pickup-name';
 export const REMEMBER_NAME_KEY = 'kebab-studio-remember-name';
 
+function cartKey() { if (typeof window === 'undefined') return CART_SESSION_KEY; return `${CART_SESSION_KEY}:${window.location.pathname}`; }
+
 function isCartLine(value: unknown): value is CartLine {
   if (!value || typeof value !== 'object') return false;
   const line = value as CartLine;
@@ -21,7 +23,7 @@ function isCartLine(value: unknown): value is CartLine {
 
 export function loadCart(): CartLine[] {
   try {
-    const raw = sessionStorage.getItem(CART_SESSION_KEY);
+    const raw = sessionStorage.getItem(cartKey());
     if (!raw) return [];
     const parsed = JSON.parse(raw) as unknown;
     if (!Array.isArray(parsed)) return [];
@@ -33,8 +35,8 @@ export function loadCart(): CartLine[] {
 
 export function saveCart(cart: CartLine[]) {
   try {
-    if (cart.length === 0) sessionStorage.removeItem(CART_SESSION_KEY);
-    else sessionStorage.setItem(CART_SESSION_KEY, JSON.stringify(cart));
+    if (cart.length === 0) sessionStorage.removeItem(cartKey());
+    else sessionStorage.setItem(cartKey(), JSON.stringify(cart));
   } catch {
     /* Private mode may block storage. */
   }
@@ -42,7 +44,7 @@ export function saveCart(cart: CartLine[]) {
 
 export function clearCartStorage() {
   try {
-    sessionStorage.removeItem(CART_SESSION_KEY);
+    sessionStorage.removeItem(cartKey());
   } catch {
     /* ignore */
   }

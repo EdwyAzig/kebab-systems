@@ -1,5 +1,7 @@
 # Kebab Studio web app
 
+Percorsi attuali: `/` ingresso, `/demo` prova, `/gestione` locale con accesso, `/locale/[slug]` sito del ristorante, `/piattaforma` configurazione riservata dei fornitori. Installazione unica, adattatori predisposti e limiti del collaudo sono nel [registro piattaforma](../docs/30-piattaforma-pagamenti-accessi.md). Nessun file da modificare per ogni nuovo locale.
+
 Profilo cliente diviso per attività, inviti con registro delle sedi e presentazione commerciale distinta: [ricerca e preparazione alla vendita](../docs/27-ricerca-profilo-inviti-offerta.md), [collaudo](../docs/28-verifica-profilo-inviti-offerta.md). Avviare il frontend commerciale dalla radice con `npm run commerciale` (porta 5175, backend 5173). Le nuove richieste passano da `/api/platform`; non sono acquisti o invii email. Le verifiche manuali dei premi sono solo demo e rifiutate in produzione.
 
 ## Gestione azienda, pagamenti e clienti

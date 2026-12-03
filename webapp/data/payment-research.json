@@ -1,67 +1,69 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "verifiedAt": "2026-12-01",
   "locale": "it-IT",
   "currency": "EUR",
-  "scope": "Opzioni per il checkout di un sito personalizzato per ristoranti italiani. Ricerca e configurazione: nessun conto o incasso reale collegato.",
+  "scope": "Opzioni per il checkout di un sito personalizzato per ristoranti italiani. Ordinati per convenienza indicativa sui listini pubblicati; preferenza salvata ≠ conto collegato.",
   "guidance": [
     "Il fornitore gestisce l'incasso; il metodo è ciò che il cliente sceglie, come carta, Apple Pay o Satispay.",
     "Scegliere o salvare una preferenza non attiva un pagamento reale. Il servizio deve risultare collegato, approvato e collaudato prima di comparire al checkout come disponibile.",
     "Le liste dei metodi indicano opzioni documentate da valutare, non una garanzia per il conto del singolo locale.",
     "Confrontare commissione percentuale, quota fissa, canone, tipo di carta, paese, rimborsi e servizi per piattaforme.",
-    "Gli incassi devono appartenere al conto del locale; stato ordine e stato pagamento restano distinti."
+    "Gli incassi devono appartenere al conto del locale; stato ordine e stato pagamento restano distinti.",
+    "I servizi sono ordinati dai più convenienti per un locale in Italia secondo i listini pubblicati; il contratto del singolo conto può cambiare il totale."
   ],
   "providers": [
     {
-      "id": "stripe",
-      "name": "Stripe",
-      "category": "gateway",
+      "id": "revolut",
+      "name": "Revolut Merchant",
+      "category": "gateway_bank",
       "customIntegration": "available",
       "methods": [
         "cards",
-        "american-express",
         "apple-pay",
         "google-pay",
-        "paypal-wallet",
-        "klarna",
-        "bank-transfer",
-        "sepa-direct-debit"
+        "revolut-pay",
+        "pay-by-bank"
       ],
-      "pricingSummary": "Carte standard SEE: 1,50% + 0,25 €; premium SEE 2,80% + 0,25 €. Altri metodi e servizi hanno tariffe proprie.",
-      "fixedCosts": "Payments standard senza canone o attivazione; servizi per piattaforme, conversioni, contestazioni e altri prodotti possono aggiungere costi.",
-      "bestFor": "Un checkout personalizzabile e una piattaforma che serve più ristoranti.",
+      "pricingSummary": "Carte privati europee online: 1,00% + 0,20 €; carte aziendali o internazionali 2,80% + 0,20 €. Altri metodi hanno tariffe proprie.",
+      "fixedCosts": "L'accettazione è inclusa nei piani Revolut Business; il canone del piano Business resta separato dalle commissioni di incasso.",
+      "bestFor": "Un'attività che vuole conto Business e incassi online nello stesso ecosistema.",
       "differences": [
-        "Checkout ospitato o componenti integrabili; strumenti per piattaforme con Stripe Connect.",
-        "Apple Pay e Google Pay sono wallet delle carte; PayPal ha condizioni e commissioni aggiuntive."
+        "Aggiunge Revolut Pay e pagamento tramite banca alle carte e ai wallet.",
+        "Conto Merchant soggetto a richiesta e approvazione aggiuntive."
       ],
       "limitations": [
-        "Non tutti i metodi sono disponibili per ogni conto, paese o attività.",
-        "Le commissioni di elaborazione non comprendono automaticamente eventuali costi Connect."
+        "Un conto personale Revolut non equivale a un conto Merchant Business.",
+        "Non confrontare la sola commissione senza considerare il piano Business."
       ],
       "activationRequirements": [
-        "Conto Stripe verificato del gestore",
-        "Scelta del modello Connect o contratto diretto",
-        "Abilitazione dei singoli metodi e collaudo del checkout"
+        "Revolut Business idoneo",
+        "Conto Merchant approvato",
+        "Collegamento del gateway e abilitazione dei metodi"
       ],
       "sources": [
         {
-          "title": "Stripe — Tariffe Italia",
-          "url": "https://stripe.com/it/pricing"
+          "title": "Revolut — Tariffe accettazione Italia",
+          "url": "https://www.revolut.com/it-IT/business/accept-payments-pricing/"
         },
         {
-          "title": "Stripe — Metodi locali e PayPal",
-          "url": "https://stripe.com/it/pricing/local-payment-methods"
+          "title": "Revolut — Conto Merchant",
+          "url": "https://help.revolut.com/en-IT/business/help/merchant-accounts/setting-up-a-merchant-account/what-is-a-merchant-account/"
         },
         {
-          "title": "Stripe — Documentazione pagamenti",
-          "url": "https://docs.stripe.com/payments"
+          "title": "Revolut — Wallet e carte supportati",
+          "url": "https://help.revolut.com/en-IT/help/merchant-accounts/payments/in-which-currencies-can-i-accept-payments/business/"
         }
       ],
       "status": "researched",
       "connectionStatus": "not_connected",
       "implementationStatus": "not_integrated",
       "availableInItaly": true,
-      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione."
+      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione.",
+      "displayRank": 1,
+      "convenienceHint": "Commissioni carte EU tra le più basse nei listini pubblicati",
+      "logo": "/payment-logos/providers/revolut.svg",
+      "platformRecommended": false
     },
     {
       "id": "mollie",
@@ -115,51 +117,56 @@
       "connectionStatus": "not_connected",
       "implementationStatus": "not_integrated",
       "availableInItaly": true,
-      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione."
+      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione.",
+      "displayRank": 2,
+      "convenienceHint": "Carte italiane convenienti, più Satispay e BANCOMAT Pay",
+      "logo": "/payment-logos/providers/mollie.svg",
+      "platformRecommended": false
     },
     {
-      "id": "paypal",
-      "name": "PayPal Checkout",
-      "category": "gateway_wallet",
+      "id": "mypos",
+      "name": "myPOS Checkout",
+      "category": "gateway",
       "customIntegration": "available",
       "methods": [
         "cards",
-        "apple-pay",
-        "google-pay",
-        "paypal-wallet",
-        "paypal-pay-later"
+        "american-express"
       ],
-      "pricingSummary": "PayPal nazionale standard: 3,40% + 0,35 €. Elaborazione carte nazionale: 1,20% + 0,35 €, secondo il prodotto e l'idoneità.",
-      "fixedCosts": "Condizioni differenti per Checkout, elaborazione carte e servizi aggiuntivi; verificare il prodotto approvato.",
-      "bestFor": "Aggiungere il portafoglio PayPal oppure un checkout PayPal con carte.",
+      "pricingSummary": "Carte personali nazionali e SEE: 1,30%; American Express 2,50%; altre carte personali e commerciali 2,90%, secondo la pagina Checkout.",
+      "fixedCosts": "Checkout dichiara 0 €/mese e nessun costo di configurazione; conto, trasferimenti e altri servizi richiedono il controllo del listino completo.",
+      "bestFor": "Valutare un servizio carte online con tariffa percentuale senza quota fissa pubblicizzata per la vendita.",
       "differences": [
-        "Il pulsante PayPal e l'elaborazione diretta delle carte sono offerte distinte.",
-        "Wallet e Paga a rate vengono mostrati in base all'idoneità dell'acquirente e del venditore."
+        "Checkout API e SDK per un sito personalizzato.",
+        "Servizio online collegato al conto myPOS; distinto dai terminali fisici."
       ],
       "limitations": [
-        "Non applicare la tariffa carte al pagamento effettuato con il wallet PayPal.",
-        "Le funzioni carte avanzate e i wallet richiedono approvazione e configurazione specifiche."
+        "Le carte del Regno Unito non sono SEE per la tariffazione delle operazioni senza carta presente.",
+        "Le tariffe esposte sono un riepilogo: contano il contratto e il tipo di carta."
       ],
       "activationRequirements": [
-        "Conto PayPal Business verificato",
-        "App e integrazione Checkout autorizzate",
-        "Idoneità per carte avanzate e wallet se richiesti"
+        "Conto myPOS verificato",
+        "Negozio online approvato",
+        "Collegamento tramite Checkout API o SDK"
       ],
       "sources": [
         {
-          "title": "PayPal — Tariffe Business Italia",
-          "url": "https://www.paypal.com/it/business/fees?locale.x=it_IT"
+          "title": "myPOS — Checkout Italia",
+          "url": "https://www.mypos.com/it-it/ricevere-pagamenti-online/checkout"
         },
         {
-          "title": "PayPal — Integrazione Checkout",
-          "url": "https://developer.paypal.com/checkout/integrate"
+          "title": "myPOS — Integrazioni online",
+          "url": "https://developers.mypos.com/online-payments"
         }
       ],
       "status": "researched",
       "connectionStatus": "not_connected",
       "implementationStatus": "not_integrated",
       "availableInItaly": true,
-      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione."
+      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione.",
+      "displayRank": 3,
+      "convenienceHint": "Percentuale competitiva senza canone dichiarato per il checkout",
+      "logo": "/payment-logos/providers/mypos.svg",
+      "platformRecommended": false
     },
     {
       "id": "satispay",
@@ -199,7 +206,67 @@
       "connectionStatus": "not_connected",
       "implementationStatus": "not_integrated",
       "availableInItaly": true,
-      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione."
+      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione.",
+      "displayRank": 4,
+      "convenienceHint": "Molto usato in Italia; contratto dedicato al wallet Satispay",
+      "logo": "/payment-logos/providers/satispay.svg",
+      "platformRecommended": false
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "category": "gateway",
+      "customIntegration": "available",
+      "scaffoldNote": "Modulo Connect di test presente in piattaforma; senza chiavi e collaudo non è attivo al checkout.",
+      "methods": [
+        "cards",
+        "american-express",
+        "apple-pay",
+        "google-pay",
+        "paypal-wallet",
+        "klarna",
+        "bank-transfer",
+        "sepa-direct-debit"
+      ],
+      "pricingSummary": "Carte standard SEE: 1,50% + 0,25 €; premium SEE 2,80% + 0,25 €. Altri metodi e servizi hanno tariffe proprie.",
+      "fixedCosts": "Payments standard senza canone o attivazione; servizi per piattaforme, conversioni, contestazioni e altri prodotti possono aggiungere costi.",
+      "bestFor": "Un checkout personalizzabile e una piattaforma che serve più ristoranti.",
+      "differences": [
+        "Checkout ospitato o componenti integrabili; strumenti per piattaforme con Stripe Connect.",
+        "Apple Pay e Google Pay sono wallet delle carte; PayPal ha condizioni e commissioni aggiuntive."
+      ],
+      "limitations": [
+        "Non tutti i metodi sono disponibili per ogni conto, paese o attività.",
+        "Le commissioni di elaborazione non comprendono automaticamente eventuali costi Connect."
+      ],
+      "activationRequirements": [
+        "Conto Stripe verificato del gestore",
+        "Scelta del modello Connect o contratto diretto",
+        "Abilitazione dei singoli metodi e collaudo del checkout"
+      ],
+      "sources": [
+        {
+          "title": "Stripe — Tariffe Italia",
+          "url": "https://stripe.com/it/pricing"
+        },
+        {
+          "title": "Stripe — Metodi locali e PayPal",
+          "url": "https://stripe.com/it/pricing/local-payment-methods"
+        },
+        {
+          "title": "Stripe — Documentazione pagamenti",
+          "url": "https://docs.stripe.com/payments"
+        }
+      ],
+      "status": "researched",
+      "connectionStatus": "not_connected",
+      "implementationStatus": "scaffolded",
+      "availableInItaly": true,
+      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione.",
+      "displayRank": 5,
+      "convenienceHint": "Consigliato per più locali sulla stessa piattaforma",
+      "logo": "/payment-logos/providers/stripe.svg",
+      "platformRecommended": true
     },
     {
       "id": "nexi",
@@ -246,135 +313,11 @@
       "connectionStatus": "not_connected",
       "implementationStatus": "not_integrated",
       "availableInItaly": true,
-      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione."
-    },
-    {
-      "id": "sumup",
-      "name": "SumUp Online",
-      "category": "gateway",
-      "customIntegration": "available",
-      "methods": [
-        "cards",
-        "american-express",
-        "apple-pay",
-        "google-pay"
-      ],
-      "pricingSummary": "Pagamenti online: 2,50% per transazione.",
-      "fixedCosts": "La pagina del servizio online indica costo mensile 0 € e nessun costo di attivazione; servizi diversi hanno condizioni proprie.",
-      "bestFor": "Un piccolo locale che preferisce una percentuale semplice senza quota fissa per pagamento online.",
-      "differences": [
-        "Offre API/SDK e link di pagamento oltre al proprio negozio online.",
-        "La tariffa online è distinta dalla tariffa del POS."
-      ],
-      "limitations": [
-        "Possedere un lettore SumUp non collega automaticamente i pagamenti al sito.",
-        "I metodi effettivi dipendono dal prodotto online e dall'account abilitato."
-      ],
-      "activationRequirements": [
-        "Conto SumUp verificato",
-        "Accesso alla soluzione online/API",
-        "Collegamento e verifica del flusso di conferma"
-      ],
-      "sources": [
-        {
-          "title": "SumUp — Pagamenti online Italia",
-          "url": "https://www.sumup.com/it-it/pagamenti-online/"
-        }
-      ],
-      "status": "researched",
-      "connectionStatus": "not_connected",
-      "implementationStatus": "not_integrated",
-      "availableInItaly": true,
-      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione."
-    },
-    {
-      "id": "mypos",
-      "name": "myPOS Checkout",
-      "category": "gateway",
-      "customIntegration": "available",
-      "methods": [
-        "cards",
-        "american-express"
-      ],
-      "pricingSummary": "Carte personali nazionali e SEE: 1,30%; American Express 2,50%; altre carte personali e commerciali 2,90%, secondo la pagina Checkout.",
-      "fixedCosts": "Checkout dichiara 0 €/mese e nessun costo di configurazione; conto, trasferimenti e altri servizi richiedono il controllo del listino completo.",
-      "bestFor": "Valutare un servizio carte online con tariffa percentuale senza quota fissa pubblicizzata per la vendita.",
-      "differences": [
-        "Checkout API e SDK per un sito personalizzato.",
-        "Servizio online collegato al conto myPOS; distinto dai terminali fisici."
-      ],
-      "limitations": [
-        "Le carte del Regno Unito non sono SEE per la tariffazione delle operazioni senza carta presente.",
-        "Le tariffe esposte sono un riepilogo: contano il contratto e il tipo di carta."
-      ],
-      "activationRequirements": [
-        "Conto myPOS verificato",
-        "Negozio online approvato",
-        "Collegamento tramite Checkout API o SDK"
-      ],
-      "sources": [
-        {
-          "title": "myPOS — Checkout Italia",
-          "url": "https://www.mypos.com/it-it/ricevere-pagamenti-online/checkout"
-        },
-        {
-          "title": "myPOS — Integrazioni online",
-          "url": "https://developers.mypos.com/online-payments"
-        }
-      ],
-      "status": "researched",
-      "connectionStatus": "not_connected",
-      "implementationStatus": "not_integrated",
-      "availableInItaly": true,
-      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione."
-    },
-    {
-      "id": "revolut",
-      "name": "Revolut Merchant",
-      "category": "gateway_bank",
-      "customIntegration": "available",
-      "methods": [
-        "cards",
-        "apple-pay",
-        "google-pay",
-        "revolut-pay",
-        "pay-by-bank"
-      ],
-      "pricingSummary": "Carte privati europee online: 1,00% + 0,20 €; carte aziendali o internazionali 2,80% + 0,20 €. Altri metodi hanno tariffe proprie.",
-      "fixedCosts": "L'accettazione è inclusa nei piani Revolut Business; il canone del piano Business resta separato dalle commissioni di incasso.",
-      "bestFor": "Un'attività che vuole conto Business e incassi online nello stesso ecosistema.",
-      "differences": [
-        "Aggiunge Revolut Pay e pagamento tramite banca alle carte e ai wallet.",
-        "Conto Merchant soggetto a richiesta e approvazione aggiuntive."
-      ],
-      "limitations": [
-        "Un conto personale Revolut non equivale a un conto Merchant Business.",
-        "Non confrontare la sola commissione senza considerare il piano Business."
-      ],
-      "activationRequirements": [
-        "Revolut Business idoneo",
-        "Conto Merchant approvato",
-        "Collegamento del gateway e abilitazione dei metodi"
-      ],
-      "sources": [
-        {
-          "title": "Revolut — Tariffe accettazione Italia",
-          "url": "https://www.revolut.com/it-IT/business/accept-payments-pricing/"
-        },
-        {
-          "title": "Revolut — Conto Merchant",
-          "url": "https://help.revolut.com/en-IT/business/help/merchant-accounts/setting-up-a-merchant-account/what-is-a-merchant-account/"
-        },
-        {
-          "title": "Revolut — Wallet e carte supportati",
-          "url": "https://help.revolut.com/en-IT/help/merchant-accounts/payments/in-which-currencies-can-i-accept-payments/business/"
-        }
-      ],
-      "status": "researched",
-      "connectionStatus": "not_connected",
-      "implementationStatus": "not_integrated",
-      "availableInItaly": true,
-      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione."
+      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione.",
+      "displayRank": 6,
+      "convenienceHint": "Forte in Italia; prevede un canone del servizio online",
+      "logo": "/payment-logos/providers/nexi.svg",
+      "platformRecommended": false
     },
     {
       "id": "viva",
@@ -422,92 +365,102 @@
       "connectionStatus": "not_connected",
       "implementationStatus": "not_integrated",
       "availableInItaly": true,
-      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione."
+      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione.",
+      "displayRank": 7,
+      "convenienceHint": "Checkout ospitato; costi medi superiori ai listini più bassi",
+      "logo": "/payment-logos/providers/viva.svg",
+      "platformRecommended": false
     },
     {
-      "id": "fabrick",
-      "name": "Fabrick Payment Gateway · già Axerve/Gestpay",
+      "id": "sumup",
+      "name": "SumUp Online",
       "category": "gateway",
       "customIntegration": "available",
       "methods": [
         "cards",
-        "paypal-wallet"
+        "american-express",
+        "apple-pay",
+        "google-pay"
       ],
-      "pricingSummary": "Preventivo commerciale: costi del gateway e dell'acquirer da verificare insieme.",
-      "fixedCosts": "Canoni, acquiring e servizi aggiuntivi dipendono dal contratto. Le offerte POS Axerve non sono il listino ecommerce.",
-      "bestFor": "Chi ha già un rapporto Sella/Axerve/Gestpay o vuole una scelta fra più acquirer.",
+      "pricingSummary": "Pagamenti online: 2,50% per transazione.",
+      "fixedCosts": "La pagina del servizio online indica costo mensile 0 € e nessun costo di attivazione; servizi diversi hanno condizioni proprie.",
+      "bestFor": "Un piccolo locale che preferisce una percentuale semplice senza quota fissa per pagamento online.",
       "differences": [
-        "Gateway ecommerce e Payment Orchestra con integrazione personalizzata.",
-        "Permette di gestire autorizzazione, incasso, annullamento e rimborso separatamente."
+        "Offre API/SDK e link di pagamento oltre al proprio negozio online.",
+        "La tariffa online è distinta dalla tariffa del POS."
       ],
       "limitations": [
-        "Per il vecchio nome Gestpay verificare prodotto, contratto e documentazione attuali.",
-        "Metodi alternativi e acquirer da concordare; il catalogo generale non garantisce l'abilitazione di tutti."
+        "Possedere un lettore SumUp non collega automaticamente i pagamenti al sito.",
+        "I metodi effettivi dipendono dal prodotto online e dall'account abilitato."
       ],
       "activationRequirements": [
-        "Contratto Fabrick Payment Gateway e acquiring",
-        "Configurazione del sito e delle notifiche",
-        "Selezione dei metodi approvati"
+        "Conto SumUp verificato",
+        "Accesso alla soluzione online/API",
+        "Collegamento e verifica del flusso di conferma"
       ],
       "sources": [
         {
-          "title": "Fabrick — Payment Gateway",
-          "url": "https://www.fabrick.com/it-it/prodotti/payment-gateway/"
-        },
-        {
-          "title": "Fabrick — Primo collegamento",
-          "url": "https://docs.fabrick.com/docs/en/paymentHubAndOrchestra/ecommerce/introduction/getting_started/"
+          "title": "SumUp — Pagamenti online Italia",
+          "url": "https://www.sumup.com/it-it/pagamenti-online/"
         }
       ],
       "status": "researched",
       "connectionStatus": "not_connected",
       "implementationStatus": "not_integrated",
       "availableInItaly": true,
-      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione."
+      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione.",
+      "displayRank": 8,
+      "convenienceHint": "Percentuale semplice, ma più alta per i ticket tipici",
+      "logo": "/payment-logos/providers/sumup.svg",
+      "platformRecommended": false
     },
     {
-      "id": "adyen",
-      "name": "Adyen",
-      "category": "gateway",
-      "customIntegration": "commercial",
+      "id": "paypal",
+      "name": "PayPal Checkout",
+      "category": "gateway_wallet",
+      "customIntegration": "available",
       "methods": [
         "cards",
         "apple-pay",
         "google-pay",
         "paypal-wallet",
-        "klarna"
+        "paypal-pay-later"
       ],
-      "pricingSummary": "Commissione di elaborazione più costo del metodo; per diverse carte è previsto Interchange++. Il totale non è una singola percentuale universale.",
-      "fixedCosts": "Il listino indica nessun costo di avvio o quota mensile standard; condizioni commerciali e minimi applicabili vanno concordati.",
-      "bestFor": "Una piattaforma o un gruppo di locali con esigenze più articolate.",
+      "pricingSummary": "PayPal nazionale standard: 3,40% + 0,35 €. Elaborazione carte nazionale: 1,20% + 0,35 €, secondo il prodotto e l'idoneità.",
+      "fixedCosts": "Condizioni differenti per Checkout, elaborazione carte e servizi aggiuntivi; verificare il prodotto approvato.",
+      "bestFor": "Aggiungere il portafoglio PayPal oppure un checkout PayPal con carte.",
       "differences": [
-        "Una sola integrazione per carte e molti metodi internazionali.",
-        "Tariffazione che separa elaborazione, circuito e metodo; contratto commerciale da valutare."
+        "Il pulsante PayPal e l'elaborazione diretta delle carte sono offerte distinte.",
+        "Wallet e Paga a rate vengono mostrati in base all'idoneità dell'acquirente e del venditore."
       ],
       "limitations": [
-        "Non presumere convenienza per il singolo piccolo locale senza un'offerta completa.",
-        "Disponibilità di metodo, paese e attività soggetta ad approvazione."
+        "Non applicare la tariffa carte al pagamento effettuato con il wallet PayPal.",
+        "Le funzioni carte avanzate e i wallet richiedono approvazione e configurazione specifiche."
       ],
       "activationRequirements": [
-        "Accordo commerciale e conto Adyen approvato",
-        "Scelta dei metodi e dell'acquiring",
-        "Integrazione e collaudo del flusso piattaforma"
+        "Conto PayPal Business verificato",
+        "App e integrazione Checkout autorizzate",
+        "Idoneità per carte avanzate e wallet se richiesti"
       ],
       "sources": [
         {
-          "title": "Adyen — Tariffe Italia",
-          "url": "https://www.adyen.com/it_IT/tariffe"
+          "title": "PayPal — Tariffe Business Italia",
+          "url": "https://www.paypal.com/it/business/fees?locale.x=it_IT"
         },
         {
-          "title": "Adyen — Documentazione pagamenti online",
-          "url": "https://docs.adyen.com/online-payments/"
+          "title": "PayPal — Integrazione Checkout",
+          "url": "https://developer.paypal.com/checkout/integrate"
         }
       ],
       "status": "researched",
       "connectionStatus": "not_connected",
       "implementationStatus": "not_integrated",
       "availableInItaly": true,
-      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione."
+      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione.",
+      "displayRank": 9,
+      "convenienceHint": "Wallet riconosciuto; tariffa wallet nazionale elevata",
+      "logo": "/payment-logos/providers/paypal.svg",
+      "platformRecommended": false
     },
     {
       "id": "amazon-pay",
@@ -551,7 +504,104 @@
       "connectionStatus": "not_connected",
       "implementationStatus": "not_integrated",
       "availableInItaly": true,
-      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione."
+      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione.",
+      "displayRank": 10,
+      "convenienceHint": "Metodo aggiuntivo per chi ha già Amazon Pay",
+      "logo": "/payment-logos/providers/amazon-pay.svg",
+      "platformRecommended": false
+    },
+    {
+      "id": "adyen",
+      "name": "Adyen",
+      "category": "gateway",
+      "customIntegration": "commercial",
+      "methods": [
+        "cards",
+        "apple-pay",
+        "google-pay",
+        "paypal-wallet",
+        "klarna"
+      ],
+      "pricingSummary": "Commissione di elaborazione più costo del metodo; per diverse carte è previsto Interchange++. Il totale non è una singola percentuale universale.",
+      "fixedCosts": "Il listino indica nessun costo di avvio o quota mensile standard; condizioni commerciali e minimi applicabili vanno concordati.",
+      "bestFor": "Una piattaforma o un gruppo di locali con esigenze più articolate.",
+      "differences": [
+        "Una sola integrazione per carte e molti metodi internazionali.",
+        "Tariffazione che separa elaborazione, circuito e metodo; contratto commerciale da valutare."
+      ],
+      "limitations": [
+        "Non presumere convenienza per il singolo piccolo locale senza un'offerta completa.",
+        "Disponibilità di metodo, paese e attività soggetta ad approvazione."
+      ],
+      "activationRequirements": [
+        "Accordo commerciale e conto Adyen approvato",
+        "Scelta dei metodi e dell'acquiring",
+        "Integrazione e collaudo del flusso piattaforma"
+      ],
+      "sources": [
+        {
+          "title": "Adyen — Tariffe Italia",
+          "url": "https://www.adyen.com/it_IT/tariffe"
+        },
+        {
+          "title": "Adyen — Documentazione pagamenti online",
+          "url": "https://docs.adyen.com/online-payments/"
+        }
+      ],
+      "status": "researched",
+      "connectionStatus": "not_connected",
+      "implementationStatus": "not_integrated",
+      "availableInItaly": true,
+      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione.",
+      "displayRank": 11,
+      "convenienceHint": "Adatto a piattaforme articolate; offerta commerciale",
+      "logo": "/payment-logos/providers/adyen.svg",
+      "platformRecommended": false
+    },
+    {
+      "id": "fabrick",
+      "name": "Fabrick Payment Gateway · già Axerve/Gestpay",
+      "category": "gateway",
+      "customIntegration": "available",
+      "methods": [
+        "cards",
+        "paypal-wallet"
+      ],
+      "pricingSummary": "Preventivo commerciale: costi del gateway e dell'acquirer da verificare insieme.",
+      "fixedCosts": "Canoni, acquiring e servizi aggiuntivi dipendono dal contratto. Le offerte POS Axerve non sono il listino ecommerce.",
+      "bestFor": "Chi ha già un rapporto Sella/Axerve/Gestpay o vuole una scelta fra più acquirer.",
+      "differences": [
+        "Gateway ecommerce e Payment Orchestra con integrazione personalizzata.",
+        "Permette di gestire autorizzazione, incasso, annullamento e rimborso separatamente."
+      ],
+      "limitations": [
+        "Per il vecchio nome Gestpay verificare prodotto, contratto e documentazione attuali.",
+        "Metodi alternativi e acquirer da concordare; il catalogo generale non garantisce l'abilitazione di tutti."
+      ],
+      "activationRequirements": [
+        "Contratto Fabrick Payment Gateway e acquiring",
+        "Configurazione del sito e delle notifiche",
+        "Selezione dei metodi approvati"
+      ],
+      "sources": [
+        {
+          "title": "Fabrick — Payment Gateway",
+          "url": "https://www.fabrick.com/it-it/prodotti/payment-gateway/"
+        },
+        {
+          "title": "Fabrick — Primo collegamento",
+          "url": "https://docs.fabrick.com/docs/en/paymentHubAndOrchestra/ecommerce/introduction/getting_started/"
+        }
+      ],
+      "status": "researched",
+      "connectionStatus": "not_connected",
+      "implementationStatus": "not_integrated",
+      "availableInItaly": true,
+      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione.",
+      "displayRank": 12,
+      "convenienceHint": "Preventivo su contratto; utile se già in ecosistema Sella",
+      "logo": "/payment-logos/providers/fabrick.svg",
+      "platformRecommended": false
     },
     {
       "id": "scalapay",
@@ -591,7 +641,11 @@
       "connectionStatus": "not_connected",
       "implementationStatus": "not_integrated",
       "availableInItaly": true,
-      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione."
+      "methodAvailabilityNote": "Metodi da verificare sul conto del singolo locale; la presenza in questa scheda non equivale ad attivazione.",
+      "displayRank": 13,
+      "convenienceHint": "Rate; idoneità per asporto da confermare col fornitore",
+      "logo": "/payment-logos/providers/scalapay.svg",
+      "platformRecommended": false
     }
   ],
   "methods": [
@@ -626,38 +680,9 @@
         }
       ],
       "status": "researched",
-      "connectionStatus": "not_connected"
-    },
-    {
-      "id": "american-express",
-      "name": "American Express",
-      "category": "card",
-      "description": "Circuito carta distinto da Visa e Mastercard, spesso con condizioni economiche dedicate.",
-      "requirements": [
-        "Accettazione Amex approvata dal fornitore"
-      ],
-      "limitations": [
-        "Accettare carte non implica automaticamente accettare Amex."
-      ],
-      "providerIds": [
-        "stripe",
-        "mollie",
-        "nexi",
-        "sumup",
-        "mypos"
-      ],
-      "sources": [
-        {
-          "title": "SumUp — Carte supportate online",
-          "url": "https://www.sumup.com/it-it/pagamenti-online/"
-        },
-        {
-          "title": "myPOS — Tariffe Amex",
-          "url": "https://www.mypos.com/it-it/ricevere-pagamenti-online/checkout"
-        }
-      ],
-      "status": "researched",
-      "connectionStatus": "not_connected"
+      "connectionStatus": "not_connected",
+      "displayRank": 1,
+      "logo": "/payment-logos/methods/cards.svg"
     },
     {
       "id": "apple-pay",
@@ -689,7 +714,9 @@
         }
       ],
       "status": "researched",
-      "connectionStatus": "not_connected"
+      "connectionStatus": "not_connected",
+      "displayRank": 2,
+      "logo": "/payment-logos/methods/apple-pay.svg"
     },
     {
       "id": "google-pay",
@@ -723,7 +750,70 @@
         }
       ],
       "status": "researched",
-      "connectionStatus": "not_connected"
+      "connectionStatus": "not_connected",
+      "displayRank": 3,
+      "logo": "/payment-logos/methods/google-pay.svg"
+    },
+    {
+      "id": "satispay",
+      "name": "Satispay",
+      "category": "wallet",
+      "description": "Autorizzazione nell'app Satispay del cliente, indipendente dall'inserimento dei dati carta.",
+      "requirements": [
+        "Account Satispay del cliente",
+        "Contratto diretto o gateway che offre Satispay"
+      ],
+      "limitations": [
+        "Il costo ecommerce differisce dal costo dei pagamenti nel negozio fisico."
+      ],
+      "providerIds": [
+        "satispay",
+        "mollie"
+      ],
+      "sources": [
+        {
+          "title": "Satispay — Integrazione ecommerce",
+          "url": "https://developers.satispay.com/docs/ecommerce"
+        },
+        {
+          "title": "Mollie — Satispay",
+          "url": "https://docs.mollie.com/docs/satispay"
+        }
+      ],
+      "status": "researched",
+      "connectionStatus": "not_connected",
+      "displayRank": 4,
+      "logo": "/payment-logos/methods/satispay.svg"
+    },
+    {
+      "id": "bancomat-pay",
+      "name": "BANCOMAT Pay",
+      "category": "bank_wallet",
+      "description": "Pagamento digitale tramite il servizio BANCOMAT Pay, offerto da banche e app aderenti.",
+      "requirements": [
+        "Cliente e banca aderenti",
+        "Gateway e metodo abilitati"
+      ],
+      "limitations": [
+        "È distinto dal pagamento con carta PagoBANCOMAT sul POS fisico."
+      ],
+      "providerIds": [
+        "mollie"
+      ],
+      "sources": [
+        {
+          "title": "Mollie — BANCOMAT Pay e tariffe",
+          "url": "https://www.mollie.com/it/pricing"
+        },
+        {
+          "title": "Mollie — Metodi API",
+          "url": "https://docs.mollie.com/reference/create-payment"
+        }
+      ],
+      "status": "researched",
+      "connectionStatus": "not_connected",
+      "displayRank": 5,
+      "logo": "/payment-logos/methods/bancomat-pay.svg"
     },
     {
       "id": "paypal-wallet",
@@ -756,88 +846,42 @@
         }
       ],
       "status": "researched",
-      "connectionStatus": "not_connected"
+      "connectionStatus": "not_connected",
+      "displayRank": 6,
+      "logo": "/payment-logos/methods/paypal.svg"
     },
     {
-      "id": "satispay",
-      "name": "Satispay",
-      "category": "wallet",
-      "description": "Autorizzazione nell'app Satispay del cliente, indipendente dall'inserimento dei dati carta.",
+      "id": "american-express",
+      "name": "American Express",
+      "category": "card",
+      "description": "Circuito carta distinto da Visa e Mastercard, spesso con condizioni economiche dedicate.",
       "requirements": [
-        "Account Satispay del cliente",
-        "Contratto diretto o gateway che offre Satispay"
+        "Accettazione Amex approvata dal fornitore"
       ],
       "limitations": [
-        "Il costo ecommerce differisce dal costo dei pagamenti nel negozio fisico."
+        "Accettare carte non implica automaticamente accettare Amex."
       ],
       "providerIds": [
-        "satispay",
-        "mollie"
+        "stripe",
+        "mollie",
+        "nexi",
+        "sumup",
+        "mypos"
       ],
       "sources": [
         {
-          "title": "Satispay — Integrazione ecommerce",
-          "url": "https://developers.satispay.com/docs/ecommerce"
+          "title": "SumUp — Carte supportate online",
+          "url": "https://www.sumup.com/it-it/pagamenti-online/"
         },
         {
-          "title": "Mollie — Satispay",
-          "url": "https://docs.mollie.com/docs/satispay"
+          "title": "myPOS — Tariffe Amex",
+          "url": "https://www.mypos.com/it-it/ricevere-pagamenti-online/checkout"
         }
       ],
       "status": "researched",
-      "connectionStatus": "not_connected"
-    },
-    {
-      "id": "bancomat-pay",
-      "name": "BANCOMAT Pay",
-      "category": "bank_wallet",
-      "description": "Pagamento digitale tramite il servizio BANCOMAT Pay, offerto da banche e app aderenti.",
-      "requirements": [
-        "Cliente e banca aderenti",
-        "Gateway e metodo abilitati"
-      ],
-      "limitations": [
-        "È distinto dal pagamento con carta PagoBANCOMAT sul POS fisico."
-      ],
-      "providerIds": [
-        "mollie"
-      ],
-      "sources": [
-        {
-          "title": "Mollie — BANCOMAT Pay e tariffe",
-          "url": "https://www.mollie.com/it/pricing"
-        },
-        {
-          "title": "Mollie — Metodi API",
-          "url": "https://docs.mollie.com/reference/create-payment"
-        }
-      ],
-      "status": "researched",
-      "connectionStatus": "not_connected"
-    },
-    {
-      "id": "amazon-pay",
-      "name": "Amazon Pay",
-      "category": "wallet",
-      "description": "Il cliente usa le informazioni di pagamento già presenti nel proprio account Amazon.",
-      "requirements": [
-        "Account merchant Amazon Pay",
-        "Integrazione Amazon Pay attiva"
-      ],
-      "limitations": [
-        "I buoni regalo Amazon non si spendono sui siti terzi con questo metodo."
-      ],
-      "providerIds": [
-        "amazon-pay"
-      ],
-      "sources": [
-        {
-          "title": "Amazon Pay — Uso su siti terzi",
-          "url": "https://pay.amazon.it/help/201754640"
-        }
-      ],
-      "status": "researched",
-      "connectionStatus": "not_connected"
+      "connectionStatus": "not_connected",
+      "displayRank": 7,
+      "logo": "/payment-logos/methods/american-express.svg"
     },
     {
       "id": "revolut-pay",
@@ -861,7 +905,35 @@
         }
       ],
       "status": "researched",
-      "connectionStatus": "not_connected"
+      "connectionStatus": "not_connected",
+      "displayRank": 8,
+      "logo": "/payment-logos/methods/revolut-pay.svg"
+    },
+    {
+      "id": "amazon-pay",
+      "name": "Amazon Pay",
+      "category": "wallet",
+      "description": "Il cliente usa le informazioni di pagamento già presenti nel proprio account Amazon.",
+      "requirements": [
+        "Account merchant Amazon Pay",
+        "Integrazione Amazon Pay attiva"
+      ],
+      "limitations": [
+        "I buoni regalo Amazon non si spendono sui siti terzi con questo metodo."
+      ],
+      "providerIds": [
+        "amazon-pay"
+      ],
+      "sources": [
+        {
+          "title": "Amazon Pay — Uso su siti terzi",
+          "url": "https://pay.amazon.it/help/201754640"
+        }
+      ],
+      "status": "researched",
+      "connectionStatus": "not_connected",
+      "displayRank": 9,
+      "logo": "/payment-logos/methods/amazon-pay.svg"
     },
     {
       "id": "klarna",
@@ -893,31 +965,9 @@
         }
       ],
       "status": "researched",
-      "connectionStatus": "not_connected"
-    },
-    {
-      "id": "scalapay",
-      "name": "Scalapay",
-      "category": "installment",
-      "description": "Pagamento con i prodotti Scalapay autorizzati per il venditore e il cliente.",
-      "requirements": [
-        "Accordo e approvazione merchant",
-        "Verifica dell'idoneità dell'attività"
-      ],
-      "limitations": [
-        "Disponibilità per kebab e ritiro pasti da confermare con il fornitore."
-      ],
-      "providerIds": [
-        "scalapay"
-      ],
-      "sources": [
-        {
-          "title": "Scalapay — Per iniziare",
-          "url": "https://developers.scalapay.com/docs/get-started-with-scalapay"
-        }
-      ],
-      "status": "researched",
-      "connectionStatus": "not_connected"
+      "connectionStatus": "not_connected",
+      "displayRank": 10,
+      "logo": "/payment-logos/methods/klarna.svg"
     },
     {
       "id": "paypal-pay-later",
@@ -941,7 +991,35 @@
         }
       ],
       "status": "researched",
-      "connectionStatus": "not_connected"
+      "connectionStatus": "not_connected",
+      "displayRank": 11,
+      "logo": "/payment-logos/methods/paypal-pay-later.svg"
+    },
+    {
+      "id": "scalapay",
+      "name": "Scalapay",
+      "category": "installment",
+      "description": "Pagamento con i prodotti Scalapay autorizzati per il venditore e il cliente.",
+      "requirements": [
+        "Accordo e approvazione merchant",
+        "Verifica dell'idoneità dell'attività"
+      ],
+      "limitations": [
+        "Disponibilità per kebab e ritiro pasti da confermare con il fornitore."
+      ],
+      "providerIds": [
+        "scalapay"
+      ],
+      "sources": [
+        {
+          "title": "Scalapay — Per iniziare",
+          "url": "https://developers.scalapay.com/docs/get-started-with-scalapay"
+        }
+      ],
+      "status": "researched",
+      "connectionStatus": "not_connected",
+      "displayRank": 12,
+      "logo": "/payment-logos/methods/scalapay.svg"
     },
     {
       "id": "pay-by-bank",
@@ -971,7 +1049,9 @@
         }
       ],
       "status": "researched",
-      "connectionStatus": "not_connected"
+      "connectionStatus": "not_connected",
+      "displayRank": 13,
+      "logo": "/payment-logos/methods/pay-by-bank.svg"
     },
     {
       "id": "bank-transfer",
@@ -1001,7 +1081,9 @@
         }
       ],
       "status": "researched",
-      "connectionStatus": "not_connected"
+      "connectionStatus": "not_connected",
+      "displayRank": 14,
+      "logo": "/payment-logos/methods/bank-transfer.svg"
     },
     {
       "id": "sepa-direct-debit",
@@ -1027,7 +1109,9 @@
         }
       ],
       "status": "researched",
-      "connectionStatus": "not_connected"
+      "connectionStatus": "not_connected",
+      "displayRank": 15,
+      "logo": "/payment-logos/methods/sepa-direct-debit.svg"
     },
     {
       "id": "cash",
@@ -1044,7 +1128,9 @@
       "providerIds": [],
       "sources": [],
       "status": "researched",
-      "connectionStatus": "not_connected"
+      "connectionStatus": "not_connected",
+      "displayRank": 16,
+      "logo": "/payment-logos/methods/cash.svg"
     },
     {
       "id": "terminal-at-pickup",
@@ -1062,7 +1148,9 @@
       "providerIds": [],
       "sources": [],
       "status": "researched",
-      "connectionStatus": "not_connected"
+      "connectionStatus": "not_connected",
+      "displayRank": 17,
+      "logo": "/payment-logos/methods/terminal-at-pickup.svg"
     }
   ],
   "excludedProviders": [

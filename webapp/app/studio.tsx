@@ -1,6 +1,9 @@
 'use client';
+import { apiUrl } from './api-url';
+import VenueControls from './venue-controls';
+import { WorkspaceProvider } from './workspace-client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { ShoppingBag, Plus, Minus, Search, Clock3, MapPin, ChefHat, Check, X, SlidersHorizontal, Utensils, Pizza, Sandwich, Beef, Leaf, CupSoda, CakeSlice, Salad, Flame, Store, LayoutGrid, ClipboardList, Settings2, BookOpen, ExternalLink, Info, ChevronDown, RefreshCw, CheckCircle2, AlertCircle, ImageIcon, Wheat, Heart, Save, Eye } from 'lucide-react';
 import { allergens, allergenName, categories, products, catalogProducts, defaultSettings, configuredProduct, euro } from '../lib/catalog';
@@ -28,6 +31,7 @@ import KitchenBoard from './kitchen-board';
 import PickupSettings from './pickup-settings';
 import ManagementWorkspace, { managementSections, primaryManagementSections, ManagementNavigation } from './management-workspace';
 import type { ManagementSection } from './management-workspace';
+import './workspace-access.css';
 import CustomerAccount from './customer-account';
 import type { AccountSection } from './customer-account';
 import ReferralPrompt from './referral-prompt';
@@ -49,7 +53,7 @@ function CategoryIcon({ id, size = 22 }: { id: string; size?: number }) {
 }
 function Logo({ compact = false, name = 'Istanbul Kebab', logoId = '', onClick }: { compact?: boolean; name?: string; logoId?: string; onClick?: () => void }) {
   const className = `brand ${compact ? 'compact' : ''}`;
-  const content = <>{logoId ? <img className="business-brand-logo" src={`/api/photos?id=${logoId}`} alt={`Logo ${name}`} /> : <svg aria-hidden="true" viewBox="0 0 42 58"><g fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 3v51M12 5H30M7 13Q21 7 35 13L32 21Q21 26 10 21zM12 29Q21 34 30 29L27 37Q21 40 15 37zM17 44h8"/><path d="M4 15q17 7 34 0"/></g></svg>}<span>{name === 'Istanbul Kebab' ? <>Istanbul<strong>Kebab</strong></> : <strong className="custom-brand">{name}</strong>}</span></>;
+  const content = <>{logoId ? <img className="business-brand-logo" src={apiUrl('photos', { id: logoId })} alt={`Logo ${name}`} /> : <svg aria-hidden="true" viewBox="0 0 42 58"><g fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 3v51M12 5H30M7 13Q21 7 35 13L32 21Q21 26 10 21zM12 29Q21 34 30 29L27 37Q21 40 15 37zM17 44h8"/><path d="M4 15q17 7 34 0"/></g></svg>}<span>{name === 'Istanbul Kebab' ? <>Istanbul<strong>Kebab</strong></> : <strong className="custom-brand">{name}</strong>}</span></>;
   return onClick ? <button type="button" className={className} onClick={onClick} aria-label="Vai al menu">{content}</button> : <div className={className}>{content}</div>;
 }
 function FoodPhoto({ id, name, className = '' }: { id: string; name: string; className?: string }) {
@@ -61,8 +65,8 @@ function Modal({ title, onClose, children, wide = false }: { title: string; onCl
   return <AppModal title={title} onClose={onClose} wide={wide} icon={Icon}>{children}</AppModal>;
 }
 async function api(action?: string, data: Record<string, unknown> = {}) {
-  const response = await fetch('/api/studio', action ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, ...data }) } : { cache: 'no-store' });
-  const result = await response.json() as { error?: string; settings: Settings; orders: Order[]; order: Order };
+  const response = await fetch(apiUrl('studio'), action ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, ...data }) } : { cache: 'no-store' });
+  const result = await response.json() as { error?: string; settings: Settings; orders: Order[]; slotOccupancy?: Pick<Order, 'status' | 'pickup'>[]; order: Order };
   if (!response.ok) throw new Error(result.error ?? 'Operazione non riuscita.');
   return result;
 }
@@ -73,17 +77,21 @@ function chime() {
   setTimeout(() => void context.close(), 650);
 }
 
-export default function Studio() {
-  const [view, setView] = useState<View>('customer');
+const subscribeHydration = () => () => {};
+export default function Studio({ mode = 'demo', initialView = 'customer', canManage = true, initialSettings, venueSlug }: { mode?: 'demo' | 'live'; initialView?: View; canManage?: boolean; initialSettings?: Settings; venueSlug?: string }) {
+  const hydrated = useSyncExternalStore(subscribeHydration, () => true, () => false);
+  useEffect(() => { const url = new URL(location.href); const invite = url.searchParams.get('invito'); if (invite && /^[a-f0-9]{64}$/.test(invite)) sessionStorage.setItem('kebab-merchant-invite', invite); const section = url.searchParams.get('section'); if (canManage && section && managementSections.some(s => s.id === section)) { setManageTab(section as ManageTab); setView('manage'); } const id = url.searchParams.get('ordine'); if (id) { setTracking(id); setShowOrders(false); } }, []);
+  const [view, setView] = useState<View>(initialView);
   const [counterMode, setCounterMode] = useState(false);
   const [manageTab, setManageTab] = useState<ManageTab>('overview');
   const [showAccount, setShowAccount] = useState(false);
   const [accountSection, setAccountSection] = useState<AccountSection>('overview');
-  const [settings, setSettings] = useState<Settings>(defaultSettings);
-  const [draft, setDraft] = useState<Settings>(defaultSettings);
+  const [settings, setSettings] = useState<Settings>(() => initialSettings ?? defaultSettings());
+  const [draft, setDraft] = useState<Settings>(() => initialSettings ?? defaultSettings());
   const [dirty, setDirty] = useState(false); const dirtyRef = useRef(false); const draftRef = useRef(draft); draftRef.current = draft;
   const [saveError, setSaveError] = useState('');
   const [orders, setOrders] = useState<Order[]>([]);
+  const [slotOccupancy, setSlotOccupancy] = useState<Pick<Order, 'status' | 'pickup'>[]>([]);
   const [loading, setLoading] = useState(true); const [error, setError] = useState(''); const [toast, setToast] = useState('');
   const [busy, setBusy] = useState(false); const [lastSync, setLastSync] = useState('');
   const [category, setCategory] = useState('all'); const [query, setQuery] = useState('');
@@ -108,7 +116,7 @@ export default function Studio() {
     try {
       const result = await api();
       setSettings(result.settings); if (!dirtyRef.current) setDraft(result.settings);
-      setOrders(result.orders); setError(''); setLastSync(new Date().toISOString());
+      setOrders(result.orders); setSlotOccupancy(result.slotOccupancy ?? result.orders); setError(''); setLastSync(new Date().toISOString());
       if (seenIncoming.current && result.orders.some(order => order.status === 'received' && !seenIncoming.current!.has(order.id)) && soundRef.current) { try { chime(); } catch { /* The visual badge remains available. */ } }
       seenIncoming.current = new Set(result.orders.map(order => order.id));
     } catch (e) { setError(e instanceof Error ? e.message : 'Connessione interrotta.'); }
@@ -194,9 +202,10 @@ export default function Studio() {
   const draftBusiness = businessSettings(draft);
   const section = managementSections.find(item => item.id === manageTab);
   const shopOpen = settings.acceptingOrders && (!business.schedule.enabled || serviceOpen(settings));
-  return <div style={{ '--brand': business.identity.accent, '--orange': accessibleAccent(business.identity.accent), '--orange-hover': accessibleAccent(business.identity.accent) } as CSSProperties} className={`studio-shell${view === 'customer' ? ' is-customer' : ''}${view === 'kitchen' && fullscreen ? ' kds-fullscreen' : ''}${dirty ? ' has-management-draft' : ''}`}>
+  if (!hydrated) return <main className="workspace-welcome"><h1>{initialSettings?.name ?? 'Il tuo locale'}</h1><p>{mode === 'demo' ? 'Caricamento della demo…' : 'Caricamento…'}</p></main>;
+  return <WorkspaceProvider mode={mode}><div style={{ '--brand': business.identity.accent, '--orange': accessibleAccent(business.identity.accent), '--orange-hover': accessibleAccent(business.identity.accent) } as CSSProperties} className={`studio-shell${view === 'customer' ? ' is-customer' : ''}${view === 'kitchen' && fullscreen ? ' kds-fullscreen' : ''}${dirty ? ' has-management-draft' : ''}`}>
 
-    <div className="studio-bar"><div className="studio-bar-inner"><span className="studio-label"><Store size={15} /> KEBAB STUDIO <span className="demo-badge">DEMO</span></span><nav aria-label="Viste della demo">{([['customer', 'Cliente', Eye], ['kitchen', 'Cucina', ChefHat], ['manage', 'Gestione', Settings2]] as const).map(([id, label, Icon]) => <button key={id} className={view === id ? 'selected' : ''} onClick={() => setView(id)}><Icon size={15} />{label}{id === 'kitchen' && activeOrderCount > 0 && <span className="nav-count">{activeOrderCount}</span>}</button>)}</nav><span className="demo-desktop">Locale dimostrativo · nessun pagamento reale</span></div></div>
+    {mode === 'demo' ? <><div className="studio-bar"><div className="studio-bar-inner"><span className="studio-label"><Store size={15} /> KEBAB STUDIO <span className="demo-badge">DEMO</span></span><nav aria-label="Viste della demo">{([['customer', 'Cliente', Eye], ['kitchen', 'Cucina', ChefHat], ['manage', 'Gestione', Settings2]] as const).map(([id, label, Icon]) => <button key={id} className={view === id ? 'selected' : ''} onClick={() => setView(id)}><Icon size={15} />{label}{id === 'kitchen' && activeOrderCount > 0 && <span className="nav-count">{activeOrderCount}</span>}</button>)}</nav><span className="demo-desktop">Locale dimostrativo · nessun pagamento reale</span></div></div></> : canManage ? <header className="workspace-live-bar"><strong>{settings.name}</strong><nav aria-label="Viste del locale"><button aria-current={view === 'manage' ? 'page' : undefined} onClick={() => setView('manage')}><Settings2 size={20} />Gestione</button><button aria-current={view === 'kitchen' ? 'page' : undefined} onClick={() => setView('kitchen')}><ChefHat size={20} />Cucina</button>{venueSlug && <VenueControls slug={venueSlug}/>}</nav></header> : null}
     {error && <div className="connection-banner" role="alert"><AlertCircle size={18} />{error}<button onClick={() => void refresh()}>Riprova</button></div>}
     {view === 'customer' ? <div className={`customer-storefront${cart.length ? ' has-cart' : ''}${widgetOrder ? ' has-tracking' : ''}`}>
       <header className="shop-header"><div className="shop-header-inner"><div className="customer-identity"><Logo name={settings.name} logoId={business.identity.logoId} onClick={browseMenu} /><div className="customer-header-status" aria-label="Stato del servizio"><span className={`open-state ${!shopOpen ? 'paused' : ''}`}><i />{shopOpen ? 'Ordini aperti' : settings.acceptingOrders ? 'Locale chiuso' : 'Ordini in pausa'}</span><span><Clock3 size={14} /> Preparazione {settings.preparationMinutes} min</span></div></div><div className="customer-header-actions"><nav aria-label="Navigazione locale"><button className={!showAccount && !cartOpen && !tracking && !showOrders ? 'active' : ''} onClick={browseMenu} aria-label="Il menu"><Utensils className="customer-mobile-nav-icon" size={20} /><span>Il menu</span></button><button className={(showOrders || Boolean(tracking)) && !cartOpen ? 'active' : ''} onClick={() => { setShowAccount(false); setCartOpen(false); setTracking(null); setShowOrders(true); }} aria-label="I miei ordini"><ClipboardList className="customer-mobile-nav-icon" size={20} /><span>I miei ordini</span>{orders.length > 0 && <span className="little-count" key={orders.length}>{orders.length}</span>}</button>{business.accounts.enabled && <button className={showAccount ? 'active' : ''} onClick={() => { setAccountSection('overview'); setShowAccount(true); setCartOpen(false); setTracking(null); setShowOrders(false); }} aria-label="Il mio profilo"><UserRound className="customer-mobile-nav-icon" size={20} /><span>Profilo</span></button>}<button onClick={() => setInfo('about')} aria-label="Informazioni sul locale"><Info className="customer-mobile-nav-icon" size={20} /><span>Il locale</span></button></nav><button className={`bag-button${cartOpen ? ' active' : ''}`} onClick={() => setCartOpen(true)} aria-label={`Apri carrello, ${cartCount} prodotti`}><ShoppingBag size={21} /><span>Il tuo ordine</span><b key={cartCount}>{cartCount}</b></button></div></div></header>
@@ -205,7 +214,7 @@ export default function Studio() {
         <span><Clock3 size={14} /> Preparazione {settings.preparationMinutes} min</span>
       </div>
       <main className="shop-main">{counterMode && <div className="counter-banner"><Store size={19} /><strong>Ordine al banco</strong><button onClick={() => { setCounterMode(false); setView("kitchen"); }}>Torna in cucina</button></div>}
-        {showAccount ? <CustomerAccount initialSection={accountSection} settings={settings} onBack={browseMenu} onReorder={order => { setShowAccount(false); setReordering(order); }} onFavorite={line => { setCart(previous => [...previous, line]); setShowAccount(false); setCartOpen(true); }} /> : cartOpen ? <CheckoutPage settings={settings} orders={orders} cart={cart} setCart={setCart} counterMode={counterMode} onBack={browseMenu} onEdit={openProduct} onSuccess={async order => { setCart([]); clearCartStorage(); setCartOpen(false); setTracking(order.id); setShowOrders(false); setFreshlyConfirmed(true); setCounterMode(false); await refresh(); }} /> : currentOrder ? <OrderTrackingPage order={currentOrder} settings={settings} freshlyConfirmed={freshlyConfirmed} readySound={readySound} onToggleReadySound={toggleReadySound} onBack={() => { setTracking(null); setShowOrders(true); }} onHelp={() => setInfo('about')} onReorder={() => setReordering(currentOrder)} onContinueMenu={browseMenu} /> : showOrders ? <CustomerOrders orders={orders} settings={settings} loading={loading} tab={ordersTab} onTab={setOrdersTab} onOpen={setTracking} onReorder={setReordering} onBrowseMenu={browseMenu} readySound={readySound} onToggleReadySound={toggleReadySound} /> : <>
+        {showAccount ? <CustomerAccount initialSection={accountSection} settings={settings} onBack={browseMenu} onReorder={order => { setShowAccount(false); setReordering(order); }} onFavorite={line => { setCart(previous => [...previous, line]); setShowAccount(false); setCartOpen(true); }} /> : cartOpen ? <CheckoutPage settings={settings} orders={slotOccupancy} cart={cart} setCart={setCart} counterMode={counterMode} onBack={browseMenu} onEdit={openProduct} onSuccess={async order => { setOrders(previous => [order, ...previous.filter(item => item.id !== order.id)]); setCart([]); clearCartStorage(); setCartOpen(false); setTracking(order.id); setShowOrders(false); setFreshlyConfirmed(true); setCounterMode(false); await refresh(); }} /> : currentOrder ? <OrderTrackingPage order={currentOrder} settings={settings} freshlyConfirmed={freshlyConfirmed} readySound={readySound} onToggleReadySound={toggleReadySound} onBack={() => { setTracking(null); setShowOrders(true); }} onHelp={() => setInfo('about')} onReorder={() => setReordering(currentOrder)} onContinueMenu={browseMenu} /> : showOrders ? <CustomerOrders orders={orders} settings={settings} loading={loading} tab={ordersTab} onTab={setOrdersTab} onOpen={setTracking} onReorder={setReordering} onBrowseMenu={browseMenu} readySound={readySound} onToggleReadySound={toggleReadySound} /> : <>
 <CustomerMenu items={activeProducts} categories={activeCategories} loading={loading} onSelect={(id) => openProduct(id)} onInfo={() => setInfo('about')} onCredits={() => setInfo('credits')} cart={<aside className="cart-panel"><CartContents compact cart={cart} settings={settings} onEdit={openProduct} onChange={setCart} /><button className="primary full" disabled={!cart.length || pricedCart.some((p) => !p) || !settings.acceptingOrders} onClick={() => setCartOpen(true)}>{cart.length ? <>Vai al riepilogo <span>{euro(cartTotal)}</span></> : 'Scegli qualcosa di buono'}</button><p className="cart-footnote"><ShoppingBag size={14} /> Pagamento al ritiro · ordine di prova</p></aside>} />
         {widgetOrder && <OrderTrackingWidget order={widgetOrder} preparationMinutes={settings.preparationMinutes} onOpen={() => setTracking(widgetOrder.id)} />}
         </>}
@@ -219,7 +228,7 @@ export default function Studio() {
           <MenuManager value={draft} onChange={changeDraft} onEdit={(id, tab = 'product') => { setEditorTab(tab); setEditingProduct(id); }} onCreate={(categoryId, name) => setNewProduct({ id: 'custom-' + crypto.randomUUID(), categoryId, name })} />
         </>}
       </>}
-        {view === 'manage' && <footer className="footer workspace-footer"><span><strong>{settings.name}</strong><span>Buono, semplice, come piace a te.</span></span><div><button onClick={() => setInfo('about')}>Informazioni e allergeni</button><button onClick={() => setInfo('credits')}>Foto e crediti</button><span>Demo Kebab Studio</span></div></footer>}
+        {view === 'manage' && <footer className="footer workspace-footer"><span><strong>{settings.name}</strong><span>Buono, semplice, come piace a te.</span></span><div><button onClick={() => setInfo('about')}>Informazioni e allergeni</button><button onClick={() => setInfo('credits')}>Foto e crediti</button>{mode === 'demo' && <span>Demo Kebab Studio</span>}</div></footer>}
       </main></div>}
     {dirty && view !== 'customer' && !(view === 'kitchen' && fullscreen) && <div className="management-savebar" role="region" aria-label="Modifiche da salvare"><div><strong>Modifiche da salvare</strong><small>Tutte le sezioni · puoi cambiare pagina senza perderle.</small>{saveError && <p role="alert">{saveError}</p>}</div><div><button className="secondary" disabled={busy} onClick={discardDraft}>Annulla modifiche</button><button className="primary" disabled={busy || loading} onClick={() => void save()}><Save size={17} />{busy ? 'Salvataggio…' : 'Salva tutto'}</button></div></div>}
     {selected && configuredProduct(settings, selected) && <ProductFlow key={`${selected}-${editLine}`} product={configuredProduct(settings, selected)!} settings={settings} initial={editLine !== null ? cart[editLine] : undefined} onClose={() => { setSelected(null); if (returnToCheckout) setCartOpen(true); }} onAdd={addLine} />}
@@ -230,7 +239,7 @@ export default function Studio() {
     {info && <Modal title={info === 'credits' ? 'Le immagini del menu' : 'Un menu trasparente'} onClose={() => setInfo(null)} wide={info === 'credits'}>{info === 'credits' ? <><p>Foto illustrative di categoria, non fotografie dei prodotti di un locale torinese. Ogni gestore dovrà scegliere immagini corrispondenti al proprio prodotto.</p><div className="credits-grid">{photoAssets.map((asset) => <div key={asset.id}><FoodPhoto id={asset.id} name={asset.title} /><strong>{asset.author}</strong><a href={asset.pageUrl} target="_blank" rel="noreferrer">Fonte originale <ExternalLink size={12} /></a><a href={asset.licenseUrl} target="_blank" rel="noreferrer">{asset.license}</a><small>{asset.modifications}</small></div>)}</div></> : <InfoContent settings={settings} />}</Modal>}
     {view === 'customer' && business.accounts.enabled && business.referrals.enabled && !loading && !error && !showAccount && !cartOpen && !selected && !info && !tracking && !showOrders && cart.length === 0 && <ReferralPrompt key={`${settings.name}:${business.referrals.rewardCents}:${business.referrals.paidMonths}`} venueName={settings.name} config={business.referrals} onExplore={() => { setAccountSection('invites'); setShowAccount(true); setCartOpen(false); setTracking(null); setShowOrders(false); }} />}
     {toast && <div className="toast" role="status"><CheckCircle2 size={19} />{toast}<button onClick={() => setToast('')} aria-label="Chiudi avviso"><X size={16} /></button></div>}
-  </div>;
+  </div></WorkspaceProvider>;
 }
 
 const auditLabels: Record<string, string> = { menu_found: 'Menu trovato', menu_matched: 'Già raccolto', ambiguous: 'Sede da chiarire', menu_not_found_online: 'Menu non reperito' };

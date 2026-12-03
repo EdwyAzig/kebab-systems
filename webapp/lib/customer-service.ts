@@ -6,17 +6,18 @@ import { allocateLoyaltyPoints, loyaltyBalance, safeFavorite } from './business-
 import type { Reward } from './business-domain';
 import { readRecord, writeRecord } from './platform-store';
 import { isPublicDemoAuth } from './runtime';
+import { workspaceScope } from './workspace-scope';
 
 export type CustomerProfile = { id: string; name: string; createdAt: string; consentMarketing: boolean; favorites: { id: string; ownerId: string; venueName: string; title: string; line: CartLine }[]; venues: { id: string; name: string }[]; referralCode: string };
 export type { Referral } from './referral-domain';
 import type { Referral } from './referral-domain';
-export type VenueState = { rewards: Reward[]; referrals: Referral[]; claims: { code: string; key: string; createdAt: string }[] };
+export type VenueState = { rewards: Reward[]; referrals: Referral[]; claims: { code: string; key: string; createdAt: string }[]; referralRevisions?: Record<string, number> };
 export const emptyVenueState = (): VenueState => ({ rewards: [], referrals: [], claims: [] });
 export async function identityId(user: ChatGPTUser) {
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(user.userId));
   return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
-export function demoIdentity(user: ChatGPTUser) { return isPublicDemoAuth() || user.email.endsWith('@sites.test'); }
+export function demoIdentity(_user: ChatGPTUser) { return workspaceScope() ? workspaceScope()!.mode === 'demo' : isPublicDemoAuth(); }
 export async function customerProfile(user: ChatGPTUser) { return readRecord<CustomerProfile>('customer', await identityId(user), user.userId); }
 export async function venueState(ownerId: string) { return readRecord<VenueState>('business', ownerId, ownerId); }
 export async function mutateVenue<T>(ownerId: string, mutation: (state: VenueState) => T): Promise<T> {

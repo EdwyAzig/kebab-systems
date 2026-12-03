@@ -1,4 +1,6 @@
 'use client';
+import { useDemo } from './workspace-client';
+import { paymentLabel } from '../lib/payment-display';
 
 import { ArrowLeft, Bell, BellOff, Check, Clock3, HelpCircle, Store, Wallet } from 'lucide-react';
 import { euro } from '../lib/catalog';
@@ -14,6 +16,7 @@ import {
   pickupLabel,
   trackingSteps,
 } from '../lib/order-display';
+import OrderPayment from './order-payment';
 import OrderLineThumb from './order-line-thumb';
 import OrderStatusBadge from './order-status-badge';
 
@@ -38,6 +41,7 @@ export default function OrderTrackingPage({
   readySound?: boolean;
   onToggleReadySound?: () => void;
 }) {
+  const demo = useDemo();
   const position = trackingSteps.indexOf(order.status);
   const late = isPickupLate(order);
   const pickupDigits = pickupLabel(order).replace(/^#/, '');
@@ -53,6 +57,7 @@ export default function OrderTrackingPage({
         <OrderStatusBadge status={order.status} />
       </header>
 
+      {order.paymentProvider && unpaid && <OrderPayment order={order} autoStart={freshlyConfirmed}/>}
       {showSound && (
         <button
           type="button"
@@ -144,7 +149,7 @@ export default function OrderTrackingPage({
         <Wallet size={20} />
         <div>
           <strong>{unpaid ? 'Pagamento al ritiro' : order.paymentStatus === 'refunded' ? 'Rimborso' : 'Pagamento registrato'}</strong>
-          <span>{unpaid ? 'Importo ancora da pagare · demo, nessun addebito reale' : order.paymentStatus === 'refunded' ? 'Gestito dal locale' : 'Confermato dal locale'}</span>
+          <span>{paymentLabel(order, demo)}</span>
         </div>
         <em>{unpaid ? 'Da pagare' : order.paymentStatus === 'refunded' ? 'Rimborsato' : 'Pagato'}</em>
       </div>

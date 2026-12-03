@@ -105,7 +105,7 @@ export function formatSlotDayLabel(iso: string, now = new Date()): string {
   return isToday ? `Oggi · ${capitalized}` : capitalized;
 }
 
-export function countOrdersInSlot(orders: Order[], startIso: string, slotMinutes: number): number {
+export function countOrdersInSlot(orders: Pick<Order, 'status' | 'pickup'>[], startIso: string, slotMinutes: number): number {
   const start = new Date(startIso).getTime();
   const end = start + slotMinutes * 60_000;
   return orders.filter((order) => {
@@ -125,7 +125,7 @@ function earliestSlotMinutes(settings: Settings, now: Date): number {
 
 export function listAvailableSlots(
   settings: Settings,
-  orders: Order[],
+  orders: Pick<Order, 'status' | 'pickup'>[],
   now: Date = new Date(),
 ): PickupSlot[] {
   if (!settings.scheduledPickupEnabled) return [];
@@ -168,7 +168,7 @@ export function resolvePickupAt(
 export function validatePickupChoice(
   settings: Settings,
   pickup: string,
-  orders: Order[],
+  orders: Pick<Order, 'status' | 'pickup'>[],
   now: Date = new Date(),
 ): string {
   if (pickup === 'asap') {

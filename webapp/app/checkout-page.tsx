@@ -1,4 +1,6 @@
 'use client';
+import { apiUrl } from './api-url';
+import { useDemo } from './workspace-client';
 
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -28,7 +30,7 @@ import { serviceOpen } from '../lib/service-calendar';
 import { SettingField } from './business-ui';
 
 async function placeOrder(payload: Record<string, unknown>) {
-  const response = await fetch('/api/studio', {
+  const response = await fetch(apiUrl('studio'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ action: 'order', order: payload }),
@@ -49,7 +51,7 @@ export default function CheckoutPage({
   onSuccess,
 }: {
   settings: Settings;
-  orders: Order[];
+  orders: Pick<Order, 'status' | 'pickup'>[];
   cart: CartLine[];
   setCart: (cart: CartLine[]) => void;
   counterMode: boolean;
@@ -57,6 +59,10 @@ export default function CheckoutPage({
   onEdit: (id: string, index: number) => void;
   onSuccess: (order: Order) => void;
 }) {
+  const demo = useDemo();
+  const [onlineOptions, setOnlineOptions] = useState<{ id: string; mode: 'test' | 'live' }[]>([]);
+  const [paymentProvider, setPaymentProvider] = useState('');
+  useEffect(() => { if (!demo) void fetch(apiUrl('order-payment')).then(r => r.json()).then(b => setOnlineOptions((b as { options?: { id: string; mode: 'test' | 'live' }[] }).options ?? [])).catch(() => {}); }, [demo]);
   const [name, setName] = useState(() => {
     if (counterMode) return 'Cliente al banco';
     return loadRememberedName().name;
@@ -91,7 +97,7 @@ export default function CheckoutPage({
   const pickup = mode === 'asap' ? 'asap' : selectedSlot ?? '';
   useEffect(() => {
     key.current = crypto.randomUUID();
-  }, [cart, name, pickup, note, coupon]);
+  }, [cart, name, pickup, note, coupon, paymentProvider]);
 
   const lines = cart.map((line) => {
     try {
@@ -107,7 +113,7 @@ export default function CheckoutPage({
   const nameValid = name.trim().length > 0 && name.trim().length <= 50;
   const asapAvailable = !businessSettings(settings).schedule.enabled || (serviceOpen(settings) && serviceOpen(settings, new Date(Date.now() + settings.preparationMinutes * 60000)));
   const slotValid = mode === 'asap' ? asapAvailable : listAvailableSlots(settings, orders).some(slot => slot.startIso === selectedSlot);
-  const paymentError = !paymentRules.payAtPickup || (!paymentRules.cashAtPickup && !paymentRules.cardAtPickup) ? 'Il locale non ha un pagamento disponibile per nuovi ordini.' : paymentRules.minimumOrderCents > subtotal ? `Spesa minima del locale: ${euro(paymentRules.minimumOrderCents)}.` : paymentRules.maximumPickupCents > 0 && total > paymentRules.maximumPickupCents ? `Il limite per il pagamento al ritiro è ${euro(paymentRules.maximumPickupCents)}. Contatta il locale per un ordine più grande.` : '';
+  const paymentError = paymentProvider && total < 50 ? 'Per questo importo scegli il pagamento al ritiro.' : !paymentProvider && (!paymentRules.payAtPickup || (!paymentRules.cashAtPickup && !paymentRules.cardAtPickup)) ? 'Il locale non ha un pagamento disponibile per nuovi ordini.' : paymentRules.minimumOrderCents > subtotal ? `Spesa minima del locale: ${euro(paymentRules.minimumOrderCents)}.` : !paymentProvider && paymentRules.maximumPickupCents > 0 && total > paymentRules.maximumPickupCents ? `Il limite per il pagamento al ritiro è ${euro(paymentRules.maximumPickupCents)}. Contatta il locale per un ordine più grande.` : '';
   const nextRequired = unavailable ? 'cart' : !slotValid ? 'pickup' : !nameValid ? 'name' : null;
   const canConfirm =
     cart.length > 0 &&
@@ -115,8 +121,8 @@ export default function CheckoutPage({
     settings.acceptingOrders &&
     !paymentError &&
     !busy;
-  const actionLabel = paymentError ? 'Ordine non disponibile' : busy ? 'Conferma in corso…' : !settings.acceptingOrders ? 'Ordini in pausa' : nextRequired === 'cart' ? 'Controlla i prodotti' : nextRequired === 'pickup' ? 'Scegli l’orario' : nextRequired === 'name' ? 'Inserisci il nome' : 'Conferma ordine';
-  const actionHint = nextRequired === 'cart' ? 'Rimuovi o modifica i prodotti non disponibili.' : nextRequired === 'pickup' ? 'Seleziona un orario disponibile per il ritiro.' : nextRequired === 'name' ? 'Serve un nome per chiamarti al banco.' : 'Ordine di prova · pagamento al ritiro.';
+  const actionLabel = paymentError ? 'Ordine non disponibile' : busy ? 'Conferma in corso…' : !settings.acceptingOrders ? 'Ordini in pausa' : nextRequired === 'cart' ? 'Controlla i prodotti' : nextRequired === 'pickup' ? 'Scegli l’orario' : nextRequired === 'name' ? 'Inserisci il nome' : paymentProvider ? 'Conferma e paga' : 'Conferma ordine';
+  const actionHint = nextRequired === 'cart' ? 'Rimuovi o modifica i prodotti non disponibili.' : nextRequired === 'pickup' ? 'Seleziona un orario disponibile per il ritiro.' : nextRequired === 'name' ? 'Serve un nome per chiamarti al banco.' : demo ? 'Ordine di prova · pagamento al ritiro.' : paymentProvider ? 'Pagamento sicuro sul sito del fornitore.' : 'Paghi quando ritiri.';
 
   function reveal(target: 'name' | 'pickup' | 'cart') {
     const element = target === 'name' ? nameRef.current : target === 'pickup' ? pickupRef.current : summaryRef.current;
@@ -146,7 +152,7 @@ export default function CheckoutPage({
   }
   async function applyCode() {
     setCouponBusy(true); setCouponError('');
-    try { const result = await businessApi<{ discountCents: number }>('quote', { lines: cart, key: key.current, ...(codeType === 'promotion' ? { promotionCode: code.trim().toUpperCase() } : { rewardCode: code.trim().toUpperCase() }) }); setCoupon({ code: code.trim().toUpperCase(), type: codeType, discountCents: result.discountCents }); }
+    try { const result = await businessApi<{ discountCents: number }>('quote', { lines: cart, key: key.current, ...(paymentProvider ? { paymentProvider } : {}), ...(codeType === 'promotion' ? { promotionCode: code.trim().toUpperCase() } : { rewardCode: code.trim().toUpperCase() }) }); setCoupon({ code: code.trim().toUpperCase(), type: codeType, discountCents: result.discountCents }); }
     catch (error) { setCoupon(null); setCouponError(error instanceof Error ? error.message : 'Codice non applicabile.'); }
     finally { setCouponBusy(false); }
   }
@@ -173,6 +179,7 @@ export default function CheckoutPage({
         expectedTotalCents: total,
         key: key.current,
         channel: counterMode ? 'counter' : 'web',
+        ...(paymentProvider ? { paymentProvider } : {}),
         ...(coupon?.type === 'promotion' ? { promotionCode: coupon.code } : coupon?.type === 'reward' ? { rewardCode: coupon.code } : {}),
         ...(note.trim() ? { customerNote: note.trim() } : {}),
       });
@@ -373,15 +380,15 @@ export default function CheckoutPage({
               <Wallet size={18} aria-hidden="true" />
               Pagamento
             </h2>
-            <div className="payment-option checkout-payment-card">
+            <label className="payment-option checkout-payment-card"><input type="radio" name="payment" checked={!paymentProvider} onChange={() => setPaymentProvider('')} disabled={!paymentRules.payAtPickup || (!paymentRules.cashAtPickup && !paymentRules.cardAtPickup)}/>
               <ShoppingBag size={23} />
               <span>
                 <strong>{paymentRules.payAtPickup ? 'Paghi al ritiro' : 'Pagamento al ritiro non disponibile'}</strong>
                 <small>{paymentRules.payAtPickup ? [paymentRules.cashAtPickup ? 'Contanti' : '', paymentRules.cardAtPickup ? 'POS del locale' : ''].filter(Boolean).join(' o ') : 'Contatta il locale per completare l’ordine.'}</small>
               </span>
-              <CheckCircle2 size={20} />
-            </div>
-            <p className="checkout-field-hint">Nessun addebito online nella demo.</p>
+            </label>
+            {onlineOptions.map(option => <label className="payment-option checkout-payment-card" key={option.id}><input type="radio" name="payment" checked={paymentProvider === option.id} onChange={() => setPaymentProvider(option.id)}/><img src={`/payment-logos/providers/${option.id}.svg`} alt={option.id} width={80} height={28}/><span><strong>Paga online</strong>{option.mode === 'test' && <small>Prova · nessun addebito reale</small>}</span></label>)}
+            {demo && <p className="checkout-field-hint">Ordine dimostrativo, nessun addebito online.</p>}
           </section>
           <section className="checkout-section">
             <h2 className="checkout-section-title">Hai un codice sconto o un premio?</h2>

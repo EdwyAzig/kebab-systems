@@ -1,14 +1,17 @@
+import { withDemo } from '../../../lib/demo-context';
+import { workspaceOwner, workspaceScope } from '../../../lib/workspace-scope';
 import { getChatGPTUser } from '../../chatgpt-auth';
 import { getPhoto, putPhoto } from '../../../lib/photo-store';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET(request: Request) {
+export async function GET(request: Request): Promise<Response> {
+  if (!workspaceScope()) return withDemo(() => GET(request));
   const user = await getChatGPTUser();
   if (!user) return new Response('Non autorizzato', { status: 401 });
   const id = new URL(request.url).searchParams.get('id') ?? '';
   if (!/^upload-[a-f0-9-]{36}$/.test(id)) return new Response('Foto non trovata', { status: 404 });
-  const item = await getPhoto(user.userId, id);
+  const item = await getPhoto(workspaceOwner(user.userId), id);
   if (!item) return new Response('Foto non trovata', { status: 404 });
   return new Response(item.body as BodyInit, {
     headers: {
@@ -19,7 +22,8 @@ export async function GET(request: Request) {
   });
 }
 
-export async function POST(request: Request) {
+export async function POST(request: Request): Promise<Response> {
+  if (!workspaceScope()) return withDemo(() => POST(request));
   const user = await getChatGPTUser();
   if (!user) return Response.json({ error: 'Accedi per caricare una foto.' }, { status: 401 });
   const origin = request.headers.get('origin');
@@ -37,7 +41,7 @@ export async function POST(request: Request) {
   if (!png && !jpeg && !webp) return Response.json({ error: 'Scegli un file JPG, PNG o WebP.' }, { status: 400 });
   const contentType = png ? 'image/png' : jpeg ? 'image/jpeg' : 'image/webp';
   const id = `upload-${crypto.randomUUID()}`;
-  const saved = await putPhoto(user.userId, id, data, contentType);
+  const saved = await putPhoto(workspaceOwner(user.userId), id, data, contentType);
   if (!saved) return Response.json({ error: 'Archivio foto non disponibile.' }, { status: 503 });
   return Response.json({ id }, { headers: { 'Cache-Control': 'no-store' } });
 }

@@ -1,6 +1,8 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 @import "./option-settings.css";
 @import "./product-preview.css";
+@source "./";
+@source "../components";
 
 /* Shared visual system: warm orange, crisp surfaces, quiet motion. */
 :root {
@@ -255,3 +257,5 @@ button.brand{appearance:none;border:0;background:transparent;padding:0;margin:0;
  .kebab-builder .flow-next{min-width:110px}
 }
 @media(max-height:740px) and (max-width:650px){.kebab-builder .flow-visual{height:225px}.kebab-stage{top:40px;bottom:32px}.kebab-layer-toggle{min-height:32px;bottom:18px}}
+/* Il nome lungo del locale resta nello spazio del marchio anche a 320 px. */
+.customer-identity .brand{min-width:0;max-width:100%}.customer-identity .brand>span{min-width:0}.customer-identity .brand .custom-brand{max-width:100%;overflow-wrap:anywhere}@media(max-width:700px){.customer-identity .brand .custom-brand{font-size:clamp(.85rem,3.8vw,1.05rem);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}

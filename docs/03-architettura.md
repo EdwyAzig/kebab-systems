@@ -6,7 +6,7 @@ Una sola applicazione serve più locali. La configurazione del ristorante determ
 
 ## Scelta di partenza
 
-La demo in `webapp/` usa React 19 e TypeScript. In locale lo sviluppo passa da Vinext/Vite e Cloudflare Workers: D1 conserva impostazioni e ordini, R2 le fotografie, il runtime Sites fornisce l'identità (simulata su loopback). La demo pubblica su Netlify usa `next build`, Netlify Blobs per gli stessi dati e un proprietario demo condiviso, sempre etichettato come demo (D29). Non è ancora l'isolamento multi-locale di produzione.
+La demo in `webapp/` usa React 19 e TypeScript. In locale lo sviluppo passa da Vinext/Vite e Cloudflare Workers: D1 conserva impostazioni e ordini quando Supabase non è configurato; con `KEBAB_PERSISTENCE=supabase` (D37) impostazioni, ordini e record piattaforma usano un Postgres Supabase unico per la piattaforma, isolato per locale. R2 resta per le fotografie; il runtime Sites fornisce l'identità (simulata su loopback). La demo pubblica su Netlify usa `next build`, Netlify Blobs per gli stessi dati e un proprietario demo condiviso, sempre etichettato come demo (D29).
 
 Ogni richiesta della demo controlla l'identità sul server. I dati appartengono all'utente autenticato e le foto caricate sono lette attraverso un'API che verifica il proprietario. L'archivio D1 dell'anteprima locale resta sul PC ed è separato dall'ambiente ospitato. I tre ruoli non sono ancora account staff distinti: il selettore delle viste serve a provare il flusso nello stesso spazio privato. L'isolamento per locale e ruolo previsto sotto resta un requisito del servizio pubblico. Nessuna chiave privata o autorità sul prezzo risiede nel client.
 
@@ -86,7 +86,7 @@ Salvare gli istanti in UTC e presentare orari nel fuso del locale, inizialmente 
 
 ## Pagamenti e aggiornamenti
 
-Valutare Stripe Connect con incassi sul conto collegato del ristorante; il tipo di addebito, l'onboarding e la responsabilità dei rimborsi saranno definiti in PAY-001. Riferimento: [direct charges](https://docs.stripe.com/connect/direct-charges). Il canone SaaS è distinto dagli acquisti di cibo. Nessun abbonamento o account live è stato creato.
+Stripe Connect (Accounts v2, addebiti diretti, dashboard full) è il primo gateway piattaforma (D36 / PAY-001). Onboarding e PaymentIntent sul server; conferma solo da webhook firmato. Riferimento: [direct charges](https://docs.stripe.com/connect/direct-charges). Il canone SaaS è distinto dagli acquisti di cibo. Senza `STRIPE_SECRET_KEY` di test il collegamento resta disattivato; nessun account live è stato creato.
 
 La conferma di pagamento arriva da eventi verificati sul server, non dal ritorno del browser alla pagina di successo. Deduplicare gli eventi e gestire consegne ripetute o fuori ordine, seguendo [webhook Stripe](https://docs.stripe.com/webhooks) e [richieste idempotenti](https://docs.stripe.com/api/idempotent_requests). Costi e disponibilità dei wallet vanno controllati sull'account e sulla configurazione effettivi.
 
@@ -99,3 +99,8 @@ Accessi e isolamento verificati con due locali, backup con ripristino provato, g
 ## Preparazione per quantità e richiami (D33)
 
 La preferenza business.kitchen.batchPreparationEnabled è booleana e disattiva in assenza di dati precedenti. Il riepilogo è derivato dalle righe ancora da preparare di comande accettate; la chiave comprende snapshot della ricetta, selezioni, esclusioni e allergeni. Le note libere isolano la riga per comanda. Gli aggiornamenti usano gli endpoint prep esistenti con autorizzazione del locale e controllo versione; operazioni su più comande possono riuscire parzialmente e richiedono rilettura. Nessuna promozione automatica a pronto, nessuna modifica allo stato pagamento. I richiami sono derivati da createdAt, statusAt e pickup e richiedono la vista aperta.
+
+
+## Evoluzione D38 — configurazione della piattaforma
+
+I percorsi reali risolvono sessione e locale sul server; le API legacy e /api/demo usano esclusivamente lo spazio dimostrativo. Configurazioni dei fornitori e token OAuth sono cifrati; la configurazione iniziale è riservata in /piattaforma. Stripe usa Checkout ospitato con addebiti diretti; sono predisposti anche Mollie OAuth e PayPal Multiparty. Conferma canonica, controllo conto/importo/valuta e registri condizionali governano ordini e premi. Il checkout del canone è separato dagli acquisti di cibo. I dettagli, l’installazione unica, le verifiche e i casi ancora da collaudare sono in [docs/30](30-piattaforma-pagamenti-accessi.md). La migrazione atomica è predisposta, non applicata al database remoto.

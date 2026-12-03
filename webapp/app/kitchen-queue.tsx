@@ -1,4 +1,6 @@
 'use client';
+import { useDemo } from './workspace-client';
+import { paymentLabel } from '../lib/payment-display';
 import { AlertCircle, ChevronRight, Clock3, MessageSquare } from 'lucide-react';
 import type { Order } from '../lib/domain';
 import { kitchenAttention, kitchenPickupLabel, kitchenTimer, prepProgress } from '../lib/kitchen';
@@ -8,6 +10,7 @@ export default function KitchenQueue({ orders, now, preparationMinutes, busy, on
   orders: Order[]; now: number; preparationMinutes: number; busy: boolean;
   onOpen: (order: Order) => void; onAccept: (order: Order) => void;
 }) {
+  const demo = useDemo();
   return <div className="order-queue">{orders.map(order => {
     const timer = kitchenTimer(order, 5, now); const reminder = kitchenAttention(order, preparationMinutes, now);
     const progress = prepProgress(order);
@@ -21,7 +24,7 @@ export default function KitchenQueue({ orders, now, preparationMinutes, busy, on
         {(order.customerNote || order.lines.some(line => line.note)) && <div className="queue-warning note"><MessageSquare size={15} /><span>{[order.customerNote, ...order.lines.filter(line => line.note).map(line => line.name + ': ' + line.note)].filter(Boolean).join(' · ')}</span></div>}
         {reminder && <p className="queue-reminder"><AlertCircle size={14} />{reminder}</p>}
       </button>
-      <footer><span className={order.paymentStatus === 'paid' ? 'paid' : ''}>{order.paymentStatus === 'paid' ? 'Pagato · demo' : order.paymentStatus === 'refunded' ? 'Rimborsato · demo' : 'Da pagare · demo'}</span>{order.status === 'received' ? <button className="primary" disabled={busy} onClick={() => onAccept(order)}>Accetta</button> : <button className="queue-detail-action" onClick={() => onOpen(order)}>{order.status === 'preparing' ? 'Apri e completa' : order.status === 'ready' ? 'Controlla ritiro' : 'Dettagli'}<ChevronRight size={17} /></button>}</footer>
+      <footer><span className={order.paymentStatus === 'paid' ? 'paid' : ''}>{paymentLabel(order, demo)}</span>{order.status === 'received' ? <button className="primary" disabled={busy || Boolean(order.paymentProvider && order.paymentStatus !== 'paid')} onClick={() => onAccept(order)}>Accetta</button> : <button className="queue-detail-action" onClick={() => onOpen(order)}>{order.status === 'preparing' ? 'Apri e completa' : order.status === 'ready' ? 'Controlla ritiro' : 'Dettagli'}<ChevronRight size={17} /></button>}</footer>
     </article>;
   })}</div>;
 }

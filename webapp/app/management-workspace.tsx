@@ -1,31 +1,29 @@
 'use client';
-import { ArrowRight, BarChart3, BookOpen, ClipboardList, Hammer, Search, Settings2, ShoppingBasket, Users } from 'lucide-react';
+import { BarChart3, BookOpen, Building2, ChefHat, ClipboardList, Clock3, Gift, Search, Settings2, ShoppingBag, Store, TicketPercent, UserRound, Users, Wallet } from 'lucide-react';
 import type { Settings } from '../lib/catalog';
 import type { Order } from '../lib/domain';
+import SubscriptionPanel from './subscription-panel';
+import { useDemo } from './workspace-client';
 import CompanySettings from './company-settings';
 import PaymentSettings from './payment-settings';
 import PromotionManager from './promotion-manager';
 import CustomerPrograms from './customer-programs';
 import BusinessDashboard from './business-dashboard';
 import PackingSettings from './packing-settings';
-import DeferredWork from './deferred-work';
 
 export const managementSections = [
-  { id: 'overview', group: 'overview', label: 'Panoramica', description: 'Il servizio di oggi e le prossime cose da fare.' },
-  { id: 'menu', group: 'menu', label: 'Il mio menù', description: 'Prodotti, disponibilità e prezzi, in un solo posto.' },
-  { id: 'promotions', group: 'customers', label: 'Promozioni', description: 'Un buon motivo per tornare nel tuo locale.' },
-  { id: 'customers', group: 'customers', label: 'Fedeltà', description: 'Trasforma gli ordini dei clienti in piccoli premi.' },
-  { id: 'profiles', group: 'customers', label: 'Profili cliente', description: 'Ordini e preferiti accompagnano i clienti che ritornano.' },
-  { id: 'referrals', group: 'customers', label: 'Invita un locale', description: 'Regole e verifica delle segnalazioni alla piattaforma.' },
-  { id: 'restaurant', group: 'settings', label: 'Dati del locale', description: 'La tua identità, ovunque i clienti ti incontrano.' },
-  { id: 'hours', group: 'settings', label: 'Orari e chiusure', description: 'La settimana abituale e le eccezioni al calendario.' },
-  { id: 'service', group: 'settings', label: 'Ordini e ritiro', description: 'Tempi, fasce e capacità del tuo servizio.' },
-  { id: 'payments', group: 'settings', label: 'Pagamenti', description: 'Gestisci il ritiro e valuta i servizi online.' },
-  { id: 'packing', group: 'settings', label: 'Cucina', description: 'Scegli come controllare gli ordini prima del ritiro.' },
-  { id: 'tools', group: 'settings', label: 'Altri strumenti', description: 'Riferimenti utili e funzioni previste per il locale.' },
-  { id: 'operations', group: 'settings', label: 'Controlli operativi', description: 'Le attività da realizzare nella prossima fase.' },
-  { id: 'counter', group: 'settings', label: 'Banco rapido', description: 'Il prossimo spazio per lavorare al banco.' },
-  { id: 'research', group: 'menu', label: 'Ricerca Torino', description: 'Menù e prodotti osservati nelle fonti pubbliche.' },
+  { id: 'overview', group: 'overview', label: 'Panoramica', shortLabel: 'Oggi', icon: BarChart3, description: 'Il servizio di oggi.' },
+  { id: 'menu', group: 'menu', label: 'Il mio menù', shortLabel: 'Menù', icon: BookOpen, description: 'Prodotti, prezzi e disponibilità.' },
+  { id: 'promotions', group: 'customers', label: 'Promozioni', shortLabel: 'Offerte', icon: TicketPercent, description: 'Crea e gestisci gli sconti.' },
+  { id: 'customers', group: 'customers', label: 'Fedeltà', shortLabel: 'Punti', icon: Gift, description: 'Punti e premi del locale.' },
+  { id: 'profiles', group: 'customers', label: 'Profili cliente', shortLabel: 'Profili', icon: UserRound, description: 'Ordini e preferiti dei clienti.' },
+  { id: 'referrals', group: 'customers', label: 'Invita un locale', shortLabel: 'Inviti', icon: Store, description: 'Segnalazioni e premi.' },
+  { id: 'restaurant', group: 'settings', label: 'Dati del locale', shortLabel: 'Dati', icon: Building2, description: 'Nome, logo e contatti.' },
+  { id: 'hours', group: 'settings', label: 'Orari e chiusure', shortLabel: 'Orari', icon: Clock3, description: 'Aperture e chiusure.' },
+  { id: 'service', group: 'settings', label: 'Ordini e ritiro', shortLabel: 'Ritiro', icon: ShoppingBag, description: 'Tempi e fasce di ritiro.' },
+  { id: 'payments', group: 'settings', label: 'Pagamenti', shortLabel: 'Pagamenti', icon: Wallet, description: 'Collega i servizi di incasso.' },
+  { id: 'packing', group: 'settings', label: 'Cucina', shortLabel: 'Cucina', icon: ChefHat, description: 'Preparazione e confezionamento.' },
+  { id: 'research', group: 'menu', label: 'Ricerca Torino', shortLabel: 'Ricerca', icon: Search, description: 'Menù e fonti pubbliche.' },
 ] as const;
 export type ManagementSection = typeof managementSections[number]['id'];
 export const primaryManagementSections = [
@@ -38,25 +36,20 @@ export const primaryManagementSections = [
 
 export function ManagementNavigation({ section, onNavigate }: { section: ManagementSection; onNavigate: (section: ManagementSection) => void }) {
   const group = managementSections.find(item => item.id === section)?.group;
-  const items = managementSections.filter(item => item.group === group && !['overview', 'menu', 'research', 'operations', 'counter'].includes(item.id));
+  const items = managementSections.filter(item => item.group === group && !['overview', 'menu', 'research'].includes(item.id));
   if (!items.length) return null;
-  return <nav className="management-subnav" aria-label={group === 'customers' ? 'Clienti e promozioni' : 'Impostazioni del locale'}><label className="management-section-picker"><span>{group === 'customers' ? 'Clienti e promozioni' : 'Impostazioni'}</span><select aria-label="Sezione gestione" value={['operations', 'counter'].includes(section) ? 'tools' : section} onChange={event => onNavigate(event.target.value as ManagementSection)}>{items.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>{items.map(item => <button key={item.id} aria-current={section === item.id || (item.id === 'tools' && ['operations', 'counter'].includes(section)) ? 'page' : undefined} onClick={() => onNavigate(item.id)}>{item.label}</button>)}</nav>;
+  return <nav className={`management-subnav icon-navigation has-${items.length}`} aria-label={group === 'customers' ? 'Clienti e promozioni' : 'Impostazioni del locale'}>{items.map(item => <button key={item.id} aria-label={item.label} aria-current={section === item.id ? 'page' : undefined} onClick={() => onNavigate(item.id)}><item.icon size={23} aria-hidden="true" /><span className="management-label-full">{item.label}</span><span className="management-label-short">{item.shortLabel}</span></button>)}</nav>;
 }
 
 export default function ManagementWorkspace({ section, value, orders, onChange, onNavigate, onOrders }: { section: ManagementSection; value: Settings; orders: Order[]; onChange: (value: Settings) => void; onNavigate: (section: ManagementSection) => void; onOrders: () => void }) {
+  const demo = useDemo();
   switch (section) {
     case 'overview': return <BusinessDashboard value={value} orders={orders} onNavigate={onNavigate} onOrders={onOrders} />;
-    case 'restaurant': case 'hours': case 'service': return <CompanySettings section={section === 'restaurant' ? 'identity' : section === 'hours' ? 'hours' : 'orders'} value={value} onChange={onChange} />;
+    case 'restaurant': case 'hours': case 'service': return <><CompanySettings section={section === 'restaurant' ? 'identity' : section === 'hours' ? 'hours' : 'orders'} value={value} onChange={onChange} />{!demo && section === 'restaurant' && <SubscriptionPanel/>}</>;
     case 'payments': return <PaymentSettings value={value} onChange={onChange} />;
     case 'promotions': return <PromotionManager value={value} onChange={onChange} />;
     case 'customers': case 'profiles': case 'referrals': return <CustomerPrograms section={section === 'customers' ? 'loyalty' : section} value={value} onChange={onChange} onProfiles={() => onNavigate('profiles')} />;
     case 'packing': return <PackingSettings value={value} onChange={onChange} />;
-    case 'operations': case 'counter': return <div className="business-page"><button className="text-button back-link" onClick={() => onNavigate('tools')}>← Altri strumenti</button><DeferredWork area={section} /></div>;
-    case 'tools': return <div className="business-page"><div className="management-tool-grid">{[
-      { id: 'operations', title: 'Controlli operativi', icon: Hammer, copy: 'Ingredienti esauriti, modalità pienone e disponibilità centralizzata.', todo: true },
-      { id: 'counter', title: 'Banco rapido', icon: ShoppingBasket, copy: 'Ordini del personale, cassa e invio rapido in cucina.', todo: true },
-      { id: 'research', title: 'Ricerca Torino', icon: Search, copy: 'Consulta menù, prodotti e fonti usati per il catalogo dimostrativo.', todo: false },
-    ].map(item => <button className="management-tool" key={item.id} onClick={() => onNavigate(item.id as ManagementSection)}><item.icon size={24} /><span><strong>{item.title}</strong><small>{item.copy}</small></span>{item.todo ? <span className="business-tag">Da fare</span> : <ArrowRight size={18} />}</button>)}</div></div>;
     default: return null;
   }
 }

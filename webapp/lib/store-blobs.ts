@@ -1,3 +1,4 @@
+import { liveWorkspace } from './workspace-scope';
 import { getStore } from '@netlify/blobs';
 import { mergeStoredSettings } from './catalog';
 import type { Settings } from './catalog';
@@ -159,6 +160,9 @@ export async function createOrder(
     channel?: 'web' | 'counter';
     customerNote?: string;
     customerId?: string;
+    accessCustomerId?: string;
+    paymentProvider?: Order['paymentProvider'];
+    paymentMode?: Order['paymentMode'];
     promotionCode?: string;
     rewardCode?: string;
   },
@@ -185,7 +189,7 @@ export async function createOrder(
         pickup: data.pickup,
         expectedTotalCents: data.expectedTotalCents,
         channel: data.channel ?? 'web',
-        customerId: data.customerId ?? '', promotionCode: data.promotionCode ?? '', rewardCode: data.rewardCode ?? '',
+        customerId: data.customerId ?? '', accessCustomerId: data.accessCustomerId ?? '', paymentProvider: data.paymentProvider ?? '', paymentMode: data.paymentMode ?? '', promotionCode: data.promotionCode ?? '', rewardCode: data.rewardCode ?? '',
       }),
     ),
   );
@@ -211,6 +215,9 @@ export async function createOrder(
   const createdAt = new Date().toISOString();
   const pickupNumber = await nextPickupNumber(ownerId, createdAt);
   const order: Order = {
+    accessCustomerId: data.accessCustomerId,
+    paymentProvider: data.paymentProvider,
+    paymentMode: data.paymentMode,
     idempotencyKey: data.key,
     id: crypto.randomUUID(),
     code: `A${crypto.randomUUID().slice(0, 5).toUpperCase()}`,

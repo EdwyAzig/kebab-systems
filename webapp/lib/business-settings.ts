@@ -10,7 +10,16 @@ export type Promotion = {
 export type BusinessSettings = {
   identity: { legalName: string; vatNumber: string; address: string; city: string; postalCode: string; phone: string; email: string; website: string; logoId: string; coverId: string; accent: string; pickupInstructions: string; description: string };
   schedule: { enabled: boolean; week: ServiceWindow[][]; exceptions: { date: string; label: string; windows: ServiceWindow[] }[] };
-  payments: { providers: string[]; methods: string[]; payAtPickup: boolean; cashAtPickup: boolean; cardAtPickup: boolean; maximumPickupCents: number; minimumOrderCents: number };
+  payments: {
+    providers: string[];
+    methods: string[];
+    payAtPickup: boolean;
+    cashAtPickup: boolean;
+    cardAtPickup: boolean;
+    maximumPickupCents: number;
+    minimumOrderCents: number;
+    stripeConnect: { accountId: string; connectionStatus: 'not_connected' | 'onboarding' | 'ready'; chargesEnabled: boolean; updatedAt: string };
+  };
   promotions: Promotion[];
   accounts: { enabled: boolean };
   loyalty: { enabled: boolean; name: string; centsPerPoint: number; rewardPoints: number; rewardCents: number; expiryDays: number };
@@ -22,10 +31,19 @@ export function defaultBusinessSettings(): BusinessSettings {
   return {
     identity: { legalName: '', vatNumber: '', address: '', city: '', postalCode: '', phone: '', email: '', website: '', logoId: '', coverId: '', accent: '#c9490a', pickupInstructions: '', description: '' },
     schedule: { enabled: false, week: Array.from({ length: 7 }, () => [{ open: '11:00', close: '22:30' }]), exceptions: [] },
-    payments: { providers: [], methods: [], payAtPickup: true, cashAtPickup: true, cardAtPickup: true, maximumPickupCents: 0, minimumOrderCents: 0 },
+    payments: {
+      providers: [],
+      methods: [],
+      payAtPickup: true,
+      cashAtPickup: true,
+      cardAtPickup: true,
+      maximumPickupCents: 0,
+      minimumOrderCents: 0,
+      stripeConnect: { accountId: '', connectionStatus: 'not_connected', chargesEnabled: false, updatedAt: '' },
+    },
     promotions: [], accounts: { enabled: true },
     loyalty: { enabled: false, name: 'Punti fedeltà', centsPerPoint: 100, rewardPoints: 100, rewardCents: 500, expiryDays: 365 },
-    referrals: { enabled: false, rewardCents: 1500, paidMonths: 2, expiryDays: 90 },
+    referrals: { enabled: true, rewardCents: 1500, paidMonths: 2, expiryDays: 90 },
     packing: { enabled: false, checkAccessories: true },
     kitchen: { batchPreparationEnabled: false },
   };
@@ -35,7 +53,12 @@ export function businessSettings(settings: Pick<Settings, 'business'>): Business
   const stored = settings.business;
   return { ...defaults, ...stored,
     identity: { ...defaults.identity, ...stored?.identity }, schedule: { ...defaults.schedule, ...stored?.schedule },
-    payments: { ...defaults.payments, ...stored?.payments }, accounts: { ...defaults.accounts, ...stored?.accounts },
+    payments: {
+      ...defaults.payments,
+      ...stored?.payments,
+      stripeConnect: { ...defaults.payments.stripeConnect, ...stored?.payments?.stripeConnect },
+    },
+    accounts: { ...defaults.accounts, ...stored?.accounts },
     loyalty: { ...defaults.loyalty, ...stored?.loyalty }, referrals: { ...defaults.referrals, ...stored?.referrals }, packing: { ...defaults.packing, ...stored?.packing }, kitchen: { ...defaults.kitchen, ...stored?.kitchen },
   };
 }
@@ -65,6 +88,18 @@ export function validateBusinessSettings(input: BusinessSettings): BusinessSetti
   ensure(new Set(exceptions.map(item => item.date)).size === exceptions.length, 'Ci sono date straordinarie duplicate.');
   const payments = value.payments;
   for (const list of [payments.providers, payments.methods]) ensure(Array.isArray(list) && list.length <= 40 && new Set(list).size === list.length && list.every(id => typeof id === 'string' && /^[a-z0-9_-]{1,40}$/.test(id)), 'Selezione dei pagamenti non valida.');
+  const stripeConnectInput = payments.stripeConnect ?? defaultBusinessSettings().payments.stripeConnect;
+  ensure(stripeConnectInput && typeof stripeConnectInput === 'object', 'Stato Stripe non valido.');
+  const stripeStatus = stripeConnectInput.connectionStatus;
+  ensure(stripeStatus === 'not_connected' || stripeStatus === 'onboarding' || stripeStatus === 'ready', 'Stato collegamento Stripe non valido.');
+  ensure(typeof stripeConnectInput.accountId === 'string' && stripeConnectInput.accountId.length <= 80 && (!stripeConnectInput.accountId || /^acct_[a-zA-Z0-9]+$/.test(stripeConnectInput.accountId)), 'Conto Stripe non valido.');
+  ensure(typeof stripeConnectInput.updatedAt === 'string' && stripeConnectInput.updatedAt.length <= 40, 'Data collegamento Stripe non valida.');
+  const stripeConnect = {
+    accountId: stripeConnectInput.accountId,
+    connectionStatus: stripeStatus,
+    chargesEnabled: flag(stripeConnectInput.chargesEnabled),
+    updatedAt: stripeConnectInput.updatedAt,
+  };
   ensure(Array.isArray(value.promotions) && value.promotions.length <= 50, 'Puoi gestire fino a 50 promozioni.');
   const promotions = value.promotions.map(p => {
     ensure(p && /^[a-f0-9-]{36}$/.test(p.id), 'Promozione non valida.');
@@ -79,7 +114,16 @@ export function validateBusinessSettings(input: BusinessSettings): BusinessSetti
   });
   ensure(new Set(promotions.map(p => p.code)).size === promotions.length, 'Due promozioni usano lo stesso codice.');
   return { identity, schedule: { enabled: flag(value.schedule.enabled), week: value.schedule.week.map(windows), exceptions },
-    payments: { providers: [...payments.providers], methods: [...payments.methods], payAtPickup: flag(payments.payAtPickup), cashAtPickup: flag(payments.cashAtPickup), cardAtPickup: flag(payments.cardAtPickup), maximumPickupCents: number(payments.maximumPickupCents, 0, 1000000), minimumOrderCents: number(payments.minimumOrderCents, 0, 1000000) },
+    payments: {
+      providers: [...payments.providers],
+      methods: [...payments.methods],
+      payAtPickup: flag(payments.payAtPickup),
+      cashAtPickup: flag(payments.cashAtPickup),
+      cardAtPickup: flag(payments.cardAtPickup),
+      maximumPickupCents: number(payments.maximumPickupCents, 0, 1000000),
+      minimumOrderCents: number(payments.minimumOrderCents, 0, 1000000),
+      stripeConnect,
+    },
     promotions, accounts: { enabled: flag(value.accounts.enabled) },
     loyalty: { enabled: flag(value.loyalty.enabled), name: text(value.loyalty.name, 60), centsPerPoint: number(value.loyalty.centsPerPoint, 1, 100000), rewardPoints: number(value.loyalty.rewardPoints, 1, 1000000), rewardCents: number(value.loyalty.rewardCents, 1, 10000), expiryDays: number(value.loyalty.expiryDays, 1, 3650) },
     referrals: { enabled: flag(value.referrals.enabled), rewardCents: number(value.referrals.rewardCents, 1, 1500), paidMonths: number(value.referrals.paidMonths, 1, 24), expiryDays: number(value.referrals.expiryDays, 1, 365) },

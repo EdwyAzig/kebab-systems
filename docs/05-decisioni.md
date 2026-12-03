@@ -1,5 +1,27 @@
 # Decisioni e punti aperti
 
+## D38 — Spazi distinti, icone e collegamenti configurabili (2 dicembre 2026)
+
+Prevale l’ultima richiesta dell’utente: Controlli operativi e Banco rapido non vengono sviluppati e le pagine DA FARE escono dalla navigazione. QR e consegne restano rinviati. Profilo e sottosezioni della gestione usano icone grandi e nomi brevi sul telefono, con approfondimenti espandibili. Demo (`/demo`), gestione con accesso (`/gestione`), sito pubblico del locale (`/locale/[slug]`) e presentazione commerciale sono distinti; il motore rimane comune.
+
+D35 è superata per marchio e spendibilità: non si adotta il nome commerciale suggerito dalla conversazione condivisa. Il popup parla di invito, mensilità pagate e buono massimo di 15 euro nel locale di origine; non promette l’utilizzo tra tutti i locali. D36 evolve in Checkout ospitato Stripe, Mollie Connect e PayPal Multiparty, con configurazione iniziale riservata in `/piattaforma` e collegamento del singolo locale nell’interfaccia. Gli altri fornitori restano un confronto. Le verifiche aziendali si completano sui fornitori e la mancanza di account non viene nascosta dietro uno stato “collegato”.
+
+Le sessioni reali usano Supabase Auth verificato dal server, cookie opaco HttpOnly e credenziali cifrate. I dati pubblici escludono elenco dei codici promozionali e identificatori Connect. Il canone del servizio resta separato dal cibo; il premio referral legge fatture e acquisizioni canoniche, distingue test/produzione, deduplica periodi e gestisce revoche. Condizioni di vendita e IVA sono da configurare prima di rendere disponibile il checkout commerciale.
+
+La migrazione Postgres atomica è predisposta ma non applicata: la connessione disponibile non è risolvibile. Mancano ancora account e collaudo con i fornitori, permessi staff distinti e gli altri casi del pilota. Le relative attività restano aperte. Implementazione, fonti, installazione unica e limiti: [registro della piattaforma](30-piattaforma-pagamenti-accessi.md).
+
+## D37 - Persistenza centrale Supabase (2 dicembre 2026)
+
+La piattaforma usa un solo progetto Supabase/Postgres per impostazioni, ordini e `platform_records`, isolati per `owner_id` del locale. Non si crea un database per azienda. Con `KEBAB_PERSISTENCE=supabase` (o URL+chiavi presenti) il backend usa `@supabase/supabase-js` sul server; D1 resta per lo sviluppo Workers senza Supabase e Blobs per la demo Netlify. Schema in `webapp/drizzle/supabase_0001_init.sql`. Serve la service role sul server (RLS attivo, nessuna policy pubblica). Chiavi solo in `.env` locale/hosting, mai nel repository. DEV-008 resta aperto per accessi staff distinti e collaudo isolamento tra due locali.
+
+## D36 - Pagamenti: catalogo e Stripe Connect (2 dicembre 2026)
+
+Il catalogo in `webapp/data/payment-research.json` mostra fornitori e metodi con loghi riconoscibili, ordinati per convenienza indicativa in Italia sui listini pubblicati. Una preferenza salvata non collega un conto. Stripe Connect (Accounts v2, addebiti diretti sul conto del locale, dashboard full) è il primo gateway piattaforma da collegare in test: onboarding e PaymentIntent sul server, conferma solo da webhook firmato. Stato ordine e stato pagamento restano distinti. Chiavi solo in variabili d’ambiente. Mollie e gli altri restano nel confronto fino alle integrazioni successive. PAY-001 non è concluso finché onboarding, checkout di test e webhook non sono collaudati con chiavi reali di test.
+
+## D35 - Prompt REBITES sul menù (2 dicembre 2026)
+
+REBITES è il nome commerciale provvisorio della piattaforma negli inviti cliente. Il popup compare dopo tre minuti sul menù cliente, non all’arrivo: scheda compatta con premio fino a 15 euro, usabile nel locale corrente o in un kebabbaro aderente. I dettagli del percorso restano nell’area Inviti. La chiusura si ricorda sul dispositivo; il programma resta disattivabile dal gestore. Il popup è dimostrativo e non equivale a un’adesione pagata. Q01 resta aperto per il nome definitivo.
+
 ## D34 - Profilo, inviti e presentazione commerciale (2 dicembre 2026)
 
 Il profilo usa sezioni per attivita. Il programma inviti, facoltativo, propone un menu in buono fino a 15 euro dopo il numero configurato di mensilita pagate e verificate (due come valore iniziale). La sola segnalazione o richiesta di interesse non assegna il premio. Nome, citta e indirizzo con civico individuano la sede; il registro non mostra i referenti. Attribuzione riservata fino all'esito, massimo cinque richieste aperte, attesa di 90 giorni dopo un rifiuto. Condizioni fotografate alla creazione, premio deterministico e scritture condizionali impediscono doppie emissioni dimostrative.
@@ -28,11 +50,13 @@ Un solo motore conserva identità, immagini, contatti, calendario settimanale ed
 
 Il confezionamento è facoltativo e disattivato inizialmente; attivandolo, il server richiede i controlli del sacchetto prima dello stato pronto. Gli orari straordinari prevalgono su quelli settimanali; anche Appena possibile deve rispettare il calendario quando abilitato.
 
-La sezione pagamenti distingue fornitori e metodi, presenta differenze e fonti e conserva le preferenze del gestore. Una preferenza non collega un conto: senza un'integrazione collaudata il checkout offre soltanto il pagamento al ritiro abilitato dal locale. Non si inseriscono chiavi nelle impostazioni pubbliche. La ricerca comprende alternative a Stripe e Mollie.
+La sezione pagamenti distingue fornitori e metodi, presenta differenze e fonti e conserva le preferenze del gestore. Una preferenza non collega un conto: senza un'integrazione collaudata il checkout offre soltanto il pagamento al ritiro abilitato dal locale. Non si inseriscono chiavi nelle impostazioni pubbliche. La ricerca comprende alternative a Stripe e Mollie. L’evoluzione del catalogo (loghi, ordine per convenienza) e dello scaffold Stripe Connect è in D36.
 
 Sconti e premi sono ricalcolati sul server in centesimi. Un account utilizza l'identità autenticata del runtime; in locale e nella demo pubblica il profilo resta esplicitamente dimostrativo. La riconoscibilità automatica su domini e installazioni diversi richiede un servizio centrale di identità e non viene dichiarata disponibile con il solo profilo demo. Ordini e dati commerciali restano nel contesto autorizzato del locale.
 
-I punti maturano soltanto su ordini ritirati e pagati, con regole fotografate nell'ordine; rifiuti, rimborsi e scadenze non generano punti spendibili. Il referral presenta un nuovo ristoratore, con buono finanziato dalla piattaforma fino a 15 euro dopo verifica delle mensilità pagate. La demo consente una verifica manuale riconoscibile; il collegamento al vero abbonamento e l'utilizzo del buono in altri locali richiedono l'infrastruttura centrale. Nessun nuovo nome commerciale viene adottato.
+I punti maturano soltanto su ordini ritirati e pagati, con regole fotografate nell'ordine; rifiuti, rimborsi e scadenze non generano punti spendibili. Il referral presenta un nuovo ristoratore, con buono finanziato dalla piattaforma fino a 15 euro dopo verifica delle mensilità pagate. La demo consente una verifica manuale riconoscibile; il collegamento al vero abbonamento e l'utilizzo del buono in altri locali richiedono l'infrastruttura centrale. Il nome commerciale provvisorio negli inviti è REBITES (D35); Q01 resta aperto per il nome definitivo.
+
+Persistenza centrale: con Supabase configurato si applica D37; senza, resta D1/Blobs come sopra.
 
 ## Scelte di riferimento
 

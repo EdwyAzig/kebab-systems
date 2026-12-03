@@ -21,11 +21,11 @@ const server = http.createServer(async (request, response) => {
       const chunks = []; let size = 0;
       for await (const chunk of request) { size += chunk.length; if (size > 12000) { response.writeHead(413); response.end(); return; } chunks.push(chunk); }
       // Solo anteprima locale: usa l'identità di prova del plugin Sites, mai credenziali reali.
-      const result = await fetch(new URL(url.pathname + url.search, backend), { method: request.method, headers: { 'Content-Type': 'application/json', Origin: backend.origin, Cookie: '__sites_local_auth=1' }, ...(request.method === 'POST' ? { body: Buffer.concat(chunks) } : {}), signal: AbortSignal.timeout(20000), redirect: 'error' });
+      const result = await fetch(new URL('/api/demo/platform' + url.search, backend), { method: request.method, headers: { 'Content-Type': 'application/json', Origin: backend.origin, Cookie: '__sites_local_auth=1' }, ...(request.method === 'POST' ? { body: Buffer.concat(chunks) } : {}), signal: AbortSignal.timeout(20000), redirect: 'error' });
       response.writeHead(result.status, { 'Content-Type': 'application/json; charset=utf-8' }); response.end(await result.text()); return;
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') { response.writeHead(405); response.end(); return; }
-    if (url.pathname === '/config.json') { response.writeHead(200, { 'Content-Type': 'application/json' }); response.end(JSON.stringify({ demoUrl: backend.origin })); return; }
+    if (url.pathname === '/config.json') { response.writeHead(200, { 'Content-Type': 'application/json' }); response.end(JSON.stringify({ demoUrl: backend.origin + '/demo', managementUrl: backend.origin + '/gestione' })); return; }
     const file = files[url.pathname];
     if (!file) { response.writeHead(404); response.end('Pagina non trovata'); return; }
     response.writeHead(200, { 'Content-Type': file[1] }); response.end(request.method === 'HEAD' ? undefined : await readFile(path.join(root, file[0])));

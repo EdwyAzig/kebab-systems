@@ -1,13 +1,3 @@
-import Studio from './studio';
-import { requireChatGPTUser } from './chatgpt-auth';
-import { isPublicDemoAuth } from '../lib/runtime';
-
-export const dynamic = 'force-dynamic';
-
-export default async function Home() {
-  // Solo Sites/ChatGPT richiede il login. Su Netlify isPublicDemoAuth evita il 404 su /signin-with-chatgpt.
-  if (!isPublicDemoAuth()) {
-    await requireChatGPTUser('/');
-  }
-  return <Studio />;
-}
+import { ExternalLink, MonitorPlay, Store } from 'lucide-react';
+import './workspace-access.css';
+export default function Home() { return <main className="workspace-welcome"><span className="access-symbol"><Store size={34} /></span><h1>Il tuo locale, online.</h1><p>Scegli dove andare.</p><nav className="workspace-choices" aria-label="Scegli lo spazio"><a href="/gestione"><Store size={30} /><span><strong>Il mio locale</strong><small>Accedi e configura il tuo sito.</small></span></a><a href="/demo"><MonitorPlay size={30} /><span><strong>Prova la demo</strong><small>Menù, ordini e gestione di prova.</small></span></a><a href={process.env.PLATFORM_SITE_ORIGIN || 'http://127.0.0.1:5175'}><ExternalLink size={30} /><span><strong>Scopri il servizio</strong><small>Offerta e richiesta di attivazione.</small></span></a></nav></main>; }

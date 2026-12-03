@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { isPublicDemoAuth, publicDemoUser } from "../lib/runtime";
+import { workspaceScope } from '../lib/workspace-scope';
 
 export type ChatGPTUser = {
   userId: string;
@@ -20,6 +21,7 @@ const SIGN_OUT_PATH = "/signout-with-chatgpt";
 const CALLBACK_PATH = "/callback";
 
 export async function getChatGPTUser(): Promise<ChatGPTUser | null> {
+  if (workspaceScope()) return workspaceScope()!.user;
   const requestHeaders = await headers();
   const userId = requestHeaders.get(USER_ID_HEADER);
   const email = requestHeaders.get(USER_EMAIL_HEADER);

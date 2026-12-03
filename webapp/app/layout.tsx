@@ -10,8 +10,8 @@ import "./management.css";
 import "./kitchen-mobile.css";
 
 export const metadata: Metadata = {
-  title: "Istanbul Kebab · Ordina come piace a te",
-  description: "Menu personalizzabile, ordini per il ritiro e gestione del locale. Demo privata Kebab Studio.",
+  title: "Il tuo locale · Menù e ordini",
+  description: "Menù personalizzabile, ordini per il ritiro e gestione del locale.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

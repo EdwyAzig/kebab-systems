@@ -1,3 +1,6 @@
+/** Nome commerciale provvisorio della piattaforma, usato negli inviti. */
+export const platformBrand = 'Invita un locale';
+
 export function accessibleAccent(hex: string) {
   const valid = /^#[\da-f]{6}$/i.test(hex) ? hex : '#c9490a';
   let channels = [1, 3, 5].map(i => parseInt(valid.slice(i, i + 2), 16));

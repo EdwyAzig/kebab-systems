@@ -30,7 +30,7 @@ export default function CustomerPrograms({ value, onChange, section, onProfiles 
         <Toggle title="Abilita il profilo cliente" description="Si può sempre ordinare anche senza un profilo." checked={config.accounts.enabled} onChange={enabled => onChange({ ...value, business: { ...config, accounts: { enabled } } })} />
         <div className="program-features">{[{ icon: UserRound, title: 'Riconoscimento', copy: 'Nome e preferenze disponibili al ritorno.' }, { icon: History, title: 'Ordini precedenti', copy: 'Lo storico privato con la possibilità di riordinare.' }, { icon: Heart, title: 'I preferiti', copy: 'Le combinazioni salvate dal cliente.' }].map(item => <article key={item.title}><item.icon size={22} /><strong>{item.title}</strong><p>{item.copy}</p></article>)}</div>
       </Section>
-      <Notice>{data?.mode === 'demo' ? 'Identità demo condivisa: profili, punti e premi servono a provare il flusso. Il login unico tra locali e domini diversi è da collegare.' : 'Il profilo usa l’identità autenticata Sites. Il riconoscimento su domini distinti richiede il servizio centrale.'}</Notice>
+      <Notice>{data?.mode === 'demo' ? 'Identità demo condivisa: profili, punti e premi servono a provare il flusso. Il login unico tra locali e domini diversi è da collegare.' : 'Un accesso verificato per tutti i locali su questa piattaforma. Ogni cliente vede i propri dati.'}</Notice>
       <p className="business-footnote">Gli ordini restano privati per cliente e locale. Il consenso alle comunicazioni è separato: questa versione non invia campagne.</p>
     </>}
     {section === 'loyalty' && <div className="program-layout"><Section title="Raccolta punti" description="Premia chi torna. I punti maturano dopo ritiro e pagamento.">

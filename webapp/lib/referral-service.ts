@@ -6,19 +6,18 @@ import { demoIdentity, mutateVenue, venueState } from './customer-service';
 import { assertReferralAvailable, commercialPlans, directoryEntry, merchantRequest, normalizeBusiness, referralBusiness, sameBusinessLocation } from './referral-domain';
 import type { Referral, ReferralStage } from './referral-domain';
 
-type StoredReferral = Referral & { ownerId: string; terms: { rewardCents: number; paidMonths: number; expiryDays: number } };
+export type StoredReferral = Referral & { ownerId: string; terms: { rewardCents: number; paidMonths: number; expiryDays: number } };
 type Lead = ReturnType<typeof merchantRequest> & { id: string; createdAt: string; referralId?: string };
 type Program = { referrals: StoredReferral[]; leads: Lead[] };
 export function programContext(user: ChatGPTUser | null) {
   const demo = Boolean(user && demoIdentity(user));
-  const scope = demo ? `demo:${user!.userId}` : process.env.PLATFORM_SCOPE_ID?.trim();
-  if (!scope) throw new BusinessError('Il programma commerciale non è ancora configurato.', 503);
+  const scope = demo ? `demo:${user!.userId}` : process.env.PLATFORM_SCOPE_ID?.trim() || 'platform-v1';
   return { scope, demo };
 }
 export async function readProgram(scope: string): Promise<Program> {
   return (await readRecord<Program>('referral-program', scope, scope))?.value ?? { referrals: [], leads: [] };
 }
-async function mutateProgram<T>(scope: string, mutation: (program: Program) => T): Promise<T> {
+export async function mutateProgram<T>(scope: string, mutation: (program: Program) => T): Promise<T> {
   for (let attempt = 0; attempt < 4; attempt++) {
     const stored = await readRecord<Program>('referral-program', scope, scope);
     const program = stored?.value ?? { referrals: [], leads: [] };
@@ -31,21 +30,21 @@ async function mutateProgram<T>(scope: string, mutation: (program: Program) => T
 function customerReferral(referral: StoredReferral): Referral {
   return { id: referral.id, customerId: referral.customerId, restaurantName: referral.restaurantName, createdAt: referral.createdAt, status: referral.status, paidMonths: referral.paidMonths, city: referral.city, address: referral.address, businessKey: referral.businessKey, stage: referral.stage, inviteToken: referral.inviteToken, updatedAt: referral.updatedAt, retryAfter: referral.retryAfter, reason: referral.reason, reviewedAt: referral.reviewedAt, rewardId: referral.rewardId, terms: referral.terms };
 }
-export async function programSummary(user: ChatGPTUser, customerId?: string, manage = false) {
+export async function programSummary(user: ChatGPTUser, customerId?: string, manage = false, ownerId = user.userId) {
   const { scope } = programContext(user);
   const program = await readProgram(scope);
   const canReview = demoIdentity(user) || process.env.PLATFORM_ADMIN_USER_ID === user.userId;
   return {
-    referrals: program.referrals.filter(r => r.customerId === customerId && r.ownerId === user.userId).map(customerReferral),
+    referrals: program.referrals.filter(r => r.customerId === customerId && r.ownerId === ownerId).map(customerReferral),
     directory: [...program.leads.filter(l => !l.referralId).map(l => ({ id: l.id, restaurantName: l.restaurantName, city: l.city, address: l.address, status: 'pending' as const, stage: 'interested' as const })), ...[...new Map(program.referrals.map(r => [r.businessKey ?? r.id, r])).values()].map(directoryEntry)].slice(-200),
     ...(manage && canReview ? { reviewReferrals: program.referrals.filter(r => r.ownerId === user.userId).map(customerReferral), merchantRequests: program.leads.map(({ id, restaurantName, city, planId, createdAt, referralId }) => ({ id, restaurantName, city, planId, createdAt, referralId })) } : {}),
   };
 }
-export async function submitReferral(user: ChatGPTUser, customerId: string, settings: Settings, body: Record<string, unknown>) {
+export async function submitReferral(user: ChatGPTUser, customerId: string, settings: Settings, body: Record<string, unknown>, ownerId = user.userId) {
   const terms = businessSettings(settings).referrals;
   if (!terms.enabled) throw new BusinessError('Il programma inviti è disattivato.');
   const business = referralBusiness(body);
-  const legacy = await venueState(user.userId);
+  const legacy = await venueState(ownerId);
   if (legacy?.value.referrals.some(r => r.status !== 'rejected' && normalizeBusiness(r.restaurantName) === normalizeBusiness(business.restaurantName))) throw new BusinessError('Questo locale compare già nelle segnalazioni precedenti. La piattaforma deve verificarne la sede prima di un nuovo invito.', 409);
   if (normalizeBusiness(business.restaurantName) === normalizeBusiness(settings.name) && (!businessSettings(settings).identity.address || normalizeBusiness(business.address) === normalizeBusiness(businessSettings(settings).identity.address))) throw new BusinessError('Presentaci un nuovo locale, diverso da questo.');
   const { scope } = programContext(user);
@@ -53,7 +52,7 @@ export async function submitReferral(user: ChatGPTUser, customerId: string, sett
     if (program.referrals.length >= 10000) throw new BusinessError('Il programma ha raggiunto il limite. Contatta l’assistenza.', 409);
     if (program.leads.some(l => sameBusinessLocation(l.businessKey, business.businessKey))) throw new BusinessError('Questa sede ha già registrato il proprio interesse. Non può essere attribuita a un nuovo invito.', 409);
     assertReferralAvailable(program.referrals, business.businessKey, customerId);
-    const referral: StoredReferral = { ...business, id: crypto.randomUUID(), inviteToken: crypto.randomUUID().replaceAll('-', '') + crypto.randomUUID().replaceAll('-', ''), ownerId: user.userId, customerId, createdAt: new Date().toISOString(), status: 'pending', stage: 'received', paidMonths: 0, terms: { rewardCents: terms.rewardCents, paidMonths: terms.paidMonths, expiryDays: terms.expiryDays } };
+    const referral: StoredReferral = { ...business, id: crypto.randomUUID(), inviteToken: crypto.randomUUID().replaceAll('-', '') + crypto.randomUUID().replaceAll('-', ''), ownerId, customerId, createdAt: new Date().toISOString(), status: 'pending', stage: 'received', paidMonths: 0, terms: { rewardCents: terms.rewardCents, paidMonths: terms.paidMonths, expiryDays: terms.expiryDays } };
     program.referrals.push(referral); return customerReferral(referral);
   });
 }

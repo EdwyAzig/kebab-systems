@@ -1,0 +1,232 @@
+.ui-dialog.referral-prompt {
+  width: min(392px, calc(100vw - 32px));
+  max-height: min(88dvh, 640px);
+  border: 1px solid #2c2c2c;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #3a2418 0%, transparent 55%),
+    linear-gradient(180deg, #121212 0%, #070707 100%);
+  color: #f4f4f4;
+  border-radius: 28px;
+  box-shadow:
+    0 0 0 1px #ffffff08 inset,
+    0 30px 80px #000000a0;
+}
+
+.ui-dialog.referral-prompt::backdrop {
+  background: #05070ccc;
+  backdrop-filter: blur(12px);
+}
+
+.referral-prompt-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 34px 28px 22px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.referral-prompt-glow {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  width: 220px;
+  height: 220px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #c9490a55 0%, transparent 68%);
+  pointer-events: none;
+  filter: blur(8px);
+}
+
+.referral-prompt-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff10;
+  color: #cfcfcf;
+}
+
+.referral-prompt-close:hover,
+.referral-prompt-close:focus-visible {
+  color: #fff;
+  background: #ffffff1a;
+}
+
+.referral-prompt-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-top: 2px;
+  border-radius: 18px;
+  border: 1px solid #ffffff18;
+  color: #fff;
+  background: linear-gradient(160deg, #2a2a2a 0%, #141414 100%);
+  box-shadow: 0 10px 28px #00000066;
+}
+
+.referral-prompt-brand {
+  position: relative;
+  z-index: 1;
+  margin: 2px 0 0;
+  color: #d4a078;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.referral-prompt-card > h2 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 14ch;
+  font-size: clamp(1.55rem, 5vw, 1.9rem);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  font-weight: 750;
+  color: #fff;
+}
+
+.referral-prompt-lead {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 30ch;
+  color: #b8b8b8;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.referral-prompt-prize {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-top: 4px;
+  padding: 18px 16px;
+  border-radius: 18px;
+  border: 1px solid #ffffff14;
+  background: #ffffff08;
+  display: grid;
+  gap: 6px;
+}
+
+.referral-prompt-prize > strong {
+  color: #fff;
+  font-size: clamp(1.85rem, 5.5vw, 2.2rem);
+  font-weight: 780;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.referral-prompt-prize > span {
+  color: #9a9a9a;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.referral-prompt-cta {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-top: 4px;
+  min-height: 52px;
+  border-radius: 16px;
+  background: #fff;
+  color: #111;
+  border: 0;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.referral-prompt-cta:hover,
+.referral-prompt-cta:focus-visible {
+  background: #f3f3f3;
+}
+
+.referral-prompt-later {
+  position: relative;
+  z-index: 1;
+  color: #8f8f8f;
+  min-height: 40px;
+  font-size: 0.9rem;
+}
+
+.referral-prompt-later:hover,
+.referral-prompt-later:focus-visible {
+  color: #fff;
+}
+
+.referral-prompt-demo {
+  position: relative;
+  z-index: 1;
+  color: #666;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 650px) {
+  .ui-dialog.referral-prompt {
+    width: 100vw;
+    max-width: 100vw;
+    max-height: min(86dvh, 100%);
+    margin: auto 0 0;
+    border-radius: 26px 26px 0 0;
+    border-bottom: 0;
+    animation-name: referral-sheet-enter;
+  }
+
+  .ui-dialog.referral-prompt[data-state='closing'] {
+    animation-name: referral-sheet-exit;
+  }
+
+  .referral-prompt-card {
+    padding: 30px 20px calc(18px + env(safe-area-inset-bottom, 0px));
+    gap: 13px;
+  }
+
+  .referral-prompt-card > h2 {
+    max-width: none;
+  }
+}
+
+@keyframes referral-sheet-enter {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes referral-sheet-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-dialog.referral-prompt,
+  .ui-dialog.referral-prompt[data-state='closing'] {
+    animation: none;
+  }
+}

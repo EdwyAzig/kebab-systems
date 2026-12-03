@@ -1,18 +1,28 @@
+import { withDemo } from '../../../lib/demo-context';
+import { workspaceOwner, workspaceScope } from '../../../lib/workspace-scope';
+import { identityId } from '../../../lib/customer-service';
 import { getChatGPTUser } from '../../chatgpt-auth';
 import { loadSettings, listOrders, saveSettings, createOrder, updateOrder, updateOrderPickup, updatePaymentStatus, updatePrepDone, updatePacking } from '../../../lib/store';
 import { DomainError, validateSettings } from '../../../lib/domain';
 import { BusinessError, businessSettings } from '../../../lib/business-settings';
 import { customerProfile } from '../../../lib/customer-service';
+import { paymentOptions } from '../../../lib/payments/payment-service';
+import { publicSettings } from '../../../lib/public-settings';
 export const dynamic = 'force-dynamic';
 function response(body: unknown, status = 200) { return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } }); }
-export async function GET() {
+export async function GET(): Promise<Response> {
+  if (!workspaceScope()) return withDemo(() => GET());
   try {
     const user = await getChatGPTUser();
     if (!user) return response({ error: 'Accedi per aprire la demo.' }, 401);
-    return response({ settings: await loadSettings(user.userId), orders: await listOrders(user.userId) });
+    const settings = await loadSettings(workspaceOwner(user.userId)); const allOrders = await listOrders(workspaceOwner(user.userId));
+    const customer = workspaceScope()?.mode === 'live' && workspaceScope()?.role !== 'owner';
+    const id = customer ? await identityId(user) : '';
+    return response({ settings: customer ? publicSettings(settings) : settings, orders: customer ? allOrders.filter(order => order.accessCustomerId === id || order.customerId === id) : allOrders, slotOccupancy: allOrders.map(order => ({ status: order.status, pickup: order.pickup })) });
   } catch (e) { console.error('Studio read failed', e instanceof Error ? e.message : 'unknown'); return response({ error: 'Caricamento non riuscito. Riprova tra poco.' }, 503); }
 }
-export async function POST(request: Request) {
+export async function POST(request: Request): Promise<Response> {
+  if (!workspaceScope()) return withDemo(() => POST(request));
   try {
     const user = await getChatGPTUser();
     if (!user) return response({ error: 'Accedi per modificare la demo.' }, 401);
@@ -24,19 +34,47 @@ export async function POST(request: Request) {
     const body = JSON.parse(rawBody);
     if (!body || typeof body !== 'object' || Array.isArray(body)) return response({ error: 'Richiesta non valida.' }, 400);
     if (body.action === 'order' && (!body.order || typeof body.order !== 'object')) return response({ error: 'Ordine non valido.' }, 400);
+    if (workspaceScope()?.mode === 'live' && workspaceScope()?.role !== 'owner' && body.action !== 'order') throw new BusinessError('Operazione riservata al gestore.', 403);
+    if (['prep', 'packing'].includes(body.action)) {
+      const current = (await listOrders(workspaceOwner(user.userId))).find(o => o.id === body.id);
+      if (current?.paymentProvider && current.paymentStatus !== 'paid') throw new BusinessError('Attendi il pagamento online prima di preparare.', 409);
+    }
     switch (body.action) {
-      case 'settings': await saveSettings(user.userId, validateSettings(body.settings)); return response({ ok: true });
+      case 'settings': {
+        const current = await loadSettings(workspaceOwner(user.userId));
+        const next = validateSettings(body.settings);
+        // Il collegamento Stripe si aggiorna solo dalle API pagamenti, non dalla bozza UI.
+        next.business = {
+          ...businessSettings(next),
+          payments: {
+            ...businessSettings(next).payments,
+            stripeConnect: businessSettings(current).payments.stripeConnect,
+          },
+        };
+        await saveSettings(workspaceOwner(user.userId), validateSettings(next));
+        return response({ ok: true });
+      }
       case 'order': {
         const profile = await customerProfile(user);
-        const settings = await loadSettings(user.userId);
-        const input = { ...body.order, customerId: businessSettings(settings).accounts.enabled ? profile?.value.id : undefined };
-        return response({ order: await createOrder(user.userId, input) });
+        const settings = await loadSettings(workspaceOwner(user.userId));
+        if (body.order.paymentProvider !== undefined) {
+          if (workspaceScope()?.mode !== 'live' || !(await paymentOptions(workspaceOwner(user.userId))).some(p => p.id === body.order.paymentProvider)) throw new BusinessError('Pagamento online non disponibile.', 409);
+        }
+        const input = { ...body.order, paymentMode: body.order.paymentProvider ? (await paymentOptions(workspaceOwner(user.userId))).find(p => p.id === body.order.paymentProvider)?.mode : undefined, customerId: businessSettings(settings).accounts.enabled && (workspaceScope()?.mode !== 'live' || workspaceScope()?.authenticated) ? profile?.value.id : undefined, accessCustomerId: workspaceScope()?.mode === 'live' ? await identityId(user) : undefined, channel: workspaceScope()?.mode === 'live' && workspaceScope()?.role !== 'owner' ? 'web' : body.order.channel };
+        return response({ order: await createOrder(workspaceOwner(user.userId), input) });
       }
-      case 'status': await updateOrder(user.userId, body.id, body.status, body.version, body.rejectionReason); return response({ ok: true });
-      case 'pickup': await updateOrderPickup(user.userId, body.id, body.version, body.pickup); return response({ ok: true });
-      case 'payment': await updatePaymentStatus(user.userId, body.id, body.version, body.paymentStatus); return response({ ok: true });
-      case 'prep': await updatePrepDone(user.userId, body.id, body.version, body.prepDone); return response({ ok: true });
-      case 'packing': await updatePacking(user.userId, body.id, body.version, body.checked, body.accessories); return response({ ok: true });
+      case 'status': {
+        const order = (await listOrders(workspaceOwner(user.userId))).find(o => o.id === body.id);
+        if (order?.paymentProvider && order.paymentStatus !== 'paid' && body.status !== 'rejected') throw new BusinessError('Attendi la conferma del pagamento online.', 409);
+        await updateOrder(workspaceOwner(user.userId), body.id, body.status, body.version, body.rejectionReason); return response({ ok: true });
+      }
+      case 'pickup': await updateOrderPickup(workspaceOwner(user.userId), body.id, body.version, body.pickup); return response({ ok: true });
+      case 'payment': {
+        if ((await listOrders(workspaceOwner(user.userId))).find(o => o.id === body.id)?.paymentProvider) throw new BusinessError('Lo stato del pagamento online viene verificato dal fornitore.', 409);
+        await updatePaymentStatus(workspaceOwner(user.userId), body.id, body.version, body.paymentStatus); return response({ ok: true });
+      }
+      case 'prep': await updatePrepDone(workspaceOwner(user.userId), body.id, body.version, body.prepDone); return response({ ok: true });
+      case 'packing': await updatePacking(workspaceOwner(user.userId), body.id, body.version, body.checked, body.accessories); return response({ ok: true });
       default: return response({ error: 'Operazione non valida.' }, 400);
     }
   } catch (e) {

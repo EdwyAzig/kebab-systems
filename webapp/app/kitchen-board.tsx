@@ -1,4 +1,6 @@
 'use client';
+import { useDemo } from './workspace-client';
+import { paymentLabel } from '../lib/payment-display';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertCircle, Bell, BellOff, ChefHat, ChevronDown, ClipboardList, Maximize2, Minimize2, Plus, RefreshCw, Search, X } from 'lucide-react';
 import type { Settings } from '../lib/catalog';
@@ -23,6 +25,7 @@ type Props = {
   onPrepareBatch: (members: ProductionRow['members']) => void;
 };
 export default function KitchenBoard({ orders, settings, busy, sound, lastSync, connected, fullscreen, onToggleFullscreen, onToggleSound, onRefresh, onCounterOrder, onStatus, onPay, onBumpPickup, onToggleLine, onPacking, onReject, onPrepareBatch }: Props) {
+  const demo = useDemo();
   const [tab, setTab] = useState<KitchenTab>('board');
   const [now, setNow] = useState(() => Date.now());
   const [query, setQuery] = useState(''); const [searchOpen, setSearchOpen] = useState(false); const searchField = useRef<HTMLInputElement>(null); const [queueFilter, setQueueFilter] = useState<QueueFilter>('all');
@@ -93,7 +96,7 @@ export default function KitchenBoard({ orders, settings, busy, sound, lastSync, 
       <div className="kitchen-desktop-board">{tab === 'board' ? <div className="kds-board">{([['received','Nuovi','new'],['preparing','Preparazione','prep'],['ready','Pronti','ready']] as const).map(([status,label,tone]) => <section key={status} className={'kds-column tone-' + tone}><header><h2>{label}</h2><b>{visible.filter(order => order.status === status).length}</b></header><div className="kds-column-body">{visible.filter(order => order.status === status).map(order => <KitchenTicket key={order.id} {...ticketProps(order)} />)}</div></section>)}</div> : <div className="kds-list-grid">{visible.map(order => <KitchenTicket key={order.id} {...ticketProps(order)} />)}</div>}</div>
       {!visible.length && <div className="kds-empty-panel"><h2>{query ? 'Nessun ordine trovato' : tab === 'scheduled' ? 'Nessun ordine programmato' : tab === 'history' ? 'Nessun ordine nello storico' : 'Nessun ordine in questa vista'}</h2><p>{query || queueFilter !== 'all' ? 'Cambia ricerca o torna alla coda completa.' : 'Le nuove comande compariranno qui.'}</p>{(query || queueFilter !== 'all') && <button className="secondary" onClick={() => { setQuery(''); setQueueFilter('all'); }}>Mostra tutti</button>}</div>}
     </>}
-    <footer className="kds-footer"><span>{connected ? 'Aggiornamento ogni 7 secondi' : 'Ultimi dati ricevuti: controlla la connessione'}</span><span>{lastSync ? formatOrderTime(lastSync) : 'Sincronizzazione…'} · Demo</span></footer>
+    <footer className="kds-footer"><span>{connected ? 'Aggiornamento ogni 7 secondi' : 'Ultimi dati ricevuti: controlla la connessione'}</span><span>{lastSync ? formatOrderTime(lastSync) : 'Sincronizzazione…'}{demo ? ' · Demo' : ''}</span></footer>
     <p className="kitchen-notification-note">Richiami e suono funzionano con questa schermata aperta. Non sono notifiche push a telefono bloccato.</p>
     {opened && <Modal title={'Ordine ' + (current ? kitchenPickupLabel(current) : '')} onClose={() => setOpened(null)} icon={ClipboardList} className="kitchen-order-dialog">{current ? <><div className="order-dialog-context"><span>{current.customerName}</span><span>Ritiro {formatOrderTime(current.pickup)}</span></div><p className={'order-dialog-status status-' + current.status}>{kitchenStatusLabels[current.status]}</p>{kitchenAttention(current, settings.preparationMinutes, now) && <p className="queue-reminder"><AlertCircle size={16} />{kitchenAttention(current, settings.preparationMinutes, now)}</p>}<KitchenTicket {...ticketProps(current)} /><p className="order-dialog-hint">Chiudi per tornare allo stesso punto della coda.</p></> : <p>Questo ordine non è più tra quelli caricati. Aggiorna la coda.</p>}</Modal>}
   </div>;

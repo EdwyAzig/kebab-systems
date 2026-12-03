@@ -1,4 +1,5 @@
 'use client';
+import { apiUrl } from './api-url';
 import { useRef, useState } from 'react';
 import { Building2, ImagePlus, MapPin, X } from 'lucide-react';
 import type { Settings } from '../lib/catalog';
@@ -16,7 +17,7 @@ export default function CompanySettings({ value, onChange, section: tab }: { sec
   function changeIdentity(key: keyof typeof identity, next: string) { onChange({ ...value, business: { ...config, identity: { ...identity, [key]: next } } }); }
   async function upload(file: File | undefined, field: 'logoId' | 'coverId') {
     if (!file) return; setUploading(field); setError('');
-    try { if (file.size > 5 * 1024 * 1024) throw new Error('Scegli un’immagine fino a 5 MB.'); const response = await fetch('/api/photos', { method: 'POST', headers: { 'Content-Type': file.type }, body: file }); const result = await response.json() as { id: string; error?: string }; if (!response.ok) throw new Error(result.error); const current = latest.current; const business = businessSettings(current); onChange({ ...current, business: { ...business, identity: { ...business.identity, [field]: result.id } } }); }
+    try { if (file.size > 5 * 1024 * 1024) throw new Error('Scegli un’immagine fino a 5 MB.'); const response = await fetch(apiUrl('photos'), { method: 'POST', headers: { 'Content-Type': file.type }, body: file }); const result = await response.json() as { id: string; error?: string }; if (!response.ok) throw new Error(result.error); const current = latest.current; const business = businessSettings(current); onChange({ ...current, business: { ...business, identity: { ...business.identity, [field]: result.id } } }); }
     catch (error) { setError(error instanceof Error ? error.message : 'Caricamento non riuscito.'); } finally { setUploading(''); }
   }
   function changeDay(index: number, windows: ServiceWindow[]) { onChange({ ...value, business: { ...config, schedule: { ...config.schedule, week: config.schedule.week.map((day, i) => i === index ? windows : day) } } }); }

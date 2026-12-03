@@ -1,8 +1,9 @@
+import { apiUrl } from '../app/api-url';
 import credits from '../data/credits.json';
 import { productPhotoSrc } from './kebab-preview.ts';
 export const photoAssets = credits.assets;
 export function photo(id: string) {
-  if (/^upload-[a-f0-9-]{36}$/.test(id)) return `/api/photos?id=${encodeURIComponent(id)}`;
+  if (/^upload-[a-f0-9-]{36}$/.test(id)) return apiUrl('photos', { id });
   // Bibite e patatine: preferisci le foto a porzione già usate negli accompagnamenti
   // (es. Coca-Cola → cola-can), non la foto generica dei credits.
   const cutout = productPhotoSrc(id);

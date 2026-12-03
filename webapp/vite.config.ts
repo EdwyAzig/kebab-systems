@@ -2,7 +2,7 @@ import vinext from "vinext";
 import { defineConfig } from "vite";
 import hostingConfig from "./.openai/hosting.json";
 import { readExecutionProfile } from "./scripts/execution-profile.mjs";
-import { configureToolEnvironment } from "./scripts/tool-environment.mjs";
+import { configureToolEnvironment, workerEnvVars } from "./scripts/tool-environment.mjs";
 import { sites } from "./scripts/vite/sites-vite-plugin";
 import { connectorPreview } from "./scripts/vite/connector-preview-plugin.mjs";
 
@@ -50,6 +50,7 @@ export default defineConfig(async ({ command }) => {
       cacheDir: ".sites-runtime/business-qa/node_modules/.vite",
       define: {
         "process.env.KEBAB_DEMO_MODE": JSON.stringify("public"),
+        "process.env.KEBAB_PERSISTENCE": JSON.stringify("sql"),
         "process.env.KEBAB_DEMO_OWNER_ID": JSON.stringify("local-business-qa-2026-12-01"),
       },
     } : {}),
@@ -72,6 +73,7 @@ export default defineConfig(async ({ command }) => {
         inspectorPort: false,
         config: {
           ...localBindingConfig,
+          vars: command === 'serve' ? workerEnvVars() : {},
           ...(command === "serve"
             ? {
                 services: [

@@ -23,7 +23,7 @@ export default function PickupSelector({
   onSlot,
 }: {
   settings: Settings;
-  orders: Order[];
+  orders: Pick<Order, 'status' | 'pickup'>[];
   mode: PickupMode;
   selectedSlot: string | null;
   onMode: (mode: PickupMode) => void;

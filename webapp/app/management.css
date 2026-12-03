@@ -127,10 +127,27 @@
 .compact-provider > header > div { flex: 1; min-width: 0; }
 .compact-provider > header h2 { font-size: 1rem; line-height: 1.4; margin: 0 0 4px; }
 .compact-provider > header .business-caption { display: block; font-size: .75rem; line-height: 1.6; color: #8c939f; }
+.payment-logo { display: block; width: 88px; height: 30px; object-fit: contain; border-radius: 7px; background: #fff; border: 1px solid #e8eaef; flex-shrink: 0; }
+.payment-logo-lg { width: 120px; height: 40px; }
+.payment-logo-md { width: 96px; height: 32px; }
+.payment-logo-sm { width: 72px; height: 24px; }
+.payment-logo-xs { width: 56px; height: 20px; border-radius: 5px; }
+.payment-saved-choice { display: flex; align-items: center; gap: 12px; }
+.payment-saved-choice > span { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.payment-badge { display: inline-flex; margin-top: 6px; margin-right: 6px; padding: 3px 8px; border-radius: 999px; background: #fff1e5; color: var(--orange); font-size: .6875rem; font-weight: 600; }
+.payment-badge.connected { background: #e8f6ee; color: #1f7a45; }
+.payment-convenience { margin: 0 0 8px; font-size: .8125rem; line-height: 1.6; color: #3f4a5a !important; font-weight: 600; }
+.payment-method-chip { display: inline-flex; align-items: center; gap: 8px; }
+.stripe-connect-panel { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 12px; background: #f7f8fa; border: 1px solid #e8eaef; }
+.stripe-connect-panel strong { font-size: .875rem; }
+.stripe-connect-panel p, .stripe-connect-panel small { margin: 0; font-size: .75rem; line-height: 1.6; color: #6b7380; }
 .compact-provider .payment-provider-monogram { width: 34px; height: 34px; font-size: 1.1rem; font-weight: 700; border: 1px solid #e8eaef; background: #f7f8fa; }
 .compact-provider.selected .payment-provider-monogram { background: #fff1e5; color: var(--orange); border-color: #eed3bd; }
 .compact-provider .payment-select { min-height: 34px; flex-shrink: 0; font-size: .75rem; }
-.compact-provider .payment-price { font-size: .8125rem; line-height: 1.7; padding-top: 14px; margin: 0 0 14px; color: #596372 !important; }
+.compact-provider .payment-price { font-size: .8125rem; line-height: 1.7; padding-top: 8px; margin: 0 0 14px; color: #596372 !important; }
+.payment-method-grid article > header { display: flex; align-items: center; gap: 12px; }
+.payment-method-grid article > header h3 { flex: 1; min-width: 0; margin: 0; }
+.payment-comparison article > .payment-logo { margin-bottom: 12px; }
 .compact-provider .payment-provider-actions { border-top: 1px solid #eff0f4; padding-top: 12px; }
 .compact-provider .payment-provider-actions button { font-size: .75rem; min-height: 36px; }
 .compact-provider .payment-provider-actions label { min-height: 36px; font-size: .75rem; }
@@ -317,4 +334,21 @@
  .studio-shell:not(.is-customer) .studio-bar nav { min-width:0; flex:1; max-width:none; gap:2px; }
  .studio-shell:not(.is-customer) .studio-bar nav button { min-width:0; padding:7px 5px; font-size:.75rem; gap:5px; }
  .studio-shell:not(.is-customer) .studio-bar .nav-count { font-size:.5625rem; min-width:16px; height:16px; padding:0 3px; }
+}
+
+.management-label-short { display: none; }
+.management-subnav.icon-navigation > button { display: flex; align-items: center; gap: 8px; }
+.management-subnav.icon-navigation > button > svg { flex-shrink: 0; }
+@media (max-width: 700px) {
+  .workspace-heading p { display: none; }
+  .workspace-heading { margin-bottom: 18px; }
+  .management-subnav.icon-navigation { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 8px; overflow: visible; border: 0; padding: 0; background: transparent; }
+  .management-subnav.icon-navigation > button { display: flex; flex-direction: column; justify-content: center; gap: 7px; grid-column: span 2; min-width: 0; min-height: 76px; margin: 0; padding: 12px 6px; border: 1px solid var(--line); border-radius: 14px; background: white; font-size: 13px; }
+  .management-subnav.icon-navigation.has-4 > button { grid-column: span 3; }
+  .management-subnav.icon-navigation.has-5 > button:nth-last-child(-n+2) { grid-column: span 3; }
+  .management-subnav.icon-navigation > button[aria-current] { border-color: var(--orange); background: var(--orange-soft); color: var(--orange); font-weight: 700; }
+  .management-subnav.icon-navigation .management-label-full { display: none; }
+  .management-subnav.icon-navigation .management-label-short { display: block; }
+  .management-subnav.icon-navigation > button > svg { color: var(--orange); width: 25px; height: 25px; }
+  .workspace-main .business-actions > button { min-height: 44px; }
 }

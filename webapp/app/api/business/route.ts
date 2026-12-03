@@ -1,3 +1,5 @@
+import { withDemo } from '../../../lib/demo-context';
+import { workspaceOwner, workspaceScope } from '../../../lib/workspace-scope';
 import { getChatGPTUser } from '../../chatgpt-auth';
 import { loadSettings, listOrders } from '../../../lib/store';
 import { DomainError } from '../../../lib/domain';
@@ -7,27 +9,29 @@ import { quoteBenefits } from '../../../lib/order-benefits';
 import { programSummary, readProgram, programContext, submitReferral, updateReferral } from '../../../lib/referral-service';
 export const dynamic = 'force-dynamic';
 function response(body: unknown, status = 200) { return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } }); }
-export async function GET(request: Request) {
+export async function GET(request: Request): Promise<Response> {
+  if (!workspaceScope()) return withDemo(() => GET(request));
   try {
     const user = await getChatGPTUser();
     if (!user) return response({ error: 'Accedi per aprire il profilo.' }, 401);
-    const [settings, orders, profile, stored] = await Promise.all([loadSettings(user.userId), listOrders(user.userId), customerProfile(user), venueState(user.userId)]);
+    const [settings, orders, profile, stored] = await Promise.all([loadSettings(workspaceOwner(user.userId)), listOrders(workspaceOwner(user.userId)), customerProfile(user), venueState(workspaceOwner(user.userId))]);
     const state = stored?.value ?? emptyVenueState();
     const canReview = demoIdentity(user) || process.env.PLATFORM_ADMIN_USER_ID === user.userId;
     const mode = demoIdentity(user) ? 'demo' : 'sites';
     const manage = new URL(request.url).searchParams.get('area') === 'manage';
-    const summary = customerSummary(profile?.value ?? null, settings, orders, state, user.userId);
+    const summary = customerSummary(profile?.value ?? null, settings, orders, state, workspaceOwner(user.userId));
     let program: Awaited<ReturnType<typeof programSummary>> = { referrals: [], directory: [] };
     let programUnavailable = false;
     if (businessSettings(settings).referrals.enabled || manage) {
-      try { program = await programSummary(user, profile?.value.id, manage); } catch { programUnavailable = true; }
+      try { program = await programSummary(user, profile?.value.id, manage, workspaceOwner(user.userId)); } catch { programUnavailable = true; }
     }
     const url = new URL(request.url);
     const commercialSiteUrl = process.env.PLATFORM_SITE_ORIGIN || (['127.0.0.1', 'localhost'].includes(url.hostname) ? `${url.protocol}//${url.hostname}:${url.port === '5174' ? '5176' : '5175'}` : null);
-    return response({ ...summary, mode, canReview, commercialSiteUrl, programUnavailable, directory: program.directory, referrals: [...summary.referrals.map(referral => { const safe = { ...referral }; delete safe.evidence; return safe; }), ...program.referrals], ...(manage ? { reviewReferrals: [...(canReview ? state.referrals : []), ...(program.reviewReferrals ?? [])], merchantRequests: program.merchantRequests ?? [], rewardCount: state.rewards.length } : {}) });
+    return response({ ...summary, mode, authenticated: workspaceScope()?.mode !== 'live' || Boolean(workspaceScope()?.authenticated), signInPath: `/accedi?returnTo=${encodeURIComponent(workspaceScope()?.slug ? `/locale/${workspaceScope()!.slug}` : '/gestione')}`, canReview, commercialSiteUrl, programUnavailable, directory: program.directory, referrals: [...summary.referrals.map(referral => { const safe = { ...referral }; delete safe.evidence; return safe; }), ...program.referrals], ...(manage ? { reviewReferrals: [...(canReview ? state.referrals : []), ...(program.reviewReferrals ?? [])], merchantRequests: program.merchantRequests ?? [], rewardCount: state.rewards.length } : {}) });
   } catch { return response({ error: 'Profilo non disponibile. Riprova tra poco.' }, 503); }
 }
-export async function POST(request: Request) {
+export async function POST(request: Request): Promise<Response> {
+  if (!workspaceScope()) return withDemo(() => POST(request));
   try {
     const user = await getChatGPTUser();
     if (!user) return response({ error: 'Accedi per continuare.' }, 401);
@@ -36,16 +40,17 @@ export async function POST(request: Request) {
     const raw = await request.text(); if (raw.length > 100000) throw new BusinessError('Richiesta troppo grande.', 413);
     const body = JSON.parse(raw);
     if (!body || typeof body !== 'object' || Array.isArray(body)) throw new BusinessError('Richiesta non valida.');
-    const settings = await loadSettings(user.userId);
-    if (body.action === 'profile') { await saveProfile(user, user.userId, settings, body); return response({ ok: true }); }
+    if (workspaceScope()?.mode === 'live' && !workspaceScope()?.authenticated && body.action !== 'quote') throw new BusinessError('Accedi per salvare il profilo e usare i premi.', 401);
+    const settings = await loadSettings(workspaceOwner(user.userId));
+    if (body.action === 'profile') { await saveProfile(user, workspaceOwner(user.userId), settings, body); return response({ ok: true }); }
     const profile = await customerProfile(user);
-    const orders = await listOrders(user.userId);
-    if (body.action === 'quote') return response(await quoteBenefits(user.userId, settings, { ...body, customerId: businessSettings(settings).accounts.enabled ? profile?.value.id : undefined }, orders));
+    const orders = await listOrders(workspaceOwner(user.userId));
+    if (body.action === 'quote') return response(await quoteBenefits(workspaceOwner(user.userId), settings, { ...body, customerId: businessSettings(settings).accounts.enabled ? profile?.value.id : undefined }, orders));
     if (!profile || !businessSettings(settings).accounts.enabled) throw new BusinessError('Attiva prima il tuo profilo cliente.', 401);
     switch (body.action) {
-      case 'favorite': await saveFavorite(user, user.userId, settings, body); break;
-      case 'redeem': return response({ reward: await redeemLoyalty(user.userId, profile.value.id, settings, orders) });
-      case 'referral': return response({ referral: await submitReferral(user, profile.value.id, settings, body) });
+      case 'favorite': await saveFavorite(user, workspaceOwner(user.userId), settings, body); break;
+      case 'redeem': return response({ reward: await redeemLoyalty(workspaceOwner(user.userId), profile.value.id, settings, orders) });
+      case 'referral': return response({ referral: await submitReferral(user, profile.value.id, settings, body, workspaceOwner(user.userId)) });
       case 'referral-stage': return response(await updateReferral(user, body));
       case 'referral-review': {
         if (!demoIdentity(user)) throw new BusinessError('Collega prima gli eventi verificati dell’abbonamento.', 501);

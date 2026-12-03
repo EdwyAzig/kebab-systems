@@ -1,4 +1,6 @@
 'use client';
+import { useDemo } from './workspace-client';
+import { paymentLabel } from '../lib/payment-display';
 
 import { useEffect, useState } from 'react';
 import { Check, ChefHat, Clock3, PackageCheck, RotateCcw, ShoppingBag, Smartphone, Store, Wallet } from 'lucide-react';
@@ -12,11 +14,13 @@ export default function KitchenTicket({ order, busy, compact, packingEnabled, ac
   onPay: () => void; onUndo: () => void; onBumpPickup: (minutes: number) => void; onToggleLine: (index: number) => void;
   packingEnabled: boolean; accessoriesRequired: boolean; onPacking: (checked: number[], accessories: boolean) => void;
 }) {
+  const demo = useDemo();
+  const paymentPending = Boolean(order.paymentProvider && order.paymentStatus !== 'paid');
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => { const timer = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(timer); }, []);
   const timer = kitchenTimer(order, 5, now);
   const progress = prepProgress(order);
-  const active = ['received', 'preparing'].includes(order.status);
+  const active = !paymentPending && ['received', 'preparing'].includes(order.status);
   const packingComplete = !packingEnabled || (order.lines.every((_, index) => order.packingChecked?.includes(index)) && (!accessoriesRequired || order.packingAccessories));
   return <article className={`kds-ticket ${timer.tone === 'late' ? 'is-late' : ''} ${compact ? 'compact' : ''}`} aria-label={`Ordine ${kitchenPickupLabel(order)}`}>
     <header className={`kds-ticket-head tone-${timer.tone}`}><div><strong className="kds-ticket-number">{kitchenPickupLabel(order)}</strong><span className="kds-ticket-channel">{order.channel === 'counter' ? <Store size={14} /> : <Smartphone size={14} />}{channelLabel(order)} · {order.customerName}</span></div><div className="kds-ticket-timer"><em>{timer.label}</em><small>{timer.detail}</small><small>Ritiro {formatOrderTime(order.pickup)}</small></div></header>
@@ -27,8 +31,8 @@ export default function KitchenTicket({ order, busy, compact, packingEnabled, ac
     {order.customerNote && <div className="kds-customer-note"><span>Nota per il locale</span><p>{order.customerNote}</p></div>}
     {active && <div className="kds-progress"><span>{progress.complete} di {progress.total} righe preparate</span><div className="kds-progress-bar"><i style={{ width: `${progress.ratio * 100}%` }} /></div></div>}
     {active && packingEnabled && <section className="packing-checklist"><h4><PackageCheck size={17} />Controllo del sacchetto</h4>{order.lines.map((line, index) => <label key={index}><input type="checkbox" disabled={busy} checked={order.packingChecked?.includes(index) ?? false} onChange={() => onPacking(order.packingChecked?.includes(index) ? order.packingChecked.filter(i => i !== index) : [...(order.packingChecked ?? []), index], order.packingAccessories ?? false)} /><span>{line.quantity}× {line.name}</span></label>)}{accessoriesRequired && <label><input type="checkbox" disabled={busy} checked={order.packingAccessories ?? false} onChange={event => onPacking(order.packingChecked ?? [], event.target.checked)} /><span>Salse, posate e tovaglioli verificati</span></label>}<p>{packingComplete ? 'Sacchetto verificato.' : 'Completa i controlli per segnare l’ordine pronto.'}</p></section>}
-    <div className={`kds-payment ${order.paymentStatus}`}><Wallet size={17} /><span>{order.paymentStatus === 'paid' ? 'Pagato · demo' : order.paymentStatus === 'refunded' ? 'Rimborsato · demo' : 'Da pagare al ritiro · demo'}</span>{order.paymentStatus === 'unpaid' && <button className="text-button" disabled={busy} onClick={onPay}>Segna pagato</button>}</div>
+    <div className={`kds-payment ${order.paymentStatus}`}><Wallet size={17} /><span>{paymentLabel(order, demo)}</span>{order.paymentStatus === 'unpaid' && !order.paymentProvider && <button className="text-button" disabled={busy} onClick={onPay}>Segna pagato</button>}</div>
     {!['collected', 'rejected'].includes(order.status) && <div className="kds-pickup-tools"><Clock3 size={16} /><button className="secondary" disabled={busy} onClick={() => onBumpPickup(5)}>+5 min</button><button className="secondary" disabled={busy} onClick={() => onBumpPickup(10)}>+10 min</button>{order.status !== 'received' && <button className="kds-icon-btn" aria-label="Annulla ultimo passaggio" disabled={busy} onClick={onUndo}><RotateCcw size={16} /></button>}</div>}
-    <div className="kds-ticket-actions">{order.status === 'received' && <><button className="secondary" disabled={busy} onClick={onReject}>Rifiuta</button><button className="primary" disabled={busy} onClick={onAccept}><ChefHat size={17} />Accetta e prepara</button></>}{order.status === 'preparing' && <button className="primary full" disabled={busy || !packingComplete} onClick={onReady}><Check size={17} />Segna pronto</button>}{order.status === 'ready' && <button className="primary full" disabled={busy} onClick={onCollect}><ShoppingBag size={17} />Conferma ritiro</button>}{order.status === 'rejected' && <p className="error-text">{order.rejectionReason}</p>}</div>
+    <div className="kds-ticket-actions">{order.status === 'received' && <><button className="secondary" disabled={busy} onClick={onReject}>Rifiuta</button><button className="primary" disabled={busy || paymentPending} onClick={onAccept}><ChefHat size={17} />Accetta e prepara</button></>}{order.status === 'preparing' && <button className="primary full" disabled={busy || !packingComplete} onClick={onReady}><Check size={17} />Segna pronto</button>}{order.status === 'ready' && <button className="primary full" disabled={busy} onClick={onCollect}><ShoppingBag size={17} />Conferma ritiro</button>}{order.status === 'rejected' && <p className="error-text">{order.rejectionReason}</p>}</div>
   </article>;
 }
