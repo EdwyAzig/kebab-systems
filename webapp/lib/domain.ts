@@ -11,6 +11,8 @@ export type OrderStatus = 'received' | 'preparing' | 'ready' | 'collected' | 're
 export type PaymentStatus = 'unpaid' | 'paid' | 'refunded';
 /** Customer order. Preparation (`status`) and payment (`paymentStatus`) stay independent. */
 export type Order = {
+  acknowledgedAt?: string;
+  collection?: { at: string; mode: 'paid' | 'unpaid_override'; reason?: string };
   accessCustomerId?: string;
   paymentProvider?: 'stripe' | 'mollie' | 'paypal' | 'satispay';
   paymentMode?: 'test' | 'live';
@@ -174,7 +176,8 @@ export function validateSettings(input: Settings): Settings {
         fail(choice === null || typeof choice === 'string' && optionGroups.some(group => group.id === groupId && group.options.some(option => option.id === choice)), 'Scelta della foto non valida.');
       }
     }
-    clean.products[product.id] = { enabled: p.enabled, name: p.name.trim(), description: p.description, ingredients: p.ingredients, priceCents: p.priceCents, photoId: p.photoId, allergens: p.allergens, mayContain: p.mayContain, allergensConfirmed: p.allergensConfirmed, optionGroups, ...(p.menuPhoto ? { menuPhoto: { side: p.menuPhoto.side, drink: p.menuPhoto.drink } } : {}) };
+    fail(p.soldOutOn === undefined || typeof p.soldOutOn === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.soldOutOn), 'Giorno esaurimento non valido.');
+    clean.products[product.id] = { ...(p.soldOutOn ? { soldOutOn: p.soldOutOn } : {}), enabled: p.enabled, name: p.name.trim(), description: p.description, ingredients: p.ingredients, priceCents: p.priceCents, photoId: p.photoId, allergens: p.allergens, mayContain: p.mayContain, allergensConfirmed: p.allergensConfirmed, optionGroups, ...(p.menuPhoto ? { menuPhoto: { side: p.menuPhoto.side, drink: p.menuPhoto.drink } } : {}) };
   }
   return {
     ...clean,

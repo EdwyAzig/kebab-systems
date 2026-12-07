@@ -2,7 +2,7 @@ import { liveWorkspace } from './workspace-scope';
 import { getStore } from '@netlify/blobs';
 import { mergeStoredSettings } from './catalog';
 import type { Settings } from './catalog';
-import { DomainError, nextStatusAllowed, quote } from './domain';
+import { DomainError, quote } from './domain';
 import type { CartLine, Order, OrderStatus, PaymentStatus } from './domain';
 import { romeDayKey } from './order-display';
 import { validatePickupChoice } from './pickup-slots';
@@ -25,25 +25,22 @@ function settingsStore() {
 }
 
 function ordersStore() {
-  return getStore('demo-orders');
+  return getStore({ name: 'demo-orders', consistency: 'strong' });
 }
 
-async function readOrders(ownerId: string): Promise<StoredOrder[]> {
-  const raw = await ordersStore().get(ownerId, { type: 'text' });
-  if (!raw) return [];
-  try {
-    const parsed = JSON.parse(raw) as StoredOrder[];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
+async function orderSnapshot(ownerId: string) {
+  const entry = await ordersStore().getWithMetadata(ownerId, { type: 'json' });
+  if (entry && !Array.isArray(entry.data)) throw new DomainError('Archivio ordini non leggibile.', 503);
+  return { rows: (entry?.data ?? []) as StoredOrder[], etag: entry?.etag };
 }
 
-async function writeOrders(ownerId: string, rows: StoredOrder[]) {
+async function writeOrders(ownerId: string, rows: StoredOrder[], etag?: string) {
   const trimmed = [...rows]
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     .slice(0, 100);
-  await ordersStore().set(ownerId, JSON.stringify(trimmed));
+  const result = await ordersStore().set(ownerId, JSON.stringify(trimmed), etag ? { onlyIfMatch: etag } : { onlyIfNew: true });
+  if (!result.modified) throw new DomainError('La coda è cambiata durante il salvataggio. Riprova.', 409);
+  return result.etag;
 }
 
 function hydrateOrder(row: StoredOrder): Order {
@@ -104,7 +101,8 @@ function repairPickupNumbers(orders: Order[]): Order[] {
 }
 
 export async function listOrders(ownerId: string): Promise<Order[]> {
-  let rows = await readOrders(ownerId);
+  const snapshot = await orderSnapshot(ownerId);
+  let rows = snapshot.rows;
   if (rows.length === 0) {
     const { buildDemoSeedOrders } = await import('./demo-seed');
     rows = buildDemoSeedOrders(Date.now(), ownerId).map((order) => ({
@@ -116,7 +114,7 @@ export async function listOrders(ownerId: string): Promise<Order[]> {
       version: order.version,
       createdAt: order.createdAt,
     }));
-    await writeOrders(ownerId, rows);
+    try { snapshot.etag = await writeOrders(ownerId, rows, snapshot.etag); } catch (error) { if (!(error instanceof DomainError) || error.status !== 409) throw error; return (await orderSnapshot(ownerId)).rows.map(hydrateOrder); }
   }
   const orders = repairPickupNumbers(rows.map(hydrateOrder));
   let dirty = false;
@@ -128,25 +126,8 @@ export async function listOrders(ownerId: string): Promise<Order[]> {
       dirty = true;
     }
   }
-  if (dirty) await writeOrders(ownerId, rows);
+  if (dirty) { try { await writeOrders(ownerId, rows, snapshot.etag); } catch (error) { if (!(error instanceof DomainError) || error.status !== 409) throw error; } }
   return orders;
-}
-
-async function nextPickupNumber(ownerId: string, createdAt: string): Promise<number> {
-  const day = romeDayKey(createdAt);
-  const orders = await listOrders(ownerId);
-  const used = new Set<number>();
-  let max = 0;
-  for (const order of orders) {
-    if (romeDayKey(order.createdAt) !== day) continue;
-    if (typeof order.pickupNumber === 'number' && order.pickupNumber > 0) {
-      used.add(order.pickupNumber);
-      if (order.pickupNumber > max) max = order.pickupNumber;
-    }
-  }
-  let candidate = max + 1;
-  while (used.has(candidate)) candidate += 1;
-  return candidate;
 }
 
 export async function createOrder(
@@ -194,7 +175,8 @@ export async function createOrder(
     ),
   );
   const requestHash = [...new Uint8Array(hashBuffer)].map((b) => b.toString(16).padStart(2, '0')).join('');
-  const rows = await readOrders(ownerId);
+  const snapshot = await orderSnapshot(ownerId);
+  const rows = snapshot.rows;
   const existing = rows.find((row) => row.idempotencyKey === data.key);
   if (existing) {
     if (existing.requestHash !== requestHash) throw new DomainError('Questa conferma è già associata a un altro ordine.', 409);
@@ -213,7 +195,7 @@ export async function createOrder(
     throw new DomainError(error instanceof Error ? error.message : 'Orario di ritiro non valido.', 409);
   }
   const createdAt = new Date().toISOString();
-  const pickupNumber = await nextPickupNumber(ownerId, createdAt);
+  const pickupNumber = 1 + rows.filter(row => romeDayKey(row.createdAt) === romeDayKey(createdAt)).reduce((max,row) => Math.max(max, row.payload.pickupNumber ?? 0), 0);
   const order: Order = {
     accessCustomerId: data.accessCustomerId,
     paymentProvider: data.paymentProvider,
@@ -245,7 +227,7 @@ export async function createOrder(
     version: 1,
     createdAt,
   });
-  await writeOrders(ownerId, rows);
+  await writeOrders(ownerId, rows, snapshot.etag);
   return order;
 }
 
@@ -255,7 +237,9 @@ async function mutateOrder(
   version: number,
   mutate: (order: Order, status: OrderStatus) => Order | void,
 ) {
-  const rows = await readOrders(ownerId);
+  for (let attempt = 0; attempt < 3; attempt++) {
+  const snapshot = await orderSnapshot(ownerId);
+  const rows = snapshot.rows;
   const index = rows.findIndex((row) => row.id === id);
   if (index < 0) throw new DomainError('Ordine non trovato.', 404);
   const row = rows[index]!;
@@ -268,7 +252,9 @@ async function mutateOrder(
     version: version + 1,
     payload: { ...result, version: version + 1 },
   };
-  await writeOrders(ownerId, rows);
+  try { await writeOrders(ownerId, rows, snapshot.etag); return; }
+  catch (error) { if (!(error instanceof DomainError) || error.status !== 409 || attempt === 2) throw error; }
+  }
 }
 
 export async function updateOrder(
@@ -277,11 +263,13 @@ export async function updateOrder(
   next: OrderStatus,
   version: number,
   rejectionReason?: string,
+  options?: import('./order-transition').TransitionOptions,
 ) {
   const packingSettings = await loadSettings(ownerId);
+  const { checkOrderTransition } = await import('./order-transition');
   await mutateOrder(ownerId, id, version, (order, previous) => {
     checkPacking(order, next, packingSettings);
-    if (!nextStatusAllowed(previous, next)) throw new DomainError('Questo cambio di stato non è consentito.', 409);
+    checkOrderTransition(order, next, options);
     if (next === 'rejected') {
       if (typeof rejectionReason !== 'string' || rejectionReason.trim().length < 3 || rejectionReason.length > 160) {
         throw new DomainError('Inserisci il motivo del rifiuto.');

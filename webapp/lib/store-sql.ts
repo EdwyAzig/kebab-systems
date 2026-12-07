@@ -4,7 +4,7 @@ import { getDb } from '../db/d1';
 import { demoOrders, restaurantSettings } from '../db/schema';
 import { mergeStoredSettings } from './catalog';
 import type { Settings } from './catalog';
-import { DomainError, nextStatusAllowed, quote } from './domain';
+import { DomainError, quote } from './domain';
 import type { CartLine, Order, OrderStatus, PaymentStatus } from './domain';
 import { romeDayKey } from './order-display';
 import { validatePickupChoice } from './pickup-slots';
@@ -211,13 +211,14 @@ export async function createOrder(ownerId: string, data: {
   return hydrateOrder(saved);
 }
 
-export async function updateOrder(ownerId: string, id: string, next: OrderStatus, version: number, rejectionReason?: string) {
+export async function updateOrder(ownerId: string, id: string, next: OrderStatus, version: number, rejectionReason?: string, options?: import('./order-transition').TransitionOptions) {
   const db = getDb();
   const row = (await db.select().from(demoOrders).where(and(eq(demoOrders.id, id), eq(demoOrders.ownerId, ownerId))).limit(1))[0];
   if (!row) throw new DomainError('Ordine non trovato.', 404);
   if (row.version !== version) throw new DomainError('Ordine aggiornato da un altro dispositivo. Ricarica la schermata.', 409);
-  if (!nextStatusAllowed(row.status as OrderStatus, next)) throw new DomainError('Questo cambio di stato non è consentito.', 409);
   const order = JSON.parse(row.payload) as Order;
+  const { checkOrderTransition } = await import('./order-transition');
+  checkOrderTransition(order, next, options);
   checkPacking(order, next, await loadSettings(ownerId));
   if (next === 'rejected') {
     if (typeof rejectionReason !== 'string' || rejectionReason.trim().length < 3 || rejectionReason.length > 160) throw new DomainError('Inserisci il motivo del rifiuto.');

@@ -17,6 +17,7 @@ import {
   trackingSteps,
 } from '../lib/order-display';
 import OrderPayment from './order-payment';
+import PickupLocation from './pickup-location';
 import OrderLineThumb from './order-line-thumb';
 import OrderStatusBadge from './order-status-badge';
 
@@ -84,7 +85,6 @@ export default function OrderTrackingPage({
           <span>Il tuo numero di ritiro</span>
           <strong>{pickupDigits}</strong>
           <small>{order.status === 'ready' ? 'Mostra questo numero al personale' : 'Lo comunicherai al banco al ritiro'}</small>
-          <span className="pickup-number-internal">Rif. interno {order.code}</span>
         </div>
       )}
 
@@ -110,17 +110,18 @@ export default function OrderTrackingPage({
         <div className={`order-pickup-eta${late ? ' late' : ''}`}>
           <Clock3 size={20} />
           <div>
-            <strong>Ritiro indicativo alle {formatOrderTime(order.pickup)}</strong>
-            <span>{late ? 'La stima è stata superata: chiedi al banco.' : estimatedPickupRange(order, settings.preparationMinutes)}</span>
+            <strong>Ritiro alle {formatOrderTime(order.pickup)}</strong>
+            {late && <span>La stima è stata superata: chiedi al banco.</span>}
           </div>
         </div>
       )}
 
+      <PickupLocation settings={settings} />
       <div className="order-store-chip">
         <Store size={18} />
         <div>
           <strong>{settings.name}</strong>
-          <span>Ritiro presso il locale · ordine di prova</span>
+          <span>Ritiro presso il locale{demo ? ' · Ordine di prova' : ''}</span>
         </div>
       </div>
 

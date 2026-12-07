@@ -7,6 +7,8 @@ import { DomainError, validateSettings } from '../../../lib/domain';
 import { BusinessError, businessSettings } from '../../../lib/business-settings';
 import { customerProfile } from '../../../lib/customer-service';
 import { paymentOptions } from '../../../lib/payments/payment-service';
+import { assertMenuReviewed, menuPublicationChanged } from '../../../lib/menu-publication';
+import { romeDayKey } from '../../../lib/order-display';
 import { publicSettings } from '../../../lib/public-settings';
 export const dynamic = 'force-dynamic';
 function response(body: unknown, status = 200) { return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } }); }
@@ -43,6 +45,9 @@ export async function POST(request: Request): Promise<Response> {
       case 'settings': {
         const current = await loadSettings(workspaceOwner(user.userId));
         const next = validateSettings(body.settings);
+        // La disponibilità rapida è indipendente dalla bozza del listino.
+        for (const [id, product] of Object.entries(next.products)) { if (current.products[id]?.soldOutOn) product.soldOutOn = current.products[id].soldOutOn; else delete product.soldOutOn; }
+        if (workspaceScope()?.mode === 'live' && (menuPublicationChanged(current, next) || !current.acceptingOrders && next.acceptingOrders)) assertMenuReviewed(next);
         // Il collegamento Stripe si aggiorna solo dalle API pagamenti, non dalla bozza UI.
         next.business = {
           ...businessSettings(next),
@@ -53,6 +58,14 @@ export async function POST(request: Request): Promise<Response> {
         };
         await saveSettings(workspaceOwner(user.userId), validateSettings(next));
         return response({ ok: true });
+      }
+      case 'stock': {
+        const settings = await loadSettings(workspaceOwner(user.userId));
+        if (typeof body.productId !== 'string' || !settings.products[body.productId] || typeof body.soldOut !== 'boolean') throw new DomainError('Prodotto o disponibilità non validi.');
+        const item = settings.products[body.productId];
+        if (body.soldOut) item.soldOutOn = romeDayKey(new Date().toISOString()); else delete item.soldOutOn;
+        await saveSettings(workspaceOwner(user.userId), validateSettings(settings));
+        return response({ settings });
       }
       case 'order': {
         const profile = await customerProfile(user);
@@ -66,7 +79,8 @@ export async function POST(request: Request): Promise<Response> {
       case 'status': {
         const order = (await listOrders(workspaceOwner(user.userId))).find(o => o.id === body.id);
         if (order?.paymentProvider && order.paymentStatus !== 'paid' && body.status !== 'rejected') throw new BusinessError('Attendi la conferma del pagamento online.', 409);
-        await updateOrder(workspaceOwner(user.userId), body.id, body.status, body.version, body.rejectionReason); return response({ ok: true });
+        await updateOrder(workspaceOwner(user.userId), body.id, body.status, body.version, body.rejectionReason, { collection: body.collection, acknowledgeScheduled: body.acknowledgeScheduled });
+        return response({ order: (await listOrders(workspaceOwner(user.userId))).find(o => o.id === body.id) });
       }
       case 'pickup': await updateOrderPickup(workspaceOwner(user.userId), body.id, body.version, body.pickup); return response({ ok: true });
       case 'payment': {

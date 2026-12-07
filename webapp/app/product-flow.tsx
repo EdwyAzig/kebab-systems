@@ -48,6 +48,8 @@ export default function ProductFlow({ product, settings, initial, onClose, onAdd
     setLine({ ...line, selections: { ...line.selections, [group.id]: next } });
   }
   const final = step === steps.length - 1;
+  const optionalMealNext = !final && steps.slice(step + 1).every(item => item.id === 'meal' && item.groups.every(group => group.min === 0));
+  const canAdd = final || optionalMealNext;
   const preview = productPreview(product, line.selections);
   const photoId = preview.photoId;
   const selectedCount = Object.values(line.selections).flat().length;
@@ -92,11 +94,12 @@ export default function ProductFlow({ product, settings, initial, onClose, onAdd
             </div>}
           </fieldset>)}
           {!current.groups.length && <div className="simple-product"><span><CheckCircle2 size={28} /></span><div><strong>{product.name}</strong><p>Scegli la quantità qui sotto.</p></div></div>}
-          <details className="flow-allergens"><summary><Wheat size={18} /><span>Ingredienti e allergeni</span><ChevronDown size={17} /></summary><div><p>{product.ingredients}</p><p><strong>Contiene:</strong> {priced?.allergens.length ? priced.allergens.map(allergenName).join(', ') : 'da verificare con il locale'}</p>{product.mayContain.length > 0 && <p><strong>Può contenere:</strong> {product.mayContain.map(allergenName).join(', ')}</p>}<small>{product.allergensConfirmed ? 'Scheda demo confermata dal gestore.' : 'Scheda demo da confermare con il locale.'}</small></div></details>
-          {final && <details className="flow-note"><summary><Plus size={17} />Una nota per la cucina<ChevronDown size={17} /></summary><textarea aria-label="Nota per la cucina" maxLength={160} value={line.note} placeholder="La tua richiesta…" onChange={(event) => setLine({ ...line, note: event.target.value })} /></details>}
-          {final && !priced && <p className="error-text" role="alert">{error}</p>}
+          <details className="flow-allergens"><summary><Wheat size={18} /><span>Ingredienti e allergeni</span><ChevronDown size={17} /></summary><div><p>{product.ingredients}</p><p><strong>Contiene:</strong> {priced?.allergens.length ? priced.allergens.map(allergenName).join(', ') : 'da verificare con il locale'}</p>{product.mayContain.length > 0 && <p><strong>Può contenere:</strong> {product.mayContain.map(allergenName).join(', ')}</p>}<small>{product.allergensConfirmed ? 'Ingredienti e allergeni verificati dal gestore.' : 'Allergeni indicativi, da verificare con il locale.'}</small></div></details>
+          {canAdd && <details className="flow-note"><summary><Plus size={17} />Una nota per la cucina<ChevronDown size={17} /></summary><textarea aria-label="Nota per la cucina" maxLength={160} value={line.note} placeholder="La tua richiesta…" onChange={(event) => setLine({ ...line, note: event.target.value })} /></details>}
+          {canAdd && !priced && <p className="error-text" role="alert">{error}</p>}
         </div>
-        <footer className="flow-actions"><div className="flow-total"><span>Il tuo totale</span><strong key={priced?.totalCents} className="price-swap">{priced ? euro(priced.totalCents) : '—'}</strong></div><div className="quantity-control"><button aria-label="Riduci quantità" disabled={line.quantity <= 1} onClick={() => setLine({ ...line, quantity: line.quantity - 1 })}><Minus size={16} /></button><span>{line.quantity}</span><button aria-label="Aumenta quantità" disabled={line.quantity >= 20} onClick={() => setLine({ ...line, quantity: line.quantity + 1 })}><Plus size={16} /></button></div><button className="primary flow-next" disabled={!settings.acceptingOrders || !currentValid || (final && !priced)} onClick={() => final ? onAdd(line) : goTo(step + 1)}>{final ? <><ShoppingBag size={19} />{initial ? 'Aggiorna' : 'Aggiungi'}</> : 'Continua'}</button></footer>
+        {optionalMealNext && <button className="secondary flow-optional-meal" onClick={() => goTo(step + 1)}>Aggiungi contorno o bevanda <CupSoda size={17} /></button>}
+        <footer className="flow-actions"><div className="flow-total"><span>Il tuo totale</span><strong key={priced?.totalCents} className="price-swap">{priced ? euro(priced.totalCents) : '—'}</strong></div><div className="quantity-control"><button aria-label="Riduci quantità" disabled={line.quantity <= 1} onClick={() => setLine({ ...line, quantity: line.quantity - 1 })}><Minus size={16} /></button><span>{line.quantity}</span><button aria-label="Aumenta quantità" disabled={line.quantity >= 20} onClick={() => setLine({ ...line, quantity: line.quantity + 1 })}><Plus size={16} /></button></div><button className="primary flow-next" disabled={!settings.acceptingOrders || !currentValid || (canAdd && !priced)} onClick={() => canAdd ? onAdd(line) : goTo(step + 1)}>{canAdd ? <><ShoppingBag size={19} />{initial ? 'Aggiorna' : 'Aggiungi'}</> : 'Continua'}</button></footer>
         <span className="sr-only" aria-live="polite">{selectedCount} opzioni selezionate</span>
       </div>
     </div>}

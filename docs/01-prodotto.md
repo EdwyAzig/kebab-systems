@@ -8,10 +8,10 @@ Il servizio permette a un cliente di scegliere e personalizzare il cibo dal sito
 
 Aggiornata il 2 dicembre 2026 con gli importi indicati dall'utente:
 
-- Essenziale (nome provvisorio): 30 euro al mese e 50 euro una tantum per la creazione del sito.
-- Plus (nome provvisorio): 50 euro al mese e 100 euro una tantum per la creazione del sito.
+- Lil Bites: 30 euro al mese e 50 euro di attivazione una tantum, per ordini d’asporto dal sito del locale.
+- ReBites: 50 euro al mese e 100 euro di attivazione una tantum, per asporto e futuro servizio al tavolo. Ordini al tavolo e QR sono In arrivo e non ancora disponibili.
 
-Le differenze di servizio tra i piani devono essere specificate. IVA, fatturazione, dominio, hosting, fotografie, inserimento del menu, assistenza e momento del pagamento restano da definire prima di raccogliere un'accettazione economica. La proposta di prova di 30 giorni resta da confermare nelle condizioni. Non si aggiungono tavoli con QR, dispositivi o consegne ai piani.
+Nomi e differenza asporto/sala sono confermati dall’utente il 4 dicembre 2026; il servizio al tavolo resta da sviluppare. IVA, fatturazione, dominio, hosting, fotografie, inserimento del menu, assistenza e momento del pagamento restano da definire prima di raccogliere un'accettazione economica. La proposta di prova di 30 giorni resta da confermare nelle condizioni. I tavoli con QR sono soltanto una funzione futura dichiarata; non vengono implementati in questo intervento. Dispositivi e consegne restano fuori da queste inclusioni.
 
 Il sito commerciale separato presenta queste proposte e registra un interesse, senza checkout o acquisto. L'incasso del canone software e il pagamento degli ordini del ristorante sono integrazioni distinte, ancora da collegare. Ricerca e priorita per la vendita in [Profilo, inviti e offerta](27-ricerca-profilo-inviti-offerta.md).
 

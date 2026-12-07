@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {describe,it} from 'node:test';
+import {tenantSlugFromHost,publicVenueLinks} from '../lib/tenant-host.ts';
+import {demoLink,configuredDemoPublicUrl} from '../lib/demo-session.ts';
+import {withLiveVenue} from '../lib/live-context.ts';
+describe('domini REBITES per locale',()=>{
+  it('risolve soltanto un sottodominio diretto e normalizza maiuscole e porta',()=>{assert.equal(tenantSlugFromHost('Istanbul-Kebab.BITES.REFLAXEL.COM:443'),'istanbul-kebab');assert.equal(tenantSlugFromHost('istanbul-kebab.bites.reflaxel.com.'),'istanbul-kebab');});
+  it('rifiuta domini somiglianti, etichette annidate e valori tecnici riservati',()=>{for(const host of [null,'bites.reflaxel.com','foo.bites.reflaxel.com.evil.test','foo.bar.bites.reflaxel.com','demo.bites.reflaxel.com','www.bites.reflaxel.com','https://foo.bites.reflaxel.com','foo@bites.reflaxel.com','foo.bites.reflaxel.com,evil.test','ab.bites.reflaxel.com'])assert.equal(tenantSlugFromHost(host),null,String(host));});
+  it('non usa X-Forwarded-Host o dati del browser come prova di autorizzazione',async()=>{const request=new Request('https://istanbul-kebab.bites.reflaxel.com/api/live/studio?venue=altro-locale',{headers:{host:'istanbul-kebab.bites.reflaxel.com','x-forwarded-host':'altro-locale.bites.reflaxel.com'}});let called=false;const response=await withLiveVenue(request,async()=>{called=true;return Response.json({private:true});});assert.equal(response.status,404);assert.equal(called,false);assert.equal((await response.text()).includes('private'),false);});
+  it('genera link pubblici per il menù e ingresso riservato, senza duplicare il motore',()=>{assert.deepEqual(publicVenueLinks('istanbul-kebab','https://backend.example.test','bites.reflaxel.com'),{menu:'https://istanbul-kebab.bites.reflaxel.com/',management:'https://istanbul-kebab.bites.reflaxel.com/gestione'});assert.deepEqual(publicVenueLinks('istanbul-kebab','http://127.0.0.1:5173'),{menu:'http://127.0.0.1:5173/locale/istanbul-kebab',management:'http://127.0.0.1:5173/gestione'});});
+  it('rifiuta configurazioni di dominio o origine non sicure',()=>{assert.throws(()=>publicVenueLinks('istanbul-kebab','https://backend.test','https://evil.test/path'));assert.throws(()=>publicVenueLinks('istanbul-kebab','javascript:alert(1)'));assert.throws(()=>publicVenueLinks('invalid/slug','https://backend.test'));});
+});
+describe('demo incorporata nel sito Reflaxel',()=>{
+  it('QR e link possono puntare alla pagina pubblica conservando il token di invito',()=>{const token='a'.repeat(64);assert.equal(demoLink('https://backend.test',token,'https://reflaxel.com/rebites/demo'),'https://reflaxel.com/rebites/demo?invito='+token);assert.equal(demoLink('http://127.0.0.1:5173'),'http://127.0.0.1:5173/demo');});
+  it('accetta solo collegamenti demo senza credenziali o query in configurazione',()=>{assert.equal(configuredDemoPublicUrl('https://reflaxel.com/rebites/demo'),'https://reflaxel.com/rebites/demo');for(const url of ['http://public.test/demo','https://user:pass@public.test/demo','https://public.test/demo?invito=bad','https://public.test/gestione','javascript:alert(1)'])assert.throws(()=>configuredDemoPublicUrl(url));});
+});

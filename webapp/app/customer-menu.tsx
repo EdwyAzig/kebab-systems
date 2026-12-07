@@ -17,6 +17,17 @@ export default function CustomerMenu({ items, categories, loading, onSelect, onI
   const [query, setQuery] = useState('');
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [jumpTarget, setJumpTarget] = useState<string | null>(null);
+  const [controlsHidden, setControlsHidden] = useState(false);
+  const controlsRef = useRef<HTMLDivElement>(null);
+  const holdControlsUntil = useRef(0);
+  const controlsHiddenRef = useRef(false);
+  const controlsTransitionUntil = useRef(0);
+  function changeControlsVisibility(hidden: boolean) {
+    if (controlsHiddenRef.current === hidden) return;
+    controlsHiddenRef.current = hidden;
+    controlsTransitionUntil.current = Date.now() + 280;
+    setControlsHidden(hidden);
+  }
   const resultsRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLElement>(null);
   const sections = customerMenuSections(items, categories);
@@ -26,6 +37,30 @@ export default function CustomerMenu({ items, categories, loading, onSelect, onI
   const currentSection = sections.find((section) => section.id === activeId) ?? sections[0];
 
   useEffect(() => { resultsRef.current?.scrollTo({ top: 0, behavior: 'instant' }); }, [query]);
+
+  useEffect(() => {
+    const root = resultsRef.current;
+    if (!root) return;
+    const mobile = window.matchMedia('(max-width:700px)');
+    let previous = root.scrollTop, distance = 0;
+    function reveal() { distance = 0; changeControlsVisibility(false); }
+    function onScroll() {
+      if (!root) return;
+      const current = Math.max(0, Math.min(root.scrollTop, root.scrollHeight - root.clientHeight));
+      const delta = current - previous;
+      previous = current;
+      if (Date.now() < controlsTransitionUntil.current) return;
+      const typing = document.activeElement?.matches('input,textarea') && controlsRef.current?.contains(document.activeElement);
+      if (!mobile.matches || current < 24 || Date.now() < holdControlsUntil.current || typing) { reveal(); return; }
+      if (Math.abs(delta) < 2) return;
+      distance = Math.sign(distance) === Math.sign(delta) ? distance + delta : delta;
+      if (distance > 32) changeControlsVisibility(true);
+      else if (distance < -16) reveal();
+    }
+    root.addEventListener('scroll', onScroll, { passive: true });
+    mobile.addEventListener('change', reveal);
+    return () => { root.removeEventListener('scroll', onScroll); mobile.removeEventListener('change', reveal); };
+  }, []);
 
   useEffect(() => {
     const root = resultsRef.current;
@@ -69,13 +104,16 @@ export default function CustomerMenu({ items, categories, loading, onSelect, onI
     setJumpTarget(null);
   }, [jumpTarget, searching, loading]);
 
-  function jumpToCategory(id: string) { setQuery(''); setJumpTarget(id); setCategoriesOpen(false); }
+  function jumpToCategory(id: string) { holdControlsUntil.current = Date.now() + 600; changeControlsVisibility(false); setQuery(''); setJumpTarget(id); setCategoriesOpen(false); }
 
   return <section className={`customer-menu${searching ? ' is-searching' : ''}`} id="menu" aria-label="Menù del locale">
+    <div className={`customer-browse-controls${controlsHidden ? ' is-collapsed' : ''}`} ref={controlsRef} inert={controlsHidden} onFocusCapture={() => changeControlsVisibility(false)}><div className="customer-browse-controls-inner">
     <div className="customer-menu-toolbar">
       <div className="customer-menu-heading"><h1>Menù</h1></div>
       <label className="search-box customer-menu-search"><Search size={20} aria-hidden="true" /><input type="search" maxLength={100} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cerca un piatto o ingrediente" aria-label="Cerca in tutto il menù" />{query && <button type="button" onClick={() => setQuery('')} aria-label="Cancella ricerca"><X size={18} /></button>}</label>
     </div>
+    <nav className="customer-category-chips" aria-label="Categorie rapide">{sections.map(section => <button key={section.id} aria-current={!searching && currentSection?.id === section.id ? 'location' : undefined} onClick={() => jumpToCategory(section.id)}>{section.name}</button>)}</nav>
+    </div></div>
     <div className="customer-mobile-category-bar"><button onClick={() => setCategoriesOpen(true)} aria-label={`Scegli categoria: ${searching ? 'Tutte le categorie' : currentSection?.name ?? 'Menù'}`} aria-haspopup="dialog" aria-expanded={categoriesOpen}><BookOpen size={20} /><strong>{searching ? 'Tutte le categorie' : currentSection?.name ?? 'Menù'}</strong><ChevronDown size={19} /></button><span>{sections.length} categorie</span></div>
     <div className="customer-menu-workspace">
       <nav className="customer-category-rail" ref={railRef} aria-label="Categorie del menù">
@@ -84,7 +122,7 @@ export default function CustomerMenu({ items, categories, loading, onSelect, onI
         {sections.map((section) => <button type="button" key={section.id} className={!searching && currentSection?.id === section.id ? 'active' : ''} aria-current={!searching && currentSection?.id === section.id ? 'location' : undefined} aria-controls={`menu-category-${section.id}`} onClick={() => jumpToCategory(section.id)}><FoodIcon id={section.id} size={28} /><span>{section.name}</span><small>{section.items.length}</small></button>)}
       </nav>
       <div className="customer-menu-main">
-        {searching ? <div className="customer-results-heading"><h2 id="customer-results-title">Risultati per “{query.trim()}”</h2><span role="status" aria-live="polite">{matches.length} {matches.length === 1 ? 'proposta' : 'proposte'}</span></div> : <h2 id="customer-results-title" className="sr-only">Tutto il menù</h2>}
+        {searching ? <div className="customer-results-heading"><h2 id="customer-results-title">Risultati per “{query.trim()}”</h2><span role="status" aria-live="polite">{matches.length} {matches.length === 1 ? 'proposta' : 'proposte'}</span>{/^\s*(senza|no)\s+/i.test(query) && matches.length > 0 && <p className="customization-search-hint">Apri un prodotto e togli l’ingrediente nelle scelte. La ricerca non modifica la ricetta né verifica gli allergeni.</p>}</div> : <h2 id="customer-results-title" className="sr-only">Tutto il menù</h2>}
         <div className="customer-menu-results" id="customer-menu-results" ref={resultsRef} role="region" tabIndex={0} aria-labelledby="customer-results-title" aria-busy={loading}>
           {loading ? <div className="loading-state"><RefreshCw className="spin" /> Prepariamo il menù…</div> : matches.length ? searching ? <MenuProductGrid items={matches} onSelect={onSelect} /> : sections.map((section) => <section key={section.id} id={`menu-category-${section.id}`} data-menu-section={section.id} className="customer-catalog-section" aria-labelledby={`menu-title-${section.id}`}><header><div><h3 id={`menu-title-${section.id}`}>{section.name}</h3></div><span>{section.items.length}</span></header>{section.groups.map((group) => <div className="customer-product-group" key={group.id}>{section.groups.length > 1 && <h4 className="customer-group-heading">{group.name}</h4>}<MenuProductGrid items={group.items} onSelect={onSelect} /></div>)}</section>) : <div className="empty-state"><Search size={32} /><h3>{searching ? 'Nessun piatto trovato' : 'Il menù è in preparazione'}</h3><p>{searching ? 'Prova un altro nome o ingrediente.' : 'Le proposte del locale compariranno qui.'}</p>{searching && <button className="secondary" onClick={() => setQuery('')}>Cancella ricerca</button>}</div>}
           <div className="customer-menu-notes"><button onClick={onInfo}><Wheat size={16} /> Informazioni e allergeni</button><button onClick={onCredits}>Foto illustrative e crediti</button><span>Demo · pagamento al ritiro simulato</span></div>

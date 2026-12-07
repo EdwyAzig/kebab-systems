@@ -17,6 +17,7 @@ import {
 } from '../lib/order-display';
 import OrderLineThumb from './order-line-thumb';
 import OrderStatusBadge from './order-status-badge';
+import PickupLocation from './pickup-location';
 
 type Tab = 'active' | 'history';
 
@@ -135,6 +136,8 @@ export default function CustomerOrders({
                     <OrderStatusBadge status={order.status} />
                   </div>
 
+                  {tab === 'active' && <PickupLocation settings={settings} />}
+                  {order.status === 'rejected' && <p className="customer-rejection-reason"><strong>Il locale ha rifiutato l’ordine:</strong> {order.rejectionReason || 'Contatta il locale per i dettagli.'}</p>}
                   {tab === 'active' ? (
                     <>
                       <button type="button" className="customer-order-main" onClick={() => onOpen(order.id)}>
@@ -146,7 +149,7 @@ export default function CustomerOrders({
                             <Clock3 size={12} />
                             {formatOrderDayTime(order.createdAt)}
                             <em aria-hidden="true">·</em>
-                            {late ? 'Stima superata' : eta}
+                            {eta}
                           </small>
                         </div>
                         <b className="customer-order-price">{euro(order.totalCents)}</b>
@@ -169,7 +172,7 @@ export default function CustomerOrders({
                         <div className="customer-order-foot">
                           <span className={`customer-order-eta${late ? ' late' : ''}`}>
                             <Clock3 size={14} />
-                            {late ? 'In ritardo rispetto alla stima' : eta}
+                            {eta}
                           </span>
                           <button type="button" className="customer-order-link" onClick={() => onOpen(order.id)}>
                             Segui lo stato <ArrowRight size={16} />
@@ -195,9 +198,7 @@ export default function CustomerOrders({
                         <button type="button" className="text-button customer-order-details" onClick={() => onOpen(order.id)}>
                           Dettagli <ArrowRight size={15} />
                         </button>
-                        <button type="button" className="secondary accent" onClick={() => onReorder(order)} disabled={order.status === 'rejected'}>
-                          <RotateCcw size={15} /> Ordina di nuovo
-                        </button>
+                        {order.status === 'rejected' ? <button type="button" className="secondary accent" onClick={onBrowseMenu}>Torna al menù</button> : <button type="button" className="secondary accent" onClick={() => onReorder(order)}><RotateCcw size={15} /> Ordina di nuovo</button>}
                       </div>
                     </>
                   )}

@@ -6,7 +6,7 @@ export const orderStatusLabels: Record<OrderStatus, string> = {
   preparing: 'In preparazione',
   ready: 'Pronto al ritiro',
   collected: 'Ritirato',
-  rejected: 'Annullato',
+  rejected: 'Rifiutato',
 };
 
 export const kitchenStatusLabels: Record<OrderStatus, string> = {
@@ -81,11 +81,8 @@ export function minutesUntilPickup(order: Order, now = Date.now()) {
 export function estimatedPickupRange(order: Order, preparationMinutes: number) {
   const remaining = minutesUntilPickup(order);
   if (order.status === 'ready') return 'Pronto ora';
-  if (remaining <= 0) return 'In ritardo rispetto alla stima';
-  const span = Math.max(3, Math.round(preparationMinutes / 3));
-  const low = Math.max(1, remaining - Math.floor(span / 2));
-  const high = Math.max(low + 2, remaining + Math.ceil(span / 2));
-  return `Ritiro previsto tra ${low}-${high} min`;
+  if (remaining <= 0) return `Ritiro alle ${formatOrderTime(order.pickup)} · Stima superata`;
+  return `Ritiro alle ${formatOrderTime(order.pickup)}`;
 }
 
 export function lineSummary(choices: string[], omitted: string[] = []) {

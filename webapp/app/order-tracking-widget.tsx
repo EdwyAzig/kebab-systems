@@ -1,6 +1,7 @@
 'use client';
 
-import { ChevronRight, ChefHat, ClipboardList, ShoppingBag } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ChevronRight, ChefHat, ClipboardList, ShoppingBag, X } from 'lucide-react';
 import type { Order } from '../lib/domain';
 import {
   estimatedPickupRange,
@@ -26,10 +27,22 @@ export default function OrderTrackingWidget({
   preparationMinutes: number;
   onOpen: () => void;
 }) {
+  const eventKey = `${order.id}:${order.status}:${order.pickup}`;
+  const [visibleEvent, setVisibleEvent] = useState(eventKey);
+  useEffect(() => {
+    const timer = setTimeout(() => setVisibleEvent(''), 5500);
+    return () => clearTimeout(timer);
+  }, [eventKey]);
+  // An event change is immediately visible; ordinary polling does not restart the timer.
+  const [dismissedEvent, setDismissedEvent] = useState('');
+  const [previousEvent, setPreviousEvent] = useState(eventKey);
+  if (previousEvent !== eventKey) { setPreviousEvent(eventKey); setVisibleEvent(eventKey); }
+  const mobileVisible = visibleEvent === eventKey && dismissedEvent !== eventKey;
   const Icon = icons[order.status];
   const progress = order.status === 'received' ? 28 : order.status === 'preparing' ? 58 : order.status === 'ready' ? 100 : 0;
 
   return (
+    <div className={`order-notice${mobileVisible ? ' mobile-visible' : ''}`} role="status" aria-live="polite">
     <button
       type="button"
       className={`order-tracking-widget tone-${orderStatusTone[order.status]}`}
@@ -44,6 +57,8 @@ export default function OrderTrackingWidget({
       <ChevronRight size={18} />
       <i className="order-tracking-widget-progress" style={{ width: `${progress}%` }} />
     </button>
+    <button className="order-notice-dismiss" aria-label="Nascondi avviso ordine" onClick={() => setDismissedEvent(eventKey)}><X size={18} /></button>
+    </div>
   );
 }
 

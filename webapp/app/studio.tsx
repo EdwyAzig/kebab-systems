@@ -8,7 +8,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { ShoppingBag, Plus, Minus, Search, Clock3, MapPin, ChefHat, Check, X, SlidersHorizontal, Utensils, Pizza, Sandwich, Beef, Leaf, CupSoda, CakeSlice, Salad, Flame, Store, LayoutGrid, ClipboardList, Settings2, BookOpen, ExternalLink, Info, ChevronDown, RefreshCw, CheckCircle2, AlertCircle, ImageIcon, Wheat, Heart, Save, Eye } from 'lucide-react';
 import { allergens, allergenName, categories, products, catalogProducts, defaultSettings, configuredProduct, euro } from '../lib/catalog';
 import type { AllergenId, Settings, ProductOverride } from '../lib/catalog';
-import { priceLine } from '../lib/domain';
+import { priceLine, validateSettings } from '../lib/domain';
 import type { CartLine, Order, OrderStatus } from '../lib/domain';
 import { photo, photoAssets, photoPosition } from '../lib/photos';
 import research from '../data/torino.json';
@@ -26,12 +26,17 @@ import CheckoutPage from './checkout-page';
 import CustomerOrders from './customer-orders';
 import OrderTrackingPage from './order-tracking';
 import OrderTrackingWidget from './order-tracking-widget';
+import { mergeConfirmedOrder, selectTrackingOrder } from '../lib/customer-order-state';
 import ReorderDialog from './reorder-dialog';
 import KitchenBoard from './kitchen-board';
+import CollectionDialog from './collection-dialog';
+import { pickupLabel } from '../lib/order-display';
+import type { TransitionOptions } from '../lib/order-transition';
 import PickupSettings from './pickup-settings';
 import ManagementWorkspace, { managementSections, primaryManagementSections, ManagementNavigation } from './management-workspace';
 import type { ManagementSection } from './management-workspace';
 import './workspace-access.css';
+import './pilot-ux.css';
 import CustomerAccount from './customer-account';
 import DemoTools, { type DemoDestination } from './demo-tools';
 import DemoInvitation from './demo-invitation';
@@ -70,7 +75,6 @@ async function api(action?: string, data: Record<string, unknown> = {}) {
   const response = await fetch(apiUrl('studio'), action ? { method: 'POST', headers: { 'Content-Type': 'application/json', ...demoRequestHeaders() }, body: JSON.stringify({ action, ...data }) } : { cache: 'no-store' });
   const result = await response.json() as { error?: string; settings: Settings; orders: Order[]; slotOccupancy?: Pick<Order, 'status' | 'pickup'>[]; order: Order; demoWorkspaceId?: string };
   if (!response.ok) throw new Error(result.error ?? 'Operazione non riuscita.');
-  if (result.demoWorkspaceId) rememberDemoWorkspace(result.demoWorkspaceId);
   return result;
 }
 function chime() {
@@ -95,10 +99,23 @@ export default function Studio({ mode = 'demo', initialView = 'customer', canMan
   const [draft, setDraft] = useState<Settings>(() => initialSettings ?? defaultSettings());
   const [dirty, setDirty] = useState(false); const dirtyRef = useRef(false); const draftRef = useRef(draft); draftRef.current = draft;
   const [saveError, setSaveError] = useState('');
+  const [storedDraft, setStoredDraft] = useState<Settings | null>(null);
+  const draftKey = `rebites-menu-draft:${mode}:${venueSlug ?? demoWorkspaceId}`;
+  useEffect(() => { if (mode === 'demo' && !demoWorkspaceId) return; try { const saved = localStorage.getItem(draftKey); setStoredDraft(saved ? validateSettings(JSON.parse(saved)) : null); } catch { setStoredDraft(null); } }, [draftKey, mode, demoWorkspaceId]);
+  function saveLocalDraft() { try { localStorage.setItem(draftKey, JSON.stringify(draftRef.current)); setStoredDraft(draftRef.current); setToast('Bozza salvata su questo dispositivo. Il menù pubblico è invariato.'); } catch { setSaveError('Bozza non salvata: memoria del dispositivo non disponibile.'); } }
+  async function changeStock(id: string, soldOut: boolean) { if (!lockOrders([id])) return; try { const result = await api('stock', { productId: id, soldOut }); setSettings(result.settings); setDraft(previous => ({ ...previous, products: { ...previous.products, [id]: { ...previous.products[id], soldOutOn: result.settings.products[id].soldOutOn } } })); setToast(soldOut ? 'Esaurito per oggi. Tornerà disponibile domani.' : 'Prodotto di nuovo disponibile.'); } catch (e) { setToast(e instanceof Error ? e.message : 'Disponibilità non aggiornata.'); } finally { unlockOrders([id]); } }
   const [orders, setOrders] = useState<Order[]>([]);
+  const confirmedOrderRef = useRef<Order | null>(null);
+  const [confirmedOrderId, setConfirmedOrderId] = useState<string | null>(null);
+  const refreshSequence = useRef(0), appliedRefresh = useRef(0);
   const [slotOccupancy, setSlotOccupancy] = useState<Pick<Order, 'status' | 'pickup'>[]>([]);
   const [loading, setLoading] = useState(true); const [error, setError] = useState(''); const [toast, setToast] = useState('');
-  const [busy, setBusy] = useState(false); const [lastSync, setLastSync] = useState('');
+  const [busy, setBusy] = useState(false);
+  const savingRef = useRef(new Set<string>());
+  const [savingIds, setSavingIds] = useState<Set<string>>(new Set());
+  const [collecting, setCollecting] = useState<Order | null>(null);
+  function lockOrders(ids: string[]) { if (ids.some(id => savingRef.current.has(id))) return false; ids.forEach(id => savingRef.current.add(id)); setSavingIds(new Set(savingRef.current)); return true; }
+  function unlockOrders(ids: string[]) { ids.forEach(id => savingRef.current.delete(id)); setSavingIds(new Set(savingRef.current)); } const [lastSync, setLastSync] = useState('');
   const [category, setCategory] = useState('all'); const [query, setQuery] = useState('');
   const [cart, setCart] = useState<CartLine[]>([]); const cartLoaded = useRef(false); const [cartOpen, setCartOpen] = useState(false);
   const [selected, setSelected] = useState<string | null>(null); const [editLine, setEditLine] = useState<number | null>(null);
@@ -118,26 +135,35 @@ export default function Studio({ mode = 'demo', initialView = 'customer', canMan
   const [sound, setSound] = useState(false); const soundRef = useRef(false); const seenIncoming = useRef<Set<string> | null>(null);
   const [kitchenFilter, setKitchenFilter] = useState('active'); const [rejecting, setRejecting] = useState<Order | null>(null); const [reason, setReason] = useState('');
   const refresh = useCallback(async () => {
+    const requestId = ++refreshSequence.current;
     try {
       const result = await api();
+      if (requestId < appliedRefresh.current) return;
+      appliedRefresh.current = requestId;
+      if (result.demoWorkspaceId) rememberDemoWorkspace(result.demoWorkspaceId);
       if (mode === 'demo' && result.demoWorkspaceId) {
         if (demoWorkspaceRef.current && demoWorkspaceRef.current !== result.demoWorkspaceId) {
+          confirmedOrderRef.current = null; setConfirmedOrderId(null);
           dirtyRef.current = false; setDirty(false); setDraft(result.settings); setCart([]); clearCartStorage(); setTracking(null); setShowOrders(false); setCartOpen(false); setSelected(null); setEditingProduct(null); setReordering(null); setSaveError(''); setToast('Demo pronta per una nuova presentazione.');
           seenIncoming.current = null; knownStatuses.current.clear(); heardReady.current.clear();
         }
         demoWorkspaceRef.current = result.demoWorkspaceId; setDemoWorkspaceId(result.demoWorkspaceId);
       }
       setSettings(result.settings); if (!dirtyRef.current) setDraft(result.settings);
-      setOrders(result.orders); setSlotOccupancy(result.slotOccupancy ?? result.orders); setError(''); setLastSync(new Date().toISOString());
+      const synchronizedOrders = mergeConfirmedOrder(result.orders, confirmedOrderRef.current);
+      if (confirmedOrderRef.current) confirmedOrderRef.current = synchronizedOrders.find(order => order.id === confirmedOrderRef.current!.id) ?? null;
+      setOrders(synchronizedOrders); setSlotOccupancy(result.slotOccupancy ?? result.orders); setError(''); setLastSync(new Date().toISOString());
       if (seenIncoming.current && result.orders.some(order => order.status === 'received' && !seenIncoming.current!.has(order.id)) && soundRef.current) { try { chime(); } catch { /* The visual badge remains available. */ } }
       seenIncoming.current = new Set(result.orders.map(order => order.id));
-    } catch (e) { setError(e instanceof Error ? e.message : 'Connessione interrotta.'); }
-    finally { setLoading(false); }
+    } catch (e) { if (requestId >= appliedRefresh.current) setError(e instanceof Error ? e.message : 'Connessione interrotta.'); }
+    finally { if (requestId >= appliedRefresh.current) setLoading(false); }
   }, []);
   useEffect(() => { void refresh(); const timer = setInterval(() => void refresh(), 7000); return () => clearInterval(timer); }, [refresh]);
   useEffect(() => { if (!toast) return; const timer = setTimeout(() => setToast(''), 4200); return () => clearTimeout(timer); }, [toast]);
   useEffect(() => { setCart(loadCart()); cartLoaded.current = true; }, []);
   useEffect(() => { if (cartLoaded.current) saveCart(cart); }, [cart]);
+  useEffect(() => { try { const enabled = localStorage.getItem('rebites-kitchen-sound') === '1'; setSound(enabled); soundRef.current = enabled; } catch {} }, []);
+  function toggleKitchenSound(test = false) { const enabled = test || !soundRef.current; setSound(enabled); soundRef.current = enabled; try { localStorage.setItem('rebites-kitchen-sound', enabled ? '1' : '0'); if (enabled) chime(); } catch { setToast('Suono non disponibile: usa gli avvisi visivi.'); } }
   useEffect(() => {
     try { setReadySound(localStorage.getItem('kebab-studio-ready-sound') === '1'); heardReady.current = new Set(JSON.parse(sessionStorage.getItem('kebab-studio-ready-heard') ?? '[]')); } catch { /* Device storage is optional. */ }
   }, []);
@@ -159,7 +185,8 @@ export default function Studio({ mode = 'demo', initialView = 'customer', canMan
   }, [dirty]);
   useEffect(() => { if (view !== 'customer') window.scrollTo({ top: 0 }); }, [view, manageTab]);
   function changeDraft(next: Settings) { const changed = JSON.stringify(next) !== JSON.stringify(settings); dirtyRef.current = changed; setDirty(changed); setDraft(next); setSaveError(''); }
-  function discardDraft() { dirtyRef.current = false; setDirty(false); setDraft(settings); setSaveError(''); }
+  function saveProductDraft(next: Settings) { changeDraft(next); try { localStorage.setItem(draftKey, JSON.stringify(next)); setStoredDraft(next); setToast('Bozza salvata su questo dispositivo. Pubblica quando è pronta.'); } catch { setSaveError('Bozza in memoria: usa Salva bozza prima di uscire.'); } }
+  function discardDraft() { try { localStorage.removeItem(draftKey); } catch {} setStoredDraft(null); dirtyRef.current = false; setDirty(false); setDraft(settings); setSaveError(''); }
   function navigateManagement(next: ManagementSection) { setView('manage'); setManageTab(next); }
   function openAccount(next:AccountSection){setAccountSection(next);setAccountVisit(n=>n+1);setShowAccount(true);}
   function navigateDemo(target: DemoDestination) {
@@ -176,11 +203,20 @@ export default function Studio({ mode = 'demo', initialView = 'customer', canMan
       const result = await api();
       setSettings(result.settings);
       if (draftRef.current === submitted) { dirtyRef.current = false; setDirty(false); setDraft(result.settings); }
-      setToast('Tutte le modifiche sono state salvate.');
+      try { localStorage.removeItem(draftKey); } catch {} setStoredDraft(null);
+      setToast('Modifiche pubblicate sul menù.');
     } catch (e) { setSaveError(e instanceof Error ? e.message : 'Salvataggio non riuscito. Riprova.'); }
     finally { setBusy(false); }
   }
-  async function changeStatus(order: Order, status: OrderStatus, rejectionReason?: string) { setBusy(true); try { await api('status', { id: order.id, version: order.version, status, rejectionReason }); await refresh(); setRejecting(null); setToast(status === 'ready' ? `L’ordine ${order.code} è pronto al ritiro.` : 'Ordine aggiornato.'); } catch (e) { setToast(e instanceof Error ? e.message : 'Aggiornamento non riuscito.'); await refresh(); } finally { setBusy(false); } }
+  async function changeStatus(order: Order, status: OrderStatus, rejectionReason?: string, options: TransitionOptions = {}) {
+    if (!lockOrders([order.id])) return;
+    try { const result = await api('status', { id: order.id, version: order.version, status, rejectionReason, ...options });
+      appliedRefresh.current = ++refreshSequence.current;
+      if (result.order) setOrders(previous => mergeConfirmedOrder(previous, result.order));
+      setRejecting(null); setCollecting(null); setToast(status === 'ready' ? `L’ordine ${pickupLabel(order)} è pronto al ritiro.` : 'Ordine aggiornato.');
+    } catch (e) { setToast(e instanceof Error ? e.message : 'Aggiornamento non riuscito.'); }
+    finally { unlockOrders([order.id]); void refresh(); }
+  }
   const pricedCart = cart.map((line) => { try { return priceLine(settings, line); } catch { return null; } });
   const cartTotal = pricedCart.reduce((sum, line) => sum + (line?.totalCents ?? 0), 0);
   const cartCount = cart.reduce((sum, line) => sum + line.quantity, 0);
@@ -191,16 +227,25 @@ export default function Studio({ mode = 'demo', initialView = 'customer', canMan
   function openProduct(id: string, index: number | null = null) { setReturnToCheckout(cartOpen); setEditLine(index); setSelected(id); setCartOpen(false); }
   function addLine(line: CartLine) { setCart((old) => editLine === null ? [...old, line] : old.map((p, i) => i === editLine ? line : p)); setSelected(null); if (returnToCheckout) setCartOpen(true); setToast(editLine === null ? 'Aggiunto al tuo ordine.' : 'Prodotto aggiornato.'); }
 
+  async function confirmCustomerOrder(order: Order) {
+    appliedRefresh.current = ++refreshSequence.current;
+    confirmedOrderRef.current = order; setConfirmedOrderId(order.id);
+    setOrders(previous => mergeConfirmedOrder(previous, order));
+    setCart([]); clearCartStorage(); setCartOpen(false); setTracking(order.id);
+    setShowOrders(false); setFreshlyConfirmed(true); setCounterMode(false);
+    await refresh();
+  }
   function browseMenu() { setShowAccount(false); setCartOpen(false); setTracking(null); setShowOrders(false); setFreshlyConfirmed(false); }
   async function updateKitchen(action: string, order: Order, values: Record<string, unknown>) {
-    setBusy(true);
+    if (!lockOrders([order.id])) return;
     try { await api(action, { id: order.id, version: order.version, ...values }); await refresh(); }
     catch (error) { setToast(error instanceof Error ? error.message : 'Aggiornamento non riuscito.'); await refresh(); }
-    finally { setBusy(false); }
+    finally { unlockOrders([order.id]); }
   }
   async function prepareBatch(members: { orderId: string; lineIndex: number }[]) {
-    if (busy) return;
-    setBusy(true); let updated = 0;
+    const ids = [...new Set(members.map(member => member.orderId))];
+    if (!lockOrders(ids)) return;
+    let updated = 0;
     try {
       const byOrder = new Map<string, number[]>();
       for (const member of members) byOrder.set(member.orderId, [...(byOrder.get(member.orderId) ?? []), member.lineIndex]);
@@ -214,9 +259,9 @@ export default function Studio({ mode = 'demo', initialView = 'customer', canMan
       }
       setToast('Righe preparate. Completa il confezionamento nelle singole comande.');
     } catch (error) { setToast((updated ? updated + ' comande aggiornate. ' : '') + (error instanceof Error ? error.message : 'Aggiornamento non riuscito. Riprova dalla coda.')); }
-    finally { await refresh(); setBusy(false); }
+    finally { await refresh(); unlockOrders(ids); }
   }
-  const widgetOrder = orders.find(order => ['received', 'preparing', 'ready'].includes(order.status));
+  const widgetOrder = selectTrackingOrder(orders, confirmedOrderId);
   const business = businessSettings(settings);
   const draftBusiness = businessSettings(draft);
   const section = managementSections.find(item => item.id === manageTab);
@@ -233,28 +278,30 @@ export default function Studio({ mode = 'demo', initialView = 'customer', canMan
         <span><Clock3 size={14} /> Preparazione {settings.preparationMinutes} min</span>
       </div>
       <main className="shop-main">{counterMode && <div className="counter-banner"><Store size={19} /><strong>Ordine al banco</strong><button onClick={() => { setCounterMode(false); setView("kitchen"); }}>Torna in cucina</button></div>}
-        {showAccount ? <CustomerAccount key={`${demoWorkspaceId || 'live-account'}:${accountVisit}`} demoWorkspaceId={demoWorkspaceId} onDemoNavigate={navigateDemo} initialSection={accountSection} settings={settings} onBack={browseMenu} onReorder={order => { setShowAccount(false); setReordering(order); }} onFavorite={line => { setCart(previous => [...previous, line]); setShowAccount(false); setCartOpen(true); }} /> : cartOpen ? <CheckoutPage settings={settings} orders={slotOccupancy} cart={cart} setCart={setCart} counterMode={counterMode} onBack={browseMenu} onEdit={openProduct} onSuccess={async order => { setOrders(previous => [order, ...previous.filter(item => item.id !== order.id)]); setCart([]); clearCartStorage(); setCartOpen(false); setTracking(order.id); setShowOrders(false); setFreshlyConfirmed(true); setCounterMode(false); await refresh(); }} /> : currentOrder ? <OrderTrackingPage order={currentOrder} settings={settings} freshlyConfirmed={freshlyConfirmed} readySound={readySound} onToggleReadySound={toggleReadySound} onBack={() => { setTracking(null); setShowOrders(true); }} onHelp={() => setInfo('about')} onReorder={() => setReordering(currentOrder)} onContinueMenu={browseMenu} /> : showOrders ? <CustomerOrders orders={orders} settings={settings} loading={loading} tab={ordersTab} onTab={setOrdersTab} onOpen={setTracking} onReorder={setReordering} onBrowseMenu={browseMenu} readySound={readySound} onToggleReadySound={toggleReadySound} /> : <>
+        {showAccount ? <CustomerAccount key={`${demoWorkspaceId || 'live-account'}:${accountVisit}`} demoWorkspaceId={demoWorkspaceId} onDemoNavigate={navigateDemo} initialSection={accountSection} settings={settings} onBack={browseMenu} onReorder={order => { setShowAccount(false); setReordering(order); }} onFavorite={line => { setCart(previous => [...previous, line]); setShowAccount(false); setCartOpen(true); }} /> : cartOpen ? <CheckoutPage settings={settings} orders={slotOccupancy} cart={cart} setCart={setCart} counterMode={counterMode} onBack={browseMenu} onEdit={openProduct} onSuccess={confirmCustomerOrder} /> : currentOrder ? <OrderTrackingPage order={currentOrder} settings={settings} freshlyConfirmed={freshlyConfirmed} readySound={readySound} onToggleReadySound={toggleReadySound} onBack={() => { setTracking(null); setShowOrders(true); }} onHelp={() => setInfo('about')} onReorder={() => setReordering(currentOrder)} onContinueMenu={browseMenu} /> : showOrders ? <CustomerOrders orders={orders} settings={settings} loading={loading} tab={ordersTab} onTab={setOrdersTab} onOpen={setTracking} onReorder={setReordering} onBrowseMenu={browseMenu} readySound={readySound} onToggleReadySound={toggleReadySound} /> : <>
 <CustomerMenu items={activeProducts} categories={activeCategories} loading={loading} onSelect={(id) => openProduct(id)} onInfo={() => setInfo('about')} onCredits={() => setInfo('credits')} cart={<aside className="cart-panel"><CartContents compact cart={cart} settings={settings} onEdit={openProduct} onChange={setCart} /><button className="primary full" disabled={!cart.length || pricedCart.some((p) => !p) || !settings.acceptingOrders} onClick={() => setCartOpen(true)}>{cart.length ? <>Vai al riepilogo <span>{euro(cartTotal)}</span></> : 'Scegli qualcosa di buono'}</button><p className="cart-footnote"><ShoppingBag size={14} /> Pagamento al ritiro · ordine di prova</p></aside>} />
         {widgetOrder && <OrderTrackingWidget order={widgetOrder} preparationMinutes={settings.preparationMinutes} onOpen={() => setTracking(widgetOrder.id)} />}
         </>}
       </main>
-      {cart.length > 0 && !showAccount && !cartOpen && !tracking && !showOrders && <button className="mobile-cart primary" onClick={() => setCartOpen(true)}><span><ShoppingBag size={20} /> Il tuo ordine ({cartCount})</span><strong>{euro(cartTotal)}</strong></button>}
+      {cart.length > 0 && !showAccount && !cartOpen && !tracking && !showOrders && <button className="mobile-cart primary" onClick={() => setCartOpen(true)}><span><ShoppingBag size={20} /> Vedi carrello · {cartCount}</span><strong>{euro(cartTotal)}</strong></button>}
     </div> : <div className={`workspace${view === 'kitchen' && fullscreen ? ' kds-hide-chrome' : ''}`}><aside className="workspace-sidebar"><Logo compact name={draft.name} logoId={draftBusiness.identity.logoId} /><p className="sidebar-label">IL TUO LOCALE</p>{primaryManagementSections.map(item => <button key={item.id} aria-label={item.label} aria-current={(view === 'kitchen' ? item.id === 'orders' : section?.group === item.id) ? 'page' : undefined} className={(view === 'kitchen' ? item.id === 'orders' : section?.group === item.id) ? 'active' : ''} onClick={() => item.id === 'orders' ? setView('kitchen') : navigateManagement(item.target)}><item.icon size={19} /><span>{item.id === 'customers' ? 'Clienti' : item.label}</span>{item.id === 'orders' && activeOrderCount > 0 && <b>{activeOrderCount}</b>}</button>)}<div className="sidebar-bottom"><div><span className="avatar">{draft.name.split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase()}</span><span><strong>{draft.name}</strong><small>Spazio privato</small></span></div><button onClick={() => setView('customer')}><Eye size={17} />Vedi il sito cliente</button></div></aside>
-      <main className="workspace-main" key={view === "kitchen" ? "kitchen" : manageTab}>{view === 'kitchen' ? <KitchenBoard orders={orders} settings={settings} busy={busy} sound={sound} lastSync={lastSync} connected={!error} fullscreen={fullscreen} onToggleFullscreen={() => setFullscreen(value => !value)} onToggleSound={() => { setSound(!sound); soundRef.current = !sound; if (!sound) { try { chime(); } catch { setToast('Avviso visivo attivo.'); } } }} onRefresh={() => void refresh()} onCounterOrder={() => { setCounterMode(true); setView('customer'); browseMenu(); }} onStatus={(order, status) => void changeStatus(order, status)} onReject={order => { setRejecting(order); setReason(''); }} onPay={order => void updateKitchen('payment', order, { paymentStatus: 'paid' })} onBumpPickup={(order, minutes) => void updateKitchen('pickup', order, { pickup: new Date(Math.max(Date.now(), Date.parse(order.pickup)) + minutes * 60000).toISOString() })} onPrepareBatch={members => void prepareBatch(members)} onPacking={(order, checked, accessories) => void updateKitchen('packing', order, { checked, accessories })} onToggleLine={(order, index) => void updateKitchen('prep', order, { prepDone: order.prepDone?.includes(index) ? order.prepDone.filter(value => value !== index) : [...(order.prepDone ?? []), index] })} /> : manageTab === 'research' ? <><button className="text-button back-link" onClick={() => navigateManagement('menu')}>← Il mio menù</button><Research /></> : <>
+      <main className="workspace-main" key={view === "kitchen" ? "kitchen" : manageTab}>{view === 'kitchen' ? <KitchenBoard orders={orders} settings={settings} savingIds={savingIds} sound={sound} lastSync={lastSync} connected={!error} fullscreen={fullscreen} onToggleFullscreen={() => setFullscreen(value => !value)} onToggleSound={() => toggleKitchenSound()} onTestSound={() => toggleKitchenSound(true)} onAcknowledge={order => void changeStatus(order, 'received', undefined, { acknowledgeScheduled: true })} onRefresh={() => void refresh()} onCounterOrder={() => { setCounterMode(true); setView('customer'); browseMenu(); }} onStatus={(order, status) => { if (status === 'collected' && order.paymentStatus !== 'paid') setCollecting(order); else void changeStatus(order, status); }} onReject={order => { setRejecting(order); setReason(''); }} onPay={order => void updateKitchen('payment', order, { paymentStatus: 'paid' })} onBumpPickup={(order, minutes) => void updateKitchen('pickup', order, { pickup: new Date(Math.max(Date.now(), Date.parse(order.pickup)) + minutes * 60000).toISOString() })} onPrepareBatch={members => void prepareBatch(members)} onPacking={(order, checked, accessories) => void updateKitchen('packing', order, { checked, accessories })} onToggleLine={(order, index) => void updateKitchen('prep', order, { prepDone: order.prepDone?.includes(index) ? order.prepDone.filter(value => value !== index) : [...(order.prepDone ?? []), index] })} /> : manageTab === 'research' ? <><button className="text-button back-link" onClick={() => navigateManagement('menu')}>← Il mio menù</button><Research /></> : <>
         <div className="workspace-heading"><div><span className="eyebrow orange">{section?.group === 'customers' ? 'CLIENTI E PROMOZIONI' : section?.group === 'settings' ? 'IMPOSTAZIONI' : settings.name}</span><h1>{section?.label ?? 'Il tuo menù'}<span>.</span></h1><p>{section?.description}</p></div><div className="heading-actions">{manageTab === 'menu' ? <button className="secondary" onClick={() => navigateManagement('research')}><Search size={16} />Ricerca menù</button> : <span className={'service-pill ' + (shopOpen ? 'enabled' : '')}><i />{shopOpen ? 'Ordini aperti' : settings.acceptingOrders ? 'Locale chiuso' : 'Ordini in pausa'}</span>}</div></div>
+        {storedDraft && !dirty && <div className="saved-draft-notice"><span>Hai una bozza su questo dispositivo.</span><button className="secondary" onClick={() => changeDraft(storedDraft)}>Riprendi bozza</button><button className="text-button" onClick={discardDraft}>Scarta</button></div>}
         <ManagementNavigation section={manageTab} onNavigate={navigateManagement} />
         {manageTab !== 'menu' ? <ManagementWorkspace section={manageTab} value={draft} orders={orders} onChange={changeDraft} onNavigate={navigateManagement} onOrders={() => setView('kitchen')} /> : <>
-          <MenuManager value={draft} onChange={changeDraft} onEdit={(id, tab = 'product') => { setEditorTab(tab); setEditingProduct(id); }} onCreate={(categoryId, name) => setNewProduct({ id: 'custom-' + crypto.randomUUID(), categoryId, name })} />
+          <MenuManager value={draft} published={settings} stockBusy={savingIds} onStock={(id, soldOut) => void changeStock(id, soldOut)} onChange={changeDraft} onEdit={(id, tab = 'product') => { setEditorTab(tab); setEditingProduct(id); }} onCreate={(categoryId, name) => setNewProduct({ id: 'custom-' + crypto.randomUUID(), categoryId, name })} />
         </>}
       </>}
         {view === 'manage' && <footer className="footer workspace-footer"><span><strong>{settings.name}</strong><span>Buono, semplice, come piace a te.</span></span><div><button onClick={() => setInfo('about')}>Informazioni e allergeni</button><button onClick={() => setInfo('credits')}>Foto e crediti</button>{mode === 'demo' && <span>Demo Kebab Studio</span>}</div></footer>}
       </main></div>}
-    {dirty && view !== 'customer' && !(view === 'kitchen' && fullscreen) && <div className="management-savebar" role="region" aria-label="Modifiche da salvare"><div><strong>Modifiche da salvare</strong><small>Tutte le sezioni · puoi cambiare pagina senza perderle.</small>{saveError && <p role="alert">{saveError}</p>}</div><div><button className="secondary" disabled={busy} onClick={discardDraft}>Annulla modifiche</button><button className="primary" disabled={busy || loading} onClick={() => void save()}><Save size={17} />{busy ? 'Salvataggio…' : 'Salva tutto'}</button></div></div>}
+    {dirty && view !== 'customer' && !(view === 'kitchen' && fullscreen) && <div className="management-savebar" role="region" aria-label="Modifiche da salvare"><div><strong>Bozza non pubblicata</strong><small>Il cliente vede ancora i dati pubblicati. La bozza resta su questo dispositivo.</small>{saveError && <p role="alert">{saveError}</p>}</div><div><button className="secondary" disabled={busy} onClick={discardDraft}>Annulla modifiche</button><button className="secondary" disabled={busy} onClick={saveLocalDraft}>Salva bozza</button><button className="primary" disabled={busy || loading} onClick={() => void save()}><Save size={17} />{busy ? 'Salvataggio…' : 'Pubblica sul menù'}</button></div></div>}
     {selected && configuredProduct(settings, selected) && <ProductFlow key={`${selected}-${editLine}`} product={configuredProduct(settings, selected)!} settings={settings} initial={editLine !== null ? cart[editLine] : undefined} onClose={() => { setSelected(null); if (returnToCheckout) setCartOpen(true); }} onAdd={addLine} />}
     {reordering && <ReorderDialog order={reordering} plan={planReorder(settings, reordering)} onClose={() => setReordering(null)} onConfirm={() => { const plan = planReorder(settings, reordering); setCart(old => [...old, ...plan.lines].slice(0, 30)); setReordering(null); setShowOrders(false); setTracking(null); setCartOpen(true); }} />}
-    {editingProduct && <ProductEditor key={editingProduct} id={editingProduct} settings={draft} categoryId={catalogProducts(draft).find(product => product.id === editingProduct)?.categoryId} initialTab={editorTab} value={draft.products[editingProduct]} onClose={() => setEditingProduct(null)} onSave={(value, edit) => { changeDraft(applyMenuEdit(draft, editingProduct, value, edit)); setEditingProduct(null); }} />}
-    {newProduct && <ProductEditor key={newProduct.id} id={newProduct.id} settings={draft} categoryId={newProduct.categoryId} value={{ enabled: true, name: newProduct.name, description: "", ingredients: "", priceCents: 600, photoId: "own-photo", allergens: [], mayContain: [], allergensConfirmed: false, optionGroups: [] }} onClose={() => setNewProduct(null)} onSave={(value, edit) => { changeDraft(applyMenuEdit({ ...draft, enabledCategories: draft.enabledCategories.includes(newProduct.categoryId) ? draft.enabledCategories : [...draft.enabledCategories, newProduct.categoryId], customProducts: [...(draft.customProducts ?? []), newProduct] }, newProduct.id, value, edit)); setNewProduct(null); }} />}
-    {rejecting && <Modal title={`Rifiuta ordine #${rejecting.code}`} onClose={() => setRejecting(null)}><p>Il cliente vedrà il motivo nella pagina del suo ordine.</p><label className="field">Motivo<textarea maxLength={160} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Per esempio: ingrediente esaurito" /></label><button className="primary full" disabled={busy || reason.trim().length < 3} onClick={() => void changeStatus(rejecting, 'rejected', reason)}>Conferma rifiuto</button></Modal>}
+    {editingProduct && <ProductEditor key={editingProduct} id={editingProduct} settings={draft} categoryId={catalogProducts(draft).find(product => product.id === editingProduct)?.categoryId} initialTab={editorTab} value={draft.products[editingProduct]} publishedPrice={settings.products[editingProduct]?.priceCents} onClose={() => setEditingProduct(null)} onSave={(value, edit) => { saveProductDraft(applyMenuEdit(draft, editingProduct, value, edit)); setEditingProduct(null); }} />}
+    {newProduct && <ProductEditor key={newProduct.id} id={newProduct.id} settings={draft} categoryId={newProduct.categoryId} value={{ enabled: true, name: newProduct.name, description: "", ingredients: "", priceCents: 600, photoId: "own-photo", allergens: [], mayContain: [], allergensConfirmed: false, optionGroups: [] }} onClose={() => setNewProduct(null)} onSave={(value, edit) => { saveProductDraft(applyMenuEdit({ ...draft, enabledCategories: draft.enabledCategories.includes(newProduct.categoryId) ? draft.enabledCategories : [...draft.enabledCategories, newProduct.categoryId], customProducts: [...(draft.customProducts ?? []), newProduct] }, newProduct.id, value, edit)); setNewProduct(null); }} />}
+    {rejecting && <Modal title={`Rifiuta ordine ${pickupLabel(rejecting)}`} onClose={() => setRejecting(null)}><p>Il cliente vedrà il motivo nella pagina del suo ordine.</p><label className="field">Motivo<textarea maxLength={160} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Per esempio: ingrediente esaurito" /></label><button className="primary full" disabled={savingIds.has(rejecting.id) || reason.trim().length < 3} onClick={() => void changeStatus(rejecting, 'rejected', reason)}>Conferma rifiuto</button></Modal>}
+    {collecting && <CollectionDialog key={collecting.id} order={collecting} busy={savingIds.has(collecting.id)} onClose={() => setCollecting(null)} onConfirm={collection => void changeStatus(collecting, 'collected', undefined, { collection })} />}
     {info && <Modal title={info === 'credits' ? 'Le immagini del menu' : 'Un menu trasparente'} onClose={() => setInfo(null)} wide={info === 'credits'}>{info === 'credits' ? <><p>Foto illustrative di categoria, non fotografie dei prodotti di un locale torinese. Ogni gestore dovrà scegliere immagini corrispondenti al proprio prodotto.</p><div className="credits-grid">{photoAssets.map((asset) => <div key={asset.id}><FoodPhoto id={asset.id} name={asset.title} /><strong>{asset.author}</strong><a href={asset.pageUrl} target="_blank" rel="noreferrer">Fonte originale <ExternalLink size={12} /></a><a href={asset.licenseUrl} target="_blank" rel="noreferrer">{asset.license}</a><small>{asset.modifications}</small></div>)}</div></> : <InfoContent settings={settings} />}</Modal>}
     {view === 'customer' && business.accounts.enabled && business.referrals.enabled && !loading && !error && !showAccount && !cartOpen && !selected && !info && !tracking && !showOrders && cart.length === 0 && <ReferralPrompt key={`${settings.name}:${business.referrals.rewardCents}:${business.referrals.paidMonths}`} venueName={settings.name} config={business.referrals} onExplore={() => { openAccount('invites'); setCartOpen(false); setTracking(null); setShowOrders(false); }} />}
     {toast && <div className="toast" role="status"><CheckCircle2 size={19} />{toast}<button onClick={() => setToast('')} aria-label="Chiudi avviso"><X size={16} /></button></div>}

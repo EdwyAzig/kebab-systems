@@ -37,7 +37,7 @@ export type MenuPhoto = { side: string | null; drink: string | null };
 const menuLibrary = buildMenuLibrary();
 export const products = menuLibrary.products;
 const starterIds = new Set(menuLibrary.starterIds);
-export type ProductOverride = { enabled: boolean; name: string; description: string; ingredients: string; priceCents: number; photoId: string; allergens: AllergenId[]; mayContain: AllergenId[]; allergensConfirmed: boolean; optionGroups: OptionGroup[]; menuPhoto?: MenuPhoto };
+export type ProductOverride = { soldOutOn?: string; enabled: boolean; name: string; description: string; ingredients: string; priceCents: number; photoId: string; allergens: AllergenId[]; mayContain: AllergenId[]; allergensConfirmed: boolean; optionGroups: OptionGroup[]; menuPhoto?: MenuPhoto };
 export type Settings = { business?: BusinessSettings; catalogVersion?: number; friesPackaging?: FriesPackaging; name: string; tagline: string; acceptingOrders: boolean; preparationMinutes: number; scheduledPickupEnabled: boolean; slotMinutes: 10 | 15; ordersPerSlot: number; serviceHours: { open: string; close: string }; enabledCategories: string[]; products: Record<string, ProductOverride>; customProducts: { id: string; categoryId: string }[] };
 const starterCategories = ['kebab', 'menus', 'pizza', 'calzone', 'plates', 'tacos', 'fries', 'desserts', 'drinks'];
 export function defaultSettings(): Settings {
@@ -55,7 +55,7 @@ export function configuredProduct(settings: Settings, id: string) {
   const resolvedGroups = (override?.optionGroups ?? base.optionGroups).filter(group => group.enabled !== false).map(group => resolveDrinkAvailability(resolveFriesGroup(group, settings.friesPackaging), settings, catalog));
   const canFulfilRequiredGroups = resolvedGroups.every(group => group.options.filter(option => option.enabled !== false).length >= group.min);
   const optionGroups = resolvedGroups.filter(group => group.min > 0 || group.options.some(option => option.enabled !== false));
-  return { ...base, ...override, photoId, description: packagingCopy(override?.description ?? base.description), ingredients: packagingCopy(override?.ingredients ?? base.ingredients), optionGroups, ...(override?.menuPhoto ? { menuPhoto: { ...override.menuPhoto, side: override.menuPhoto.side ? resolveFriesPhoto(override.menuPhoto.side, settings.friesPackaging) : null } } : {}), available: Boolean(override?.enabled && settings.enabledCategories.includes(base.categoryId) && canFulfilRequiredGroups) };
+  return { ...base, ...override, photoId, description: packagingCopy(override?.description ?? base.description), ingredients: packagingCopy(override?.ingredients ?? base.ingredients), optionGroups, ...(override?.menuPhoto ? { menuPhoto: { ...override.menuPhoto, side: override.menuPhoto.side ? resolveFriesPhoto(override.menuPhoto.side, settings.friesPackaging) : null } } : {}), available: Boolean(!soldOutToday(override?.soldOutOn) && override?.enabled && settings.enabledCategories.includes(base.categoryId) && canFulfilRequiredGroups) };
 }
 // Nome e prezzo del modello precedente. Se il gestore non li ha toccati, la versione 5
 // adotta il menu classico. Una scheda già rinominata o rincarata resta com'è.
@@ -180,3 +180,5 @@ export function catalogProducts(settings: Settings): Product[] {
 }
 export const euro = (cents: number) => new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' }).format(cents / 100);
 export const allergenName = (id: string) => allergens.find(([key]) => key === id)?.[1] ?? id;
+
+import { soldOutToday } from './stock.ts';

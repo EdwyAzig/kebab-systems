@@ -2,11 +2,16 @@ import { BusinessError } from './business-settings';
 import { liveUser, cookieValue } from './live-auth';
 import { ownedVenue, venueBySlug } from './venue-registry';
 import { withWorkspaceScope, type WorkspaceScope } from './workspace-scope';
+import { tenantSlugFromHost } from './tenant-host';
 
 export async function withLiveVenue(request: Request, action: () => Promise<Response>, ownerOnly = false) {
   try {
+    const url = new URL(request.url);
+    const hostSlug = tenantSlugFromHost(request.headers.get('host') ?? url.host, process.env.REBITES_TENANT_DOMAIN);
+    const requestedSlug = url.searchParams.get('venue');
+    if (hostSlug && requestedSlug && hostSlug !== requestedSlug) return Response.json({ error: 'Il locale non è disponibile a questo indirizzo.' }, { status: 404 });
     const user = await liveUser();
-    const slug = new URL(request.url).searchParams.get('venue');
+    const slug = hostSlug ?? requestedSlug;
     const venue = slug ? await venueBySlug(slug) : user ? await ownedVenue(user.userId) : null;
     if (!venue || (!venue.published && venue.ownerId !== user?.userId)) return Response.json({ error: 'Il locale non è ancora disponibile.' }, { status: 404 });
     const owner = user?.userId === venue.ownerId;

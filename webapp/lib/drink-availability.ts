@@ -1,4 +1,5 @@
 import type { Option, OptionGroup, Product, Settings } from './catalog.ts';
+import { soldOutToday } from './stock.ts';
 import { drinkFamilyId } from './drink-shelves.ts';
 
 function drinkProductId(optionId: string) {
@@ -12,7 +13,7 @@ export function restaurantDrinkAvailable(option: Option, settings: Settings, cat
   const id = custom?.id ?? drinkProductId(option.id);
   if (!catalog.some(product => product.categoryId === 'drinks' && product.id === id)) return true;
   const drink = settings.products[id];
-  if (!drink || !drink.enabled || !settings.enabledCategories.includes('drinks')) return false;
+  if (!drink || soldOutToday(drink.soldOutOn) || !drink.enabled || !settings.enabledCategories.includes('drinks')) return false;
   if (custom) {
     const index = Number(option.id.slice(`${id}-format-`.length));
     const format = drink.optionGroups.find(group => group.id === 'size' && group.enabled !== false)?.options[index];

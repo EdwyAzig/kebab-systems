@@ -1,5 +1,28 @@
 # Decisioni e punti aperti
 
+## D44 — Correzioni pre-pilota e spazio mobile (7 dicembre 2026)
+
+Sul telefono gli avvisi ordine sono temporanei: 5,5 secondi, uscita verso il basso e nuova comparsa soltanto all’aggiornamento. Ricerca e categorie salgono scorrendo verso i prodotti e tornano risalendo. Il desktop conserva i propri controlli e le colonne cucina. La navigazione cliente usa Combo per distinguere i pacchetti dal menù completo.
+
+Consegnare un ordine non pagato richiede incasso esplicito, scritto nella stessa modifica con versione, oppure una consegna senza incasso motivata e registrata che conserva il debito. Nessuna forzatura dei pagamenti online. La cucina blocca solo i ticket interessati e conferma i programmati senza iniziare la preparazione; Blobs usa scritture condizionali ETag per non perdere aggiornamenti concorrenti.
+
+La bozza del listino è esplicitamente locale al dispositivo, distinta dalla pubblicazione. Esaurito per oggi è una disponibilità immediata fino alla mezzanotte del locale, verificata anche sul server e indipendente da vecchie bozze. Pubblicare ricette reali richiede la verifica degli allergeni. Nessuna migrazione: i nuovi campi appartengono ai payload già esistenti. Nessun commit, push o deploy. Verifiche e limiti in [docs/35](35-verifica-pre-pilota-mobile.md).
+
+
+## D43 — Piani REBITES e richiesta di prova (4 dicembre 2026)
+
+Lil Bites: 30 €/mese e 50 € di attivazione una tantum per l’asporto. ReBites: 50 €/mese e 100 € di attivazione una tantum, con servizio al tavolo e QR dichiarati In arrivo. La differenza futura è confermata dall’utente; non si presentano queste funzioni come disponibili nella demo e non si implementano nuovi flussi al tavolo.
+
+La CTA Voglio provarlo nel mio locale e le schede dei piani portano a un modulo breve nella pagina REBITES. Il piano scelto e la fonte REBITES seguono la richiesta attraverso il trasporto contatti Reflaxel esistente. È una richiesta di contatto, non un acquisto: nessun addebito, durata gratuita o attivazione automatica viene promessa. Prove e modifiche soltanto locali, senza commit e push.
+
+## D42 — REBITES su Reflaxel e domini per locale (3 dicembre 2026)
+
+La presentazione del prodotto entra nel sito Reflaxel esistente in `/rebites`, con demo distinta in `/rebites/demo`. Si conserva il progetto del sito e il suo hosting, senza creare un altro sito commerciale. Viola Reflaxel e arancione REBITES, schermate autentiche ingrandibili, animazioni non necessarie alla leggibilità e header Web & Comunicazione / Software con RE: Showroom, RE: Fabbriche e REBITES.
+
+L’utente sceglie `nomeazienda.bites.reflaxel.com`: menù pubblico alla radice e accesso riservato in `/gestione`, sul motore comune e sullo stesso archivio Supabase. Il server risolve il sottodominio nel registro delle sedi, verifica corrispondenza e autorizzazioni e non si fida di un `owner_id` inviato dal browser. I collegamenti da copiare per Google Maps vengono generati dal backend. Nessuna nuova migrazione e nessuna copia del software per azienda.
+
+DNS, HTTPS e origine pubblica del backend sono passaggi di pubblicazione distinti. La configurazione è unica per piattaforma: non richiede modifiche ai file per ogni cliente. La demo pubblica non viene sostituita da localhost se il backend non è configurato. La precedente presentazione in `platform-site` resta disponibile come percorso storico finché i domini e i flussi commerciali vengono pubblicati su Reflaxel. Fonti tecniche, comportamento e limiti in [docs/32](32-integrazione-reflaxel.md).
+
 ## D41 — Ricerca metropolitana e indicazioni (3 dicembre 2026)
 
 La ricerca copre geograficamente i 312 comuni della città metropolitana nel dataset dei confini, non soltanto il comune di Torino. Si aggregano POI OpenStreetMap, raccolta dei menù e pagine commerciali pubbliche, conservando fonti e data dello snapshot. Le 262 schede inizialmente raccolte diventano 241 sedi dopo 21 unioni revisionate; 236 hanno coordinate, 58 hanno orari e i comuni rappresentati sono 54. Non è dichiarato un censimento completo delle attività aperte. Le cinque sedi senza posizione affidabile restano nell’elenco e possono aprire indicazioni per indirizzo. I nomi assenti e i civici incerti rimangono segnalati.

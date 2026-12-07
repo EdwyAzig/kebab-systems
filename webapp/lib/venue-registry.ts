@@ -5,7 +5,7 @@ import { readRecord, writeRecord } from './platform-store';
 import { loadSettings, saveSettings } from './store';
 
 export type Venue = { slug: string; ownerId: string; name: string; published: boolean; createdAt: string };
-export function validVenueSlug(value: unknown): value is string { return typeof value === 'string' && /^[a-z0-9][a-z0-9-]{1,46}[a-z0-9]$/.test(value) && !['demo', 'gestione', 'accedi', 'api', 'piattaforma', 'commerciale'].includes(value); }
+export function validVenueSlug(value: unknown): value is string { return typeof value === 'string' && /^[a-z0-9][a-z0-9-]{1,46}[a-z0-9]$/.test(value) && !['demo', 'gestione', 'accedi', 'api', 'piattaforma', 'commerciale', 'www'].includes(value); }
 export async function venueBySlug(slug: string) { return validVenueSlug(slug) ? (await readRecord<Venue>('venue', slug, 'platform'))?.value ?? null : null; }
 export async function ownedVenue(userId: string) {
   const membership = await readRecord<{ slug: string }>('venue-owner', userId, userId);
@@ -36,10 +36,11 @@ export async function createVenue(user: ChatGPTUser, body: Record<string, unknow
   }
   return venue;
 }
+import { assertMenuReviewed } from './menu-publication';
 export async function publishVenue(user: ChatGPTUser, published: boolean) {
   const venue = await ownedVenue(user.userId); if (!venue) throw new BusinessError('Crea prima il locale.', 404);
   if (published) {
-    const settings = await loadSettings(user.userId); const identity = businessSettings(settings).identity;
+    const settings = await loadSettings(user.userId); assertMenuReviewed(settings); const identity = businessSettings(settings).identity;
     if (!identity.address || !identity.city || !identity.phone) throw new BusinessError('Completa indirizzo, città e telefono in Dati del locale.');
     if (!catalogProducts(settings).some(product => configuredProduct(settings, product.id)?.available)) throw new BusinessError('Aggiungi almeno un prodotto al menù.');
   }

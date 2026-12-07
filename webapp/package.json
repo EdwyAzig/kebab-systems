@@ -14,12 +14,15 @@
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/business.test.mts tests/customer-menu.test.mts tests/domain.test.mts tests/drink-availability.test.mts tests/kebab-combinations.test.mts tests/kebab-preview.test.mts tests/kitchen.test.mts tests/meal-builder.test.mts tests/menu-search.test.mts tests/pickup-slots.test.mts tests/product-meal.test.mts tests/product-preview.test.mts tests/referrals.test.mts tests/stripe-connect.test.mts",
+    "test": "node --experimental-strip-types --test tests/business.test.mts tests/customer-menu.test.mts tests/domain.test.mts tests/drink-availability.test.mts tests/kebab-combinations.test.mts tests/kebab-preview.test.mts tests/kitchen.test.mts tests/meal-builder.test.mts tests/menu-search.test.mts tests/pickup-slots.test.mts tests/product-meal.test.mts tests/product-preview.test.mts tests/referrals.test.mts tests/stripe-connect.test.mts tests/customer-order-state.test.mts tests/pilot-ux.test.mts",
+    "test:concurrency": "node --experimental-strip-types --experimental-test-module-mocks --import ./tests/register-resolver.mjs --test tests/blobs-concurrency.test.mts",
     "test:payments": "node --experimental-strip-types --import ./tests/register-resolver.mjs --test tests/payment-integrations.test.mts",
     "platform:db:check": "node scripts/install-platform-db.mjs",
     "platform:db:install": "node scripts/install-platform-db.mjs --apply",
     "test:demo": "node --experimental-strip-types --import ./tests/register-resolver.mjs --test tests/demo-collaboration.test.mts",
-    "test:demo:api": "node scripts/test-demo-api.mjs"
+    "test:demo:api": "node scripts/test-demo-api.mjs",
+    "test:tenants": "node --experimental-strip-types --import ./tests/register-resolver.mjs --test tests/tenant-host.test.mts",
+    "test:pickup:api": "node --experimental-strip-types --import ./tests/register-resolver.mjs scripts/test-pickup-flow.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

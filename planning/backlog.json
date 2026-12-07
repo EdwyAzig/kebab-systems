@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-07",
   "milestones": [
     {
       "id": "M0",
@@ -842,6 +842,131 @@
         "Verifiche di isolamento, reset, permessi, QR e UI a 320/390/768/1440 px; fonti e limiti di copertura dichiarati"
       ],
       "evidence": "D40-D41; docs/31-demo-collaboratori-mappa.md. Demo per browser con rinnovo a 24 ore e reset; nome di prova separato dal collaboratore verificato. Mappa: 241 sedi in 54 comuni, 236 punti, 58 schede con orari, 21 unioni revisionate e controllo comunale delle geocodifiche. 160 test superati (116 precedenti, 17 pagamenti, 27 demo/collaborazione), 6 gruppi API locali; TypeScript e build Vinext riusciti. Presenta/Locali/Inviti e dialoghi guida/QR/reset verificati a 320/390/768/1440 px senza overflow. Verificati ingresso dal profilo, filtri Leinì/Chieri/Torino, scheda/orari, Google/Apple Maps, richiesta email per salvare, guida verso cucina, reset ed Escape. Nessun errore console nel percorso osservato. Account email su dispositivi fisici, provider e premi reali restano da collaudare nelle attività aperte.",
+      "blocker": ""
+    },
+    {
+      "id": "BIZ-003",
+      "title": "Integrare presentazione REBITES in Reflaxel e predisporre i domini dei locali",
+      "milestone": "M2",
+      "status": "done",
+      "dependsOn": [
+        "BIZ-002",
+        "DES-014"
+      ],
+      "acceptance": [
+        "Pagina /rebites con schermate autentiche ingrandibili, prezzi proposti, accesso e demo distinta",
+        "Header Web & Comunicazione / Software, mobile e tastiera; IT/EN/RO conservati",
+        "Menù e gestione dei sottodomini sul backend comune, con controlli server della sede e link per Google Maps",
+        "Nessun localhost nella build commerciale non configurata; inviti conservati nei link della demo",
+        "Verifiche di compilazione, URL, autorizzazioni, immagini intere e layout a quattro formati"
+      ],
+      "evidence": "D42; docs/32-integrazione-reflaxel.md. Pagina, demo, header e 8 screenshot reali applicati al progetto Reflaxel, con SHA-256 e backup dei file preesistenti. Nuovi componenti TypeScript e test URL/traduzioni superati; nessun nuovo testo mancante. Build Reflaxel, release SEO (20 rotte in 3 lingue), portale pubblico e build Vinext riusciti. Motore: 167 test (116 precedenti, 51 pagamenti/demo/domini) e 6 gruppi API locali superati. Browser: 28 combinazioni in anteprima, nuova verifica a quattro formati sulla cartella originale, immagini intere e dialoghi, menu mouse/clic/Escape/mobile e ridimensionamento, EN/RO e demo incorporata osservata. Nessun errore console nel percorso finale. Scansione di 350 file client rispetto ai segreti server configurati, zero corrispondenze. Pubblicazione, DNS/HTTPS, account e collaudo fisico restano aperti.",
+      "blocker": ""
+    },
+    {
+      "id": "OPS-007",
+      "title": "Pubblicare REBITES su Reflaxel e collegare i domini dei locali",
+      "milestone": "M2",
+      "status": "todo",
+      "dependsOn": [
+        "BIZ-003",
+        "OPS-006"
+      ],
+      "acceptance": [
+        "Backend pubblico HTTPS effettivo e demo collegata a /rebites/demo senza localhost",
+        "Dominio dei locali configurato sul provider, certificati validi e ritorni Supabase Auth verificati",
+        "Ordine dal menù del locale ricevuto dal suo gestionale con isolamento da un secondo locale",
+        "Prova su telefono fisico di demo, ingresso gestore e link del menù"
+      ],
+      "evidence": "D42; docs/32-integrazione-reflaxel.md. Codice e verifiche locali pronti. Il 3 dicembre 2026 l’utente conferma di non avere ancora un indirizzo pubblico del backend; pubblicazione e DNS non eseguiti.",
+      "blocker": "Backend pubblico e configurazione del provider non ancora disponibili."
+    },
+    {
+      "id": "DES-015",
+      "title": "Animare la presentazione REBITES come RE: Showroom",
+      "milestone": "M2",
+      "status": "done",
+      "dependsOn": [
+        "BIZ-003"
+      ],
+      "acceptance": [
+        "Profondità e oscillazione leggere sulle schermate senza ritagli né cambiamenti all’offerta",
+        "Passaggio automatico Cliente/Cucina/Gestore e Menù/Ordini/Locale/Pagamenti con transizioni morbide",
+        "Pausa durante interazione, immagine aperta, scheda nascosta o sezione fuori vista; comando pausa e movimento ridotto rispettati",
+        "Verifica dei due cicli, selezione manuale, telefono, tastiera e compilazione"
+      ],
+      "evidence": "docs/32-integrazione-reflaxel.md; src/components/marketing/RebitesMotion.tsx nel progetto Reflaxel. Cicli 7/8 secondi osservati, mouse e movimento mobile, selezione manuale, tastiera, pausa/ripresa anche con focus sul comando, dialogo fermo oltre un intervallo ed Escape con focus ripristinato. 21 combinazioni scheda/formato a 320/768/1440 px senza overflow e con altezza costante; controllo a 390 px di ripresa e ingrandimento. TypeScript, test URL REBITES e build Vite superati; nessun errore console nel percorso osservato. Preferenza di sistema e telefono fisico non modificati per il collaudo.",
+      "blocker": ""
+    },
+    {
+      "id": "OPS-008",
+      "title": "Collegare la demo Netlify pubblica al sito Reflaxel",
+      "milestone": "M2",
+      "status": "done",
+      "dependsOn": [
+        "OPS-006"
+      ],
+      "acceptance": [
+        "URL https://rebites.netlify.app/demo configurato nel build commerciale",
+        "Apertura diretta con invito e area conservati, senza dipendere dai cookie incorporati",
+        "Framing limitato alle origini HTTPS Reflaxel e cookie invariati",
+        "Verifiche appropriate e commit/push distinti dei due progetti"
+      ],
+      "evidence": "Configurazione pubblica https://rebites.netlify.app/demo nel netlify.toml Reflaxel. Apertura diretta verificata nel browser dalla build di rilascio, con area=collabora conservata e demo pubblica caricata. Cookie invariati. TypeScript, test URL REBITES, build Vite e controlli SEO superati. Commit Reflaxel 0fb6c9c e backend 9570822 inviati su main; altri lavori locali preservati. Completamento del deploy Netlify separato dal push.",
+      "blocker": ""
+    },
+    {
+      "id": "QA-003",
+      "title": "Verificare il ritiro completo e correggere il banner dell’ultimo ordine",
+      "milestone": "M2",
+      "status": "done",
+      "dependsOn": [
+        "DES-014"
+      ],
+      "acceptance": [
+        "Banner e dettaglio seguono l’ordine appena inviato anche con più ordini attivi",
+        "Letture precedenti o in ritardo non cancellano la conferma né fanno regredire il suo stato",
+        "Ordine sintetico con esclusioni e note visibile in cucina e aggiornato a Pronto nel cliente senza ricarica",
+        "Controlli di regressione e prova locale documentati; nessun commit o push"
+      ],
+      "evidence": "docs/33-verifica-asporto-banner.md. Correzione locale, sei regressioni e suite principale di 122 test superati; TypeScript e otto gruppi API reali locali superati. Successivamente completata anche la UI: checkout #009 senza cipolla e nota sintetica, banner subito #009 anziché #007; seconda scheda cucina con comanda corretta, preparazione e pronto; banner cliente e dettaglio aggiornati senza ricarica. Nessun errore console. Due dispositivi fisici e produzione restano da collaudare prima del pilota. Nessun commit, push o deploy.",
+      "blocker": ""
+    },
+    {
+      "id": "DES-016",
+      "title": "Chiarire i piani REBITES e raccogliere richieste di prova dedicate",
+      "milestone": "M2",
+      "status": "done",
+      "dependsOn": [
+        "BIZ-003"
+      ],
+      "acceptance": [
+        "Lil Bites 30 euro/mese per asporto e attivazione 50 euro una tantum",
+        "ReBites 50 euro/mese e attivazione 100 euro una tantum, tavoli e QR chiaramente in arrivo",
+        "CTA accanto alla demo e dalle schede verso modulo breve dedicato con piano selezionato",
+        "Modulo collegato al trasporto contatti esistente, con consenso, esito locale distinto e verifiche appropriate",
+        "Nessun commit, push o pubblicazione"
+      ],
+      "evidence": "D43; docs/34-verifica-offerta-rebites.md. Piani e costi una tantum, sala/QR In arrivo e modulo dedicato implementati nel progetto Reflaxel originale. TypeScript e test offerta/trasporto superati, nessun invio esterno. UI verificata a 320/390/768/1440 px, selezione del piano, email/consenso, esito locale e focus; EN/RO e nessun errore console. Build locale e metadati verificati. Solo anteprima, nessun commit/push/deploy.",
+      "blocker": ""
+    },
+    {
+      "id": "QA-004",
+      "title": "Correggere audit pre-pilota cliente, cucina e pubblicazione",
+      "milestone": "M2",
+      "status": "done",
+      "dependsOn": [
+        "QA-003",
+        "DES-016"
+      ],
+      "acceptance": [
+        "Avvisi mobile temporanei su eventi, categorie visibili e configuratore breve",
+        "Ritiro non pagato protetto sul server, override motivato e numero ritiro uniforme",
+        "Comande indipendenti, programmati da confermare e preferenza suono sul dispositivo",
+        "Bozza distinta dalla pubblicazione, esaurito giornaliero e controllo allergeni reali",
+        "Regressioni, flusso API e verifica mobile documentati senza commit o push"
+      ],
+      "evidence": "D44; docs/35-verifica-pre-pilota-mobile.md. Avvisi con uscita verso il basso, ricerca/categorie a scomparsa durante lo scroll mobile, cucina compatta e ritiro protetto. 137 test prodotto e due regressioni concorrenti Blobs superati; 13 gruppi API locali, TypeScript, build Vinext e prove UI a 320/390/1440 px. Build Next locale non validata per limiti del collegamento node_modules e schema Cloudflare nel fallback Webpack. Bozza e prezzo pubblico, esauriti, rifiuto e QR verificati. Due dispositivi/pagamenti reali restano attività del pilota. Nessun commit, push o deploy.",
       "blocker": ""
     }
   ]

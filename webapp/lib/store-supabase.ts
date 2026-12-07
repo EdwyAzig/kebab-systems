@@ -2,7 +2,7 @@ import { liveWorkspace } from './workspace-scope';
 import { getSupabase } from '../db/supabase';
 import { mergeStoredSettings } from './catalog';
 import type { Settings } from './catalog';
-import { DomainError, nextStatusAllowed } from './domain';
+import { DomainError } from './domain';
 import type { CartLine, Order, OrderStatus, PaymentStatus } from './domain';
 import { romeDayKey } from './order-display';
 import { validatePickupChoice } from './pickup-slots';
@@ -291,11 +291,12 @@ async function commitOrder(ownerId: string, id: string, version: number, patch: 
   if (!data?.length) throw new DomainError('Ordine aggiornato contemporaneamente. Riprova dopo il caricamento.', 409);
 }
 
-export async function updateOrder(ownerId: string, id: string, next: OrderStatus, version: number, rejectionReason?: string) {
+export async function updateOrder(ownerId: string, id: string, next: OrderStatus, version: number, rejectionReason?: string, options?: import('./order-transition').TransitionOptions) {
   const row = await loadOrderRow(ownerId, id);
   if (row.version !== version) throw new DomainError('Ordine aggiornato da un altro dispositivo. Ricarica la schermata.', 409);
-  if (!nextStatusAllowed(row.status as OrderStatus, next)) throw new DomainError('Questo cambio di stato non è consentito.', 409);
   const order = JSON.parse(row.payload) as Order;
+  const { checkOrderTransition } = await import('./order-transition');
+  checkOrderTransition(order, next, options);
   checkPacking(order, next, await loadSettings(ownerId));
   if (next === 'rejected') {
     if (typeof rejectionReason !== 'string' || rejectionReason.trim().length < 3 || rejectionReason.length > 160) throw new DomainError('Inserisci il motivo del rifiuto.');

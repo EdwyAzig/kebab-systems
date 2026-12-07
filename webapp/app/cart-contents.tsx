@@ -84,7 +84,7 @@ export default function CartContents({
                           {priced.choices.slice(0, 2).join(' · ') || 'Ricetta base'}
                         </span>
                         {priced.choices.length > 2 && (
-                          <span className="cart-line-more">+{priced.choices.length - 2}</span>
+                          <span className="cart-line-more">Vedi tutte ({priced.choices.length})</span>
                         )}
                       </summary>
                       <p>{priced.choices.join(' · ')}</p>
@@ -93,7 +93,7 @@ export default function CartContents({
                   ) : (
                     <p className="error-text">Non più disponibile</p>
                   )}
-                  {priced?.omitted.length ? <span className="omitted">{priced.omitted.join(' · ')}</span> : null}
+                  {priced?.omitted.length ? <span className="omitted">{priced.omitted.join(' · ').toLocaleUpperCase('it-IT')}</span> : null}
                   <div className="cart-line-actions">
                     <div className="quantity-control small">
                       <button

@@ -1,5 +1,12 @@
 # Architettura del sistema
 
+D44 aggiunge la regola comune `order-transition`: incasso/ritiro o override motivato nel medesimo aggiornamento con controllo versione in SQL, Supabase e Blobs; presa visione del programmato separata dalla preparazione. Blobs usa ETag e consistenza strong per le comande. Disponibilità giornaliera nei ProductOverride, applicata da catalogo e preventivo; pubblicazione reale controllata sul server. La bozza UI vive nel dispositivo, non nel menù pubblico. [Dettagli e limiti](35-verifica-pre-pilota-mobile.md).
+
+
+## Evoluzione D42 — presentazione e sottodomini
+
+Reflaxel ospita il frontend commerciale; il backend REBITES rimane comune. I sottodomini diretti di `bites.reflaxel.com` risolvono una sede esistente e aggiungono un vincolo alle normali verifiche di accesso delle API. Il parametro del locale non può cambiare sede sul dominio di un altro locale. Il collegamento pubblico viene generato da `/api/venue`, senza affidare la scelta del proprietario al client. Demo incorporata e QR possono usare un indirizzo pubblico configurato, senza duplicare ordini o dati nel frontend commerciale. [Configurazione e limiti](32-integrazione-reflaxel.md).
+
 ## Evoluzione D40–D41 — demo e collaboratori
 
 Le descrizioni storiche D29/D31 della demo condivisa sono superate: `/api/demo` e le API legacy entrano in `withDemo`, che verifica un cookie casuale HttpOnly, ne usa l’hash come identità privata del browser e risolve una generazione valida per 24 ore. Ordini, impostazioni e programmi dimostrativi appartengono al namespace di quella generazione in D1/Blobs. Le scritture provenienti da una generazione precedente sono rifiutate; il reset rinnova il namespace, non elimina fisicamente l’archivio. Gli identificativi degli ordini seed sono distinti per spazio. Nessuna autorità di sessione viene restituita nel JSON.

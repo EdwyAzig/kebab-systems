@@ -5,6 +5,7 @@ import Modal from './ui/modal';
 import { clearCartStorage } from '../lib/cart-storage';
 import { demoLink } from '../lib/demo-session';
 import './demo-tools.css';
+import {useDemoPublicUrl} from './demo-public-url';
 
 export type DemoDestination = 'menu' | 'kitchen' | 'company' | 'collaboration';
 export function DemoGuide({ onNavigate, workspaceId = '' }: { onNavigate: (target: DemoDestination) => void; workspaceId?: string }) {
@@ -22,12 +23,13 @@ export function DemoGuide({ onNavigate, workspaceId = '' }: { onNavigate: (targe
 
 export function DemoShare({ inviteToken, restaurantName }: { inviteToken?: string; restaurantName?: string }) {
   const [link, setLink] = useState(''); const [message, setMessage] = useState('');
-  useEffect(() => { setLink(demoLink(location.origin, inviteToken)); }, [inviteToken]);
+  const publicUrl=useDemoPublicUrl();
+  useEffect(() => { setLink(demoLink(location.origin, inviteToken,publicUrl)); }, [inviteToken,publicUrl]);
   async function copy() { try { await navigator.clipboard.writeText(link); setMessage('Link copiato.'); } catch { setMessage('Seleziona il link qui sotto e copialo.'); } }
   async function share() { if (navigator.share) { try { await navigator.share({ title: restaurantName ? `Demo per ${restaurantName}` : 'Prova il gestionale', url: link }); } catch (error) { if (!(error instanceof Error) || error.name !== 'AbortError') await copy(); } } else await copy(); }
   const qr = `/api/demo/qr${inviteToken ? `?invito=${encodeURIComponent(inviteToken)}` : ''}`;
   const local = link && ['localhost', '127.0.0.1', '[::1]'].includes(new URL(link).hostname);
-  return <div className="demo-share"><div className="demo-qr-frame">{link && <img width={280} height={280} src={qr} alt={restaurantName ? `QR della demo per ${restaurantName}` : 'QR per aprire questa demo'} />}</div><h3>{restaurantName ?? 'Provala dal tuo telefono'}</h3><p>Inquadra e prova. Ogni visitatore ha il proprio spazio.</p><div className="demo-share-actions"><button className="primary" disabled={!link} onClick={() => void share()}><Share2 size={19} />Condividi</button><button className="secondary" disabled={!link} onClick={() => void copy()}><Copy size={18} />Copia link</button></div><input readOnly aria-label="Link della demo" value={link} onFocus={event => event.currentTarget.select()} /><a href={qr} download="demo-kebab.svg" className="text-button"><Download size={17} />Scarica QR</a>{local && <p className="demo-local-note">Sei su localhost: questo QR funziona su questo dispositivo. Per mostrarlo su un altro telefono apri la demo da un indirizzo pubblico o di rete raggiungibile.</p>}{message && <p role="status">{message}</p>}</div>;
+  return <div className="demo-share"><div className="demo-qr-frame">{link && <img width={280} height={280} src={qr} alt={restaurantName ? `QR della demo per ${restaurantName}` : 'QR della demo indipendente'} />}</div><h3>{inviteToken ? `QR invito · ${restaurantName ?? 'Presenta un locale'}` : 'QR demo indipendente'}</h3><p>Apre una demo indipendente sul suo telefono: gli ordini di prova non arrivano nella tua cucina.</p><p>{inviteToken ? 'Questo QR conserva il tuo invito. L’attribuzione e il premio seguono le condizioni mostrate in Collabora.' : 'Per attribuire una presentazione usa il QR invito in Collabora.'}</p><div className="demo-share-actions"><button className="primary" disabled={!link} onClick={() => void share()}><Share2 size={19} />Condividi</button><button className="secondary" disabled={!link} onClick={() => void copy()}><Copy size={18} />Copia link</button></div><input readOnly aria-label="Link della demo" value={link} onFocus={event => event.currentTarget.select()} /><a href={qr} download="demo-kebab.svg" className="text-button"><Download size={17} />Scarica QR</a>{local && <p className="demo-local-note">Sei su localhost: questo QR funziona su questo dispositivo. Per mostrarlo su un altro telefono apri la demo da un indirizzo pubblico o di rete raggiungibile.</p>}{message && <p role="status">{message}</p>}</div>;
 }
 
 export default function DemoTools({ onNavigate, onReset, workspaceId }: { onNavigate: (target: DemoDestination) => void; onReset: () => void; workspaceId: string }) {

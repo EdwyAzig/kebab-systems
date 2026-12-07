@@ -59,10 +59,11 @@ export async function updateOrder(
   next: OrderStatus,
   version: number,
   rejectionReason?: string,
+  options?: import('./order-transition').TransitionOptions,
 ) {
   const module = await backend();
   const order = next === 'rejected' ? (await module.listOrders(ownerId)).find(order => order.id === id) : undefined;
-  await module.updateOrder(ownerId, id, next, version, rejectionReason);
+  await module.updateOrder(ownerId, id, next, version, rejectionReason, options);
   if (order?.idempotencyKey) await releaseBenefits(ownerId, { lines: [], key: order.idempotencyKey, promotionCode: order.promotionCode, rewardCode: order.rewardCode });
 }
 

@@ -1,5 +1,10 @@
 # Sistema di lavoro Kebab
 
+Il 7 dicembre sono state corrette le priorità pre-pilota: avvisi e ricerca mobile a scomparsa, incasso esplicito prima della consegna, ticket indipendenti, conferma dei programmati, bozze e pubblicazione distinte, esauriti giornalieri e controllo allergeni reali. Tutto resta locale, senza commit/push. [Verifiche e limiti](docs/35-verifica-pre-pilota-mobile.md).
+
+
+Il sito Reflaxel ora contiene i sorgenti della pagina REBITES e della demo incorporata. Il motore predispone i sottodomini `nomeazienda.bites.reflaxel.com`, con menù pubblico e gestione riservata sullo stesso database. [Integrazione, verifiche e configurazione dei domini](docs/32-integrazione-reflaxel.md). La pubblicazione e i DNS non sono dichiarati completati.
+
 Il 3 dicembre la **REBITES Demo** diventa personale e ripristinabile: Guida, QR e Ricomincia sono nel menu DEMO della barra superiore. **Profilo → Presenta il servizio / Collabora** apre la collaborazione con account a email verificata. La mappa comprende 241 sedi in 54 comuni della città metropolitana, con orari disponibili, fonti e indicazioni Google/Apple Maps. Il premio dei nuovi inviti richiede una mensilità pagata e verificata più il costo iniziale. Comportamento, copertura e collaudo: [demo e mappa collaboratori](docs/31-demo-collaboratori-mappa.md).
 
 Il 2 dicembre sono stati semplificati profilo e gestione sul telefono e separati ingresso, demo e area dei locali. Il [registro della piattaforma](docs/30-piattaforma-pagamenti-accessi.md) descrive accesso centrale, configurazione dei fornitori dall’interfaccia e adattatori Stripe/Mollie/PayPal predisposti. Gli account business e il collaudo esterno non sono ancora disponibili; nessun incasso reale è dichiarato attivo. L’installazione iniziale si fa una volta per la piattaforma, senza modificare file per ogni cliente.

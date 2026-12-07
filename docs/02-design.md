@@ -1,5 +1,8 @@
 # Stile e interfacce
 
+D44 aggiorna la navigazione mobile: categorie visibili in una fila scorrevole, etichetta Combo, ricerca e categorie che salgono scendendo tra i prodotti e tornano risalendo. Avviso ordine temporaneo sopra il menù, con uscita animata verso il basso; il contenuto non si sposta. Cucina con filtri di stato compatti e maggiore risalto a numero, rimozioni e azione successiva. La precedente descrizione del selettore categorie è superata. [Verifica corrente](35-verifica-pre-pilota-mobile.md).
+
+
 Dal 3 dicembre la barra **REBITES Demo** raccoglie guida, QR e ripristino in un menu compatto, senza una fascia aggiuntiva sopra il menù. Collabora usa tre destinazioni con icone, filtri nativi sul telefono e schede dei locali con un’azione Vai ben visibile. Punti e raggruppamenti della mappa affiancano icona, stato e conteggio; il colore non è l’unico segnale. La fonte e l’eventuale incertezza degli orari sono visibili nel dettaglio. [Collaudo corrente](31-demo-collaboratori-mappa.md).
 
 Il profilo cliente su telefono usa un selettore di sezione a tutta larghezza, con etichetta e controllo nativo da almeno 50 px; le schede orizzontali restano per tablet e computer. La pagina mantiene 16 px di margine, saluto compatto, tre indicatori brevi e schede senza spazi vuoti eccessivi. L’avviso Profilo di prova resta visibile e permette di espandere i dettagli della demo. Ordini, preferiti, buoni e moduli si dispongono in una colonna, con controlli raggiungibili al tocco. Vedi [verifica del profilo mobile](29-verifica-profilo-mobile.md).
