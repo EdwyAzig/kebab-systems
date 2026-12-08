@@ -968,6 +968,21 @@
       ],
       "evidence": "D44; docs/35-verifica-pre-pilota-mobile.md. Avvisi con uscita verso il basso, ricerca/categorie a scomparsa durante lo scroll mobile, cucina compatta e ritiro protetto. 137 test prodotto e due regressioni concorrenti Blobs superati; 13 gruppi API locali, TypeScript, build Vinext e prove UI a 320/390/1440 px. Build Next locale non validata per limiti del collegamento node_modules e schema Cloudflare nel fallback Webpack. Bozza e prezzo pubblico, esauriti, rifiuto e QR verificati. Due dispositivi/pagamenti reali restano attività del pilota. Nessun commit, push o deploy.",
       "blocker": ""
+    },
+    {
+      "id": "DES-017",
+      "title": "Mostrare l’accesso alla radice REBITES",
+      "milestone": "M2",
+      "status": "done",
+      "dependsOn": ["OPS-008", "QA-004"],
+      "acceptance": [
+        "La radice contiene il solo login con email e password, con visibilità della password controllabile",
+        "Layout desktop a due colonne, con scena del flusso menù e cucina e rispetto del movimento ridotto",
+        "Demo raggiungibile da /demo e instradamento dei locali conservato",
+        "Richiesta di accesso su Reflaxel, registrazione pubblica rifiutata e percorsi per recupero password e assistenza"
+      ],
+      "evidence": "D45. Login e mostra/nascondi password verificati nel browser con dati sintetici e messaggio per credenziali errate. Verifiche a 320, 390 e 1440 px, demo diretta, contrasto dei testi e dei controlli, TypeScript, build Vinext e sette test dei domini superati. Due test con fornitore Auth simulato coprono il recupero e il rifiuto della registrazione autonoma. La consegna delle email di produzione richiede la configurazione Supabase indicata in D45.",
+      "blocker": ""
     }
   ]
 }

@@ -1,14 +1,14 @@
-import { createClient, type Session, type User } from '@supabase/supabase-js';
+import { createClient, type Session, type SupabaseClientOptions, type User } from '@supabase/supabase-js';
 import { headers } from 'next/headers';
 import { BusinessError } from './business-settings';
 import { readSecret, writeSecret } from './server-vault';
 import type { ChatGPTUser } from '../app/chatgpt-auth';
 
 export const sessionCookie = 'kebab_session';
-export function authClient() {
+export function authClient(options?: SupabaseClientOptions<'public'>['auth']) {
   const url = process.env.SUPABASE_URL?.trim(); const key = process.env.SUPABASE_ANON_KEY?.trim();
   if (!url || !key) throw new BusinessError('L’accesso è in preparazione. Puoi provare la demo.', 503);
-  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
+  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, ...options } });
 }
 export function cookieValue(source: string | null, name: string) {
   const value = source?.split(';').map(part => part.trim()).find(part => part.startsWith(`${name}=`))?.slice(name.length + 1);

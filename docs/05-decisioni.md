@@ -1,5 +1,11 @@
 # Decisioni e punti aperti
 
+## D45 — Accesso su bites.reflaxel.com (8 dicembre 2026)
+
+La radice di REBITES presenta il modulo di accesso con email, password e controllo di visibilità. Le sessioni valide entrano in `/gestione`. La demo si apre direttamente con `/demo`. Su computer il modulo è a sinistra. Sullo stesso fondo neutro, tre schede a destra illustrano menù, cucina e ritiro con una sequenza di circa tre secondi. Il movimento ridotto mostra le schede ferme. Sui telefoni il modulo occupa una colonna. I sottodomini dei locali continuano ad aprire i rispettivi menù pubblici con la regola D42.
+
+Il team fornisce gli account. «Richiedi accesso» apre la pagina REBITES su Reflaxel e l’API rifiuta la registrazione autonoma. Chi ha già un account può recuperare la password, richiedere di nuovo la conferma dell’indirizzo o contattare l’assistenza. Per il recupero si apre il link nello stesso browser da cui è stato richiesto. Per attivare l’invio in produzione, Supabase Auth deve autorizzare `https://bites.reflaxel.com/api/auth/recupero` e `https://bites.reflaxel.com/accedi` e avere un servizio email configurato.
+
 ## D44 — Correzioni pre-pilota e spazio mobile (7 dicembre 2026)
 
 Sul telefono gli avvisi ordine sono temporanei: 5,5 secondi, uscita verso il basso e nuova comparsa soltanto all’aggiornamento. Ricerca e categorie salgono scorrendo verso i prodotti e tornano risalendo. Il desktop conserva i propri controlli e le colonne cucina. La navigazione cliente usa Combo per distinguere i pacchetti dal menù completo.

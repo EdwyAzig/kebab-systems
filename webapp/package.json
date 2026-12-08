@@ -22,6 +22,7 @@
     "test:demo": "node --experimental-strip-types --import ./tests/register-resolver.mjs --test tests/demo-collaboration.test.mts",
     "test:demo:api": "node scripts/test-demo-api.mjs",
     "test:tenants": "node --experimental-strip-types --import ./tests/register-resolver.mjs --test tests/tenant-host.test.mts",
+    "test:auth": "node --experimental-strip-types --import ./tests/register-resolver.mjs --test tests/password-recovery.test.mts",
     "test:pickup:api": "node --experimental-strip-types --import ./tests/register-resolver.mjs scripts/test-pickup-flow.mjs"
   },
   "dependencies": {

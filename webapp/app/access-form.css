@@ -1,0 +1,532 @@
+.rebites-auth {
+  --auth-accent: #a53d1b;
+  --auth-ink: #272023;
+  --auth-muted: #5f5354;
+  --auth-paper: #f7f6f3;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: clamp(24px, 6vw, 64px) 20px;
+  color: var(--auth-ink);
+  background: var(--auth-paper);
+}
+
+.rebites-auth-frame {
+  width: min(100%, 440px);
+}
+
+.rebites-auth-card {
+  display: grid;
+  gap: 24px;
+  padding: clamp(22px, 6vw, 38px);
+  background: #fff;
+  border: 1px solid #e8e4e0;
+  border-radius: 24px;
+  box-shadow: 0 18px 64px #4727100d, 0 3px 12px #291b1108;
+}
+
+.rebites-auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 850;
+  letter-spacing: -.045em;
+}
+
+.rebites-auth-brand > span > span {
+  color: var(--auth-accent);
+}
+
+.rebites-auth-mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff1e7;
+  color: var(--auth-accent);
+}
+
+.rebites-auth-card h1 {
+  margin: 0;
+  font-size: clamp(27px, 6vw, 34px);
+  font-weight: 760;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+
+.rebites-auth-card header p {
+  margin: 8px 0 0;
+  color: var(--auth-muted);
+  font-size: .9375rem;
+  line-height: 1.55;
+}
+
+.rebites-auth-card form {
+  display: grid;
+  gap: 17px;
+}
+
+.rebites-auth-field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.rebites-auth-field label {
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.rebites-auth-field-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+
+.rebites-auth-field input {
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  padding: 0 13px;
+  color: var(--auth-ink);
+  background: #fff;
+  border: 1px solid #948279;
+  border-radius: 11px;
+  font: inherit;
+  font-size: 16px;
+}
+
+.rebites-auth-password {
+  position: relative;
+}
+
+.rebites-auth-password input {
+  padding-right: 56px;
+}
+
+.rebites-auth-visibility {
+  position: absolute;
+  inset: 3px 4px 3px auto;
+  display: grid;
+  width: 44px;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--auth-muted);
+}
+
+.rebites-auth-visibility:hover {
+  background: #fff1e7;
+  color: var(--auth-accent);
+}
+
+.rebites-auth-submit {
+  display: grid;
+  grid-template-columns: 1fr 22px 1fr;
+  min-height: 50px;
+  align-items: center;
+  padding: 0 15px;
+  border-radius: 11px;
+  background: var(--auth-accent);
+  color: #fff;
+  font-weight: 720;
+  margin-top: 3px;
+}
+
+.rebites-auth-submit span {
+  grid-column: 2;
+  justify-self: center;
+  white-space: nowrap;
+}
+
+.rebites-auth-submit svg {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.rebites-auth-submit:hover:not(:disabled) {
+  background: #883215;
+}
+
+.rebites-auth-submit:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+.rebites-auth :is(input, button, a):focus-visible {
+  outline: 2px solid var(--auth-accent);
+  outline-offset: 3px;
+}
+
+.rebites-auth-error,
+.rebites-auth-message {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+.rebites-auth-error {
+  background: #fff0ef;
+  color: #932822;
+}
+
+.rebites-auth-message {
+  background: #ecf8ee;
+  color: #21643b;
+}
+
+.rebites-auth-back,
+.rebites-auth-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  color: var(--auth-accent);
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.rebites-auth-back {
+  margin-bottom: 8px;
+}
+
+.rebites-auth-options {
+  display: grid;
+  justify-items: start;
+  width: 100%;
+  padding-top: 7px;
+  border-top: 1px solid #e6ddd6;
+  font-size: .875rem;
+  color: var(--auth-muted);
+}
+
+.rebites-auth-field-top .rebites-auth-link {
+  min-height: 34px;
+  margin-bottom: -4px;
+}
+
+.rebites-auth-link:hover,
+.rebites-auth-help a:hover {
+  text-decoration: underline;
+}
+
+.rebites-auth-help {
+  width: 100%;
+  line-height: 1.55;
+}
+
+.rebites-auth-help summary {
+  align-content: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--auth-ink);
+}
+
+.rebites-auth-help p {
+  margin: 0 0 5px;
+  overflow-wrap: anywhere;
+}
+
+.rebites-auth-help a {
+  color: var(--auth-accent);
+  font-weight: 650;
+}
+
+.rebites-auth-visual {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .rebites-auth {
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    place-items: stretch;
+    padding: 28px;
+    background: var(--auth-paper);
+  }
+
+  .rebites-auth-frame {
+    align-self: center;
+    justify-self: start;
+    width: min(390px, calc(100% - 2 * clamp(32px, 6vw, 110px)));
+    margin: 0 clamp(32px, 6vw, 110px);
+  }
+
+  .rebites-auth-card {
+    gap: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .rebites-auth-brand {
+    margin-bottom: 12px;
+  }
+
+  .rebites-auth-card h1 {
+    font-size: clamp(32px, 3.2vw, 44px);
+  }
+
+  .rebites-auth-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 530px;
+  }
+
+  .rebites-auth-scene {
+    position: relative;
+    width: min(86%, 620px);
+    aspect-ratio: 1.27;
+  }
+
+  .rebites-auth-menu-preview,
+  .rebites-auth-kitchen-preview,
+  .rebites-auth-pickup-preview {
+    position: absolute;
+    border: 1px solid #e3dcd4;
+    border-radius: 19px;
+    background: #fffdfa;
+    box-shadow: 0 20px 46px #392a211a, 0 3px 8px #392a210b;
+  }
+
+  .rebites-auth-menu-preview {
+    top: 7%;
+    left: 4%;
+    width: 59%;
+    padding: 14px;
+    transform: rotate(-4deg);
+    animation: rebites-menu-enter .65s ease-out both;
+  }
+
+  .rebites-auth-preview-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: .875rem;
+    font-weight: 720;
+  }
+
+  .rebites-auth-menu-photo {
+    margin: 11px 0;
+    aspect-ratio: 1.9;
+    border-radius: 10px;
+    background: #eadad0 url('/food/hero-kebab.webp') 50% 55% / cover no-repeat;
+  }
+
+  .rebites-auth-preview-product {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .rebites-auth-preview-product strong,
+  .rebites-auth-preview-product small {
+    display: block;
+  }
+
+  .rebites-auth-preview-product small {
+    margin-top: 2px;
+    color: var(--auth-muted);
+  }
+
+  .rebites-auth-preview-bag {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+    color: #fff8f1;
+    background: var(--auth-accent);
+    animation: rebites-bag-send .54s .51s ease-in-out;
+  }
+
+  .rebites-auth-order-track {
+    position: absolute;
+    height: 3px;
+    border-radius: 20px;
+    background: #be72566b;
+    transform-origin: left center;
+    animation: rebites-track-enter .4s ease-out both;
+  }
+
+  .track-to-kitchen {
+    top: 55%;
+    left: 58%;
+    width: 25%;
+    transform: rotate(26deg);
+    animation-delay: .48s;
+  }
+
+  .track-to-pickup {
+    top: 77%;
+    left: 65%;
+    width: 29%;
+    transform: rotate(146deg);
+    animation-delay: 1.65s;
+  }
+
+  .rebites-auth-order-track span {
+    position: absolute;
+    top: -3px;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ad4926;
+    box-shadow: 0 0 12px 3px #c5593859;
+    animation: rebites-order-travel .85s ease-in-out both;
+  }
+
+  .track-to-kitchen span {
+    animation-delay: .56s;
+  }
+
+  .track-to-pickup span {
+    animation-delay: 1.76s;
+  }
+
+  .rebites-auth-kitchen-preview {
+    top: 63%;
+    right: 4%;
+    display: grid;
+    gap: 9px;
+    width: 49%;
+    padding: clamp(13px, 1.6vw, 23px);
+    transform: rotate(3deg);
+    animation: rebites-kitchen-enter .7s .98s ease-out both;
+  }
+
+  .rebites-auth-kitchen-preview .rebites-auth-preview-label > span {
+    margin-left: auto;
+    color: var(--auth-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rebites-auth-preview-status {
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border-radius: 7px;
+    color: #883515;
+    background: #fae7d8;
+    font-size: .75rem;
+    font-weight: 650;
+  }
+
+  .rebites-auth-preview-status i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #b75a31;
+  }
+
+  .rebites-auth-preview-progress {
+    height: 4px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #f0dfd6;
+  }
+
+  .rebites-auth-preview-progress span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #b75a31;
+    transform-origin: left;
+    animation: rebites-kitchen-progress 1.2s 1.45s ease-out both;
+  }
+
+  .rebites-auth-pickup-preview {
+    left: 16%;
+    top: 86%;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: max-content;
+    max-width: 77%;
+    padding: 12px 17px 12px 12px;
+    transform: rotate(-3deg);
+    animation: rebites-pickup-enter .76s 2.51s ease-out both;
+  }
+
+  .rebites-auth-pickup-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: #e8f4e9;
+    color: #286047;
+  }
+
+  .rebites-auth-pickup-preview small {
+    display: block;
+    margin-top: 2px;
+    color: var(--auth-muted);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes rebites-menu-enter {
+  from { opacity: 0; transform: translate(-12px, 16px) rotate(-7deg); }
+  to { opacity: 1; transform: rotate(-4deg); }
+}
+
+@keyframes rebites-kitchen-enter {
+  from { opacity: 0; transform: translate(10px, 16px) rotate(7deg); }
+  to { opacity: 1; transform: rotate(3deg); }
+}
+
+@keyframes rebites-bag-send {
+  0%, 100% { transform: scale(1); }
+  38% { transform: scale(.9); }
+  70% { transform: scale(1.13) rotate(5deg); }
+}
+
+@keyframes rebites-pickup-enter {
+  from { opacity: 0; transform: translate(14px, 14px) rotate(1deg); }
+  to { opacity: 1; transform: rotate(-3deg); }
+}
+
+@keyframes rebites-track-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rebites-order-travel {
+  0% { left: 0; opacity: 0; }
+  20%, 76% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+@keyframes rebites-kitchen-progress {
+  from { transform: scaleX(.16); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rebites-auth-menu-preview,
+  .rebites-auth-order-track,
+  .rebites-auth-order-track span,
+  .rebites-auth-preview-bag,
+  .rebites-auth-kitchen-preview,
+  .rebites-auth-preview-progress span,
+  .rebites-auth-pickup-preview {
+    animation: none;
+  }
+
+  .rebites-auth-order-track span {
+    display: none;
+  }
+}
