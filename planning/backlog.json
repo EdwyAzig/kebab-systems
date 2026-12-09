@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-09",
   "milestones": [
     {
       "id": "M0",
@@ -974,7 +974,10 @@
       "title": "Mostrare l’accesso alla radice REBITES",
       "milestone": "M2",
       "status": "done",
-      "dependsOn": ["OPS-008", "QA-004"],
+      "dependsOn": [
+        "OPS-008",
+        "QA-004"
+      ],
       "acceptance": [
         "La radice contiene il solo login con email e password, con visibilità della password controllabile",
         "Layout desktop a due colonne, con scena del flusso menù e cucina e rispetto del movimento ridotto",
@@ -982,6 +985,21 @@
         "Richiesta di accesso su Reflaxel, registrazione pubblica rifiutata e percorsi per recupero password e assistenza"
       ],
       "evidence": "D45. Login e mostra/nascondi password verificati nel browser con dati sintetici e messaggio per credenziali errate. Verifiche a 320, 390 e 1440 px, demo diretta, contrasto dei testi e dei controlli, TypeScript, build Vinext e sette test dei domini superati. Due test con fornitore Auth simulato coprono il recupero e il rifiuto della registrazione autonoma. La consegna delle email di produzione richiede la configurazione Supabase indicata in D45.",
+      "blocker": ""
+    },
+    {
+      "id": "DEMO-001",
+      "title": "Animare l’ingresso nella demo REBITES sul dominio definitivo",
+      "milestone": "M1",
+      "status": "done",
+      "dependsOn": [
+        "DES-001"
+      ],
+      "acceptance": [
+        "La demo mostra la stessa animazione del sito Reflaxel fino alla prima risposta dei dati, con passaggio accessibile al contenuto.",
+        "Movimento ridotto, attese lunghe e caricamento fallito non bloccano l’accesso agli errori del prodotto."
+      ],
+      "evidence": "docs/rebites-demo-entrance.md; TypeScript e build Next.js; collaudo browser desktop/320 px, primo caricamento, errore API, attesa lunga e movimento ridotto (2026-12-09)",
       "blocker": ""
     }
   ]

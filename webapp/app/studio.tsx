@@ -1,4 +1,5 @@
 'use client';
+import {useDemoEntrance} from './demo-entrance';
 import { apiUrl, demoRequestHeaders, setDemoWorkspaceId as rememberDemoWorkspace } from './api-url';
 import VenueControls from './venue-controls';
 import { WorkspaceProvider } from './workspace-client';
@@ -109,6 +110,7 @@ export default function Studio({ mode = 'demo', initialView = 'customer', canMan
   const [confirmedOrderId, setConfirmedOrderId] = useState<string | null>(null);
   const refreshSequence = useRef(0), appliedRefresh = useRef(0);
   const [slotOccupancy, setSlotOccupancy] = useState<Pick<Order, 'status' | 'pickup'>[]>([]);
+  const revealDemo=useDemoEntrance();
   const [loading, setLoading] = useState(true); const [error, setError] = useState(''); const [toast, setToast] = useState('');
   const [busy, setBusy] = useState(false);
   const savingRef = useRef(new Set<string>());
@@ -158,6 +160,7 @@ export default function Studio({ mode = 'demo', initialView = 'customer', canMan
     } catch (e) { if (requestId >= appliedRefresh.current) setError(e instanceof Error ? e.message : 'Connessione interrotta.'); }
     finally { if (requestId >= appliedRefresh.current) setLoading(false); }
   }, []);
+  useEffect(()=>{if(mode==='demo'&&!loading)revealDemo();},[mode,loading,revealDemo]);
   useEffect(() => { void refresh(); const timer = setInterval(() => void refresh(), 7000); return () => clearInterval(timer); }, [refresh]);
   useEffect(() => { if (!toast) return; const timer = setTimeout(() => setToast(''), 4200); return () => clearTimeout(timer); }, [toast]);
   useEffect(() => { setCart(loadCart()); cartLoaded.current = true; }, []);
