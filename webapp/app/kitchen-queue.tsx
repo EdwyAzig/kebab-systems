@@ -6,8 +6,8 @@ import type { Order } from '../lib/domain';
 import { kitchenAttention, kitchenPickupLabel, kitchenTimer, prepProgress, isScheduledHeld } from '../lib/kitchen';
 import { formatOrderTime, kitchenStatusLabels } from '../lib/order-display';
 
-export default function KitchenQueue({ orders, now, preparationMinutes, savingIds, connected, onOpen, onAccept }: {
-  orders: Order[]; now: number; preparationMinutes: number; savingIds: Set<string>; connected: boolean;
+export default function KitchenQueue({ orders, now, preparationMinutes, savingIds, ticketErrors, connected, onOpen, onAccept }: {
+  orders: Order[]; now: number; preparationMinutes: number; savingIds: Set<string>; connected: boolean; ticketErrors: Record<string, string>;
   onOpen: (order: Order) => void; onAccept: (order: Order) => void;
 }) {
   const demo = useDemo();
@@ -24,8 +24,10 @@ export default function KitchenQueue({ orders, now, preparationMinutes, savingId
         {order.lines.length > 3 && <p className="queue-more-lines">+{order.lines.length - 3} altre righe · apri la comanda</p>}
         {order.lines.some(line => line.omitted.length) && <div className="queue-warning"><AlertCircle size={15} /><span>{order.lines.flatMap(line => line.omitted.map(omit => line.name + ': ' + omit)).join(' · ')}</span></div>}
         {(order.customerNote || order.lines.some(line => line.note)) && <div className="queue-warning note"><MessageSquare size={15} /><span>{[order.customerNote, ...order.lines.filter(line => line.note).map(line => line.name + ': ' + line.note)].filter(Boolean).join(' · ')}</span></div>}
+        {order.requiresAdultAccount && !order.customerAgeVerifiedAt && order.status !== 'collected' && order.status !== 'rejected' && <p className="queue-reminder"><AlertCircle size={14} />Controllo maggiore età al ritiro</p>}
         {reminder && <p className="queue-reminder"><AlertCircle size={14} />{reminder}</p>}
       </button>
+      {ticketErrors[order.id] && <p className="error-text" role="alert">{ticketErrors[order.id]}</p>}
       <footer><span className={order.paymentStatus === 'paid' ? 'paid' : ''}>{paymentLabel(order, demo)}</span>{order.status === 'received' ? <button className="primary" disabled={busy || Boolean(scheduled && order.acknowledgedAt) || Boolean(order.paymentProvider && order.paymentStatus !== 'paid')} onClick={() => onAccept(order)}>{scheduled ? order.acknowledgedAt ? 'Confermato' : 'Conferma' : 'Accetta'}</button> : <button className="queue-detail-action" onClick={() => onOpen(order)}>{order.status === 'preparing' ? 'Apri e completa' : order.status === 'ready' ? 'Controlla ritiro' : 'Dettagli'}<ChevronRight size={17} /></button>}</footer>
     </article>;
   })}</div>;

@@ -11,7 +11,7 @@
 .with-accompaniments .composition-main{position:absolute;left:0;bottom:2%;width:88%;height:70%;z-index:3;transform:scale(min(var(--product-scale,1),1.05))}
 .with-accompaniments .composition-main>img{object-position:center!important}
 .composition-accompaniments{display:contents}
-.composition-item{position:absolute;display:grid;place-items:center;min-height:0;animation:composition-enter .25s var(--ease);pointer-events:none}
+.composition-item{position:absolute;display:grid;place-items:center;min-height:0;pointer-events:none}
 .composition-side{right:calc(var(--accompaniment-index,0)*4%);bottom:calc(7% + var(--accompaniment-index,0)*3%);width:45%;height:60%;z-index:2}
 .composition-drink{left:calc(46% - var(--accompaniment-index,0)*5%);bottom:23%;width:28%;height:74%;z-index:1}
 .composition-drink.is-bottle{left:calc(48% - var(--accompaniment-index,0)*5%);width:30%;height:76%;bottom:22%}
@@ -23,8 +23,9 @@
 .cart-line-image .product-composition{background:#f7f8fa;border-radius:12px;overflow:hidden}
 .cart-line-image .composition-scene{padding:3%}
 .menu-model-image>.product-composition{height:100%;pointer-events:none}
+.product-composition.with-details .composition-item{animation:composition-enter .25s var(--ease)}
 @keyframes composition-enter{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.composition-main{transition:none}.composition-item{animation:none}}
+@media(prefers-reduced-motion:reduce){.composition-main{transition:none}.product-composition.with-details .composition-item{animation:none}}
 
 .pizza-composition.with-accompaniments:not(.has-side) .composition-main{left:-2%;bottom:0;width:90%;height:85%}
 .pizza-composition.with-accompaniments:not(.has-side) .composition-drink{left:65%;width:26%;height:70%;bottom:25%}

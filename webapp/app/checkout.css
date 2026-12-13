@@ -202,6 +202,31 @@
   color: #9aa3b2;
 }
 
+.checkout-customer-account p {
+  margin: 0 0 12px;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.checkout-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.checkout-account-actions p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.checkout-account-actions svg {
+  flex-shrink: 0;
+}
+
 .checkout-remember {
   display: flex;
   align-items: center;

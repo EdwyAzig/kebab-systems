@@ -19,10 +19,13 @@ export async function unseal<T>(value: Envelope): Promise<T> {
   return JSON.parse(new TextDecoder().decode(decrypted)) as T;
 }
 export async function readSecret<T>(ownerId: string, id: string) {
-  const record = await readRecord<Envelope>('vault', `${ownerId}:${id}`, ownerId);
-  return record ? unseal<T>(record.value) : null;
+  return (await readVersionedSecret<T>(ownerId, id))?.value ?? null;
 }
-export async function writeSecret(ownerId: string, id: string, value: unknown) {
+export async function readVersionedSecret<T>(ownerId: string, id: string) {
   const record = await readRecord<Envelope>('vault', `${ownerId}:${id}`, ownerId);
-  await writeRecord('vault', `${ownerId}:${id}`, ownerId, await seal(value), record?.version ?? 0);
+  return record ? { value: await unseal<T>(record.value), version: record.version } : null;
+}
+export async function writeSecret(ownerId: string, id: string, value: unknown, version?: number) {
+  const expected = version ?? (await readRecord<Envelope>('vault', `${ownerId}:${id}`, ownerId))?.version ?? 0;
+  await writeRecord('vault', `${ownerId}:${id}`, ownerId, await seal(value), expected);
 }

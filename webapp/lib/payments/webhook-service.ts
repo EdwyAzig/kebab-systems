@@ -5,6 +5,7 @@ import { withWorkspaceScope } from '../workspace-scope';
 import { providerConfig } from './provider-config';
 import { attemptFor, connection, reconcilePayment } from './payment-service';
 import { paypalBase, paypalToken, providerRequest } from './remote-providers';
+import { boundedBody } from '../request-safety';
 
 export function withPaymentOwner<T>(ownerId: string, action: () => Promise<T>) {
   return withWorkspaceScope({ mode: 'live', ownerId, user: { userId: 'payment-webhook', email: '', displayName: '', fullName: null }, authenticated: false, role: 'customer' }, action);
@@ -13,7 +14,7 @@ export async function stripeWebhook(request: Request) {
   const config = await providerConfig('stripe'); const signature = request.headers.get('stripe-signature');
   if (!config?.secretKey || !config.webhookSecret) throw new BusinessError('Webhook non configurato.', 503);
   if (!signature) throw new BusinessError('Firma assente.', 400);
-  const raw = await request.text(); if (raw.length > 1000000) throw new BusinessError('Richiesta troppo grande.', 413);
+  const raw = new TextDecoder().decode(await boundedBody(request, 1_000_000));
   const stripe = new Stripe(config.secretKey, { httpClient: Stripe.createFetchHttpClient() });
   let event: Stripe.Event;
   try { event = await stripe.webhooks.constructEventAsync(raw, signature, config.webhookSecret); } catch { throw new BusinessError('Firma non valida.', 400); }

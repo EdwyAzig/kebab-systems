@@ -28,9 +28,10 @@ import type { CustomerData } from './business-client';
 import { businessSettings } from '../lib/business-settings';
 import { serviceOpen } from '../lib/service-calendar';
 import { SettingField } from './business-ui';
+import CheckoutAccount from './checkout-account';
 
 async function placeOrder(payload: Record<string, unknown>) {
-  const response = await fetch(apiUrl('studio'), {
+  const response = await fetch(apiUrl('studio', payload.channel === 'counter' ? { area: 'kitchen' } : {}), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ action: 'order', order: payload }),
@@ -62,6 +63,7 @@ export default function CheckoutPage({
   const demo = useDemo();
   const [onlineOptions, setOnlineOptions] = useState<{ id: string; mode: 'test' | 'live' }[]>([]);
   const [paymentProvider, setPaymentProvider] = useState('');
+  const [accountVerified, setAccountVerified] = useState(false);
   useEffect(() => { if (!demo) void fetch(apiUrl('order-payment')).then(r => r.json()).then(b => setOnlineOptions((b as { options?: { id: string; mode: 'test' | 'live' }[] }).options ?? [])).catch(() => {}); }, [demo]);
   const [name, setName] = useState(() => {
     if (counterMode) return 'Cliente al banco';
@@ -110,25 +112,27 @@ export default function CheckoutPage({
   const total = Math.max(0, subtotal - (coupon?.discountCents ?? 0));
   const productCount = cart.reduce((sum, line) => sum + line.quantity, 0);
   const unavailable = lines.some((line) => !line);
+  const requiresAccount = !demo && !counterMode && lines.some(line => line?.containsBeer);
   const nameValid = name.trim().length > 0 && name.trim().length <= 50;
   const asapAvailable = !businessSettings(settings).schedule.enabled || (serviceOpen(settings) && serviceOpen(settings, new Date(Date.now() + settings.preparationMinutes * 60000)));
   const slotValid = mode === 'asap' ? asapAvailable : listAvailableSlots(settings, orders).some(slot => slot.startIso === selectedSlot);
   const paymentError = paymentProvider && total < 50 ? 'Per questo importo scegli il pagamento al ritiro.' : !paymentProvider && (!paymentRules.payAtPickup || (!paymentRules.cashAtPickup && !paymentRules.cardAtPickup)) ? 'Il locale non ha un pagamento disponibile per nuovi ordini.' : paymentRules.minimumOrderCents > subtotal ? `Spesa minima del locale: ${euro(paymentRules.minimumOrderCents)}.` : !paymentProvider && paymentRules.maximumPickupCents > 0 && total > paymentRules.maximumPickupCents ? `Il limite per il pagamento al ritiro è ${euro(paymentRules.maximumPickupCents)}. Contatta il locale per un ordine più grande.` : '';
-  const nextRequired = unavailable ? 'cart' : !slotValid ? 'pickup' : !nameValid ? 'name' : null;
+  const nextRequired = unavailable ? 'cart' : requiresAccount && !accountVerified ? 'account' : !slotValid ? 'pickup' : !nameValid ? 'name' : null;
   const canConfirm =
     cart.length > 0 &&
     !nextRequired &&
     settings.acceptingOrders &&
     !paymentError &&
     !busy;
-  const actionLabel = paymentError ? 'Ordine non disponibile' : busy ? 'Conferma in corso…' : !settings.acceptingOrders ? 'Ordini in pausa' : nextRequired === 'cart' ? 'Controlla i prodotti' : nextRequired === 'pickup' ? 'Scegli l’orario' : nextRequired === 'name' ? 'Inserisci il nome' : paymentProvider ? 'Conferma e paga' : 'Conferma ordine';
-  const actionHint = nextRequired === 'cart' ? 'Rimuovi o modifica i prodotti non disponibili.' : nextRequired === 'pickup' ? 'Seleziona un orario disponibile per il ritiro.' : nextRequired === 'name' ? 'Serve un nome per chiamarti al banco.' : demo ? 'Ordine di prova · pagamento al ritiro.' : paymentProvider ? 'Pagamento sicuro sul sito del fornitore.' : 'Paghi quando ritiri.';
+  const actionLabel = paymentError ? 'Ordine non disponibile' : busy ? 'Conferma in corso…' : !settings.acceptingOrders ? 'Ordini in pausa' : nextRequired === 'cart' ? 'Controlla i prodotti' : nextRequired === 'account' ? 'Accedi per continuare' : nextRequired === 'pickup' ? 'Scegli l’orario' : nextRequired === 'name' ? 'Inserisci il nome' : paymentProvider && !requiresAccount ? 'Conferma e paga' : 'Conferma ordine';
+  const actionHint = nextRequired === 'cart' ? 'Rimuovi o modifica i prodotti non disponibili.' : nextRequired === 'account' ? 'Verifica l’email per ordinare birra.' : nextRequired === 'pickup' ? 'Seleziona un orario disponibile per il ritiro.' : nextRequired === 'name' ? 'Serve un nome per chiamarti al banco.' : demo ? 'Ordine di prova · pagamento al ritiro.' : paymentProvider ? requiresAccount ? 'Puoi pagare online dopo il controllo del locale.' : 'Pagamento sicuro sul sito del fornitore.' : 'Paghi quando ritiri.';
 
-  function reveal(target: 'name' | 'pickup' | 'cart') {
-    const element = target === 'name' ? nameRef.current : target === 'pickup' ? pickupRef.current : summaryRef.current;
+  function reveal(target: 'name' | 'pickup' | 'cart' | 'account') {
+    const element = target === 'name' ? nameRef.current : target === 'pickup' ? pickupRef.current : target === 'account' ? document.getElementById('checkout-customer-account') : summaryRef.current;
     element?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     if (target === 'name') nameRef.current?.focus({ preventScroll: true });
     else if (target === 'pickup') pickupRef.current?.querySelector<HTMLButtonElement>('[role="option"], [role="radio"]')?.focus({ preventScroll: true });
+    else if (target === 'account') element?.querySelector('input')?.focus({ preventScroll: true });
     else summaryRef.current?.focus({ preventScroll: true });
   }
 
@@ -163,6 +167,7 @@ export default function CheckoutPage({
     if (!settings.acceptingOrders) { setError('Il locale ha messo in pausa gli ordini.'); return; }
     if (paymentError) { setError(paymentError); return; }
     if (unavailable) { setError('Controlla i prodotti non più disponibili.'); reveal('cart'); return; }
+    if (requiresAccount && !accountVerified) { reveal('account'); return; }
     if (!slotValid) {
       setError(selectedSlot ? 'Questo orario non è più disponibile. Scegline un altro.' : 'Scegli un orario di ritiro.');
       reveal('pickup');
@@ -290,6 +295,7 @@ export default function CheckoutPage({
 
       <form id="checkout-form" className="checkout-layout" onSubmit={submit}>
         <div className="checkout-main">
+          {requiresAccount && <CheckoutAccount onChange={setAccountVerified} />}
           <section className="checkout-section" ref={pickupRef}>
             <h2 className="checkout-section-title">
               <Store size={18} aria-hidden="true" />
@@ -347,7 +353,7 @@ export default function CheckoutPage({
               </p>
             ) : (
               <p id="checkout-name-hint" className="checkout-field-hint">
-                Non è necessario registrarsi.
+                {requiresAccount ? 'Il personale userà questo nome per chiamarti al ritiro.' : 'Non è necessario registrarsi.'}
               </p>
             )}
             {!counterMode && (

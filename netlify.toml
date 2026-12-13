@@ -23,11 +23,13 @@
   KEBAB_HOST = "netlify"
   KEBAB_DEMO_MODE = "public"
   KEBAB_PERSISTENCE = "blobs"
+  REBITES_DATA_ENV = "preview"
 
 [context.branch-deploy.environment]
   KEBAB_HOST = "netlify"
   KEBAB_DEMO_MODE = "public"
   KEBAB_PERSISTENCE = "blobs"
+  REBITES_DATA_ENV = "preview"
 
 # Obbligatorio con app in sottocartella: senza questo il deploy “passa” ma il sito dà 404.
 [[plugins]]
@@ -37,5 +39,7 @@
   for = "/*"
   [headers.values]
     Content-Security-Policy = "frame-ancestors 'self' https://reflaxel.com https://www.reflaxel.com"
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; report-uri /api/ops/csp"
+    Strict-Transport-Security = "max-age=31536000"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"

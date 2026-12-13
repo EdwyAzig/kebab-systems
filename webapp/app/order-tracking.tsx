@@ -1,4 +1,5 @@
 'use client';
+import { useState } from 'react';
 import { useDemo } from './workspace-client';
 import { paymentLabel } from '../lib/payment-display';
 
@@ -43,6 +44,10 @@ export default function OrderTrackingPage({
   onToggleReadySound?: () => void;
 }) {
   const demo = useDemo();
+  const [observedStep, setObservedStep] = useState({ orderId: order.id, status: order.status, changed: false });
+  if (observedStep.orderId !== order.id || observedStep.status !== order.status) {
+    setObservedStep({ orderId: order.id, status: order.status, changed: observedStep.orderId === order.id });
+  }
   const position = trackingSteps.indexOf(order.status);
   const late = isPickupLate(order);
   const pickupDigits = pickupLabel(order).replace(/^#/, '');
@@ -58,7 +63,7 @@ export default function OrderTrackingPage({
         <OrderStatusBadge status={order.status} />
       </header>
 
-      {order.paymentProvider && unpaid && <OrderPayment order={order} autoStart={freshlyConfirmed}/>}
+      {order.paymentProvider && unpaid && order.status !== 'rejected' && <OrderPayment key={order.id} order={order} autoStart={freshlyConfirmed}/>}
       {showSound && (
         <button
           type="button"
@@ -85,17 +90,19 @@ export default function OrderTrackingPage({
           <span>Il tuo numero di ritiro</span>
           <strong>{pickupDigits}</strong>
           <small>{order.status === 'ready' ? 'Mostra questo numero al personale' : 'Lo comunicherai al banco al ritiro'}</small>
+          {!order.paymentProvider && order.requiresAdultAccount && !order.customerAgeVerifiedAt && order.status !== 'collected' && <small>Porta un documento per il controllo della maggiore età.</small>}
         </div>
       )}
 
       {order.status !== 'rejected' && (
         <ol className="order-tracking-steps">
           {trackingSteps.map((step, index) => {
-            const done = order.status === 'rejected' ? false : position >= 0 && index <= position;
+            const done = index <= position;
+            const current = index === position;
             const stamp = order.statusAt?.[step];
             return (
-              <li key={step} className={done ? 'complete' : ''}>
-                <span className="step-dot">{done && index < position ? <Check size={12} /> : null}</span>
+              <li key={step} className={done ? 'complete' : ''} aria-current={current ? 'step' : undefined}>
+                <span className={current && observedStep.changed ? 'step-dot is-updated' : 'step-dot'}>{done && !current ? <Check size={12} /> : null}</span>
                 <div>
                   <strong>{shortStep(step)}</strong>
                   <small>{stamp ? formatOrderTime(stamp) : '—'}</small>

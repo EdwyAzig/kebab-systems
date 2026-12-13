@@ -1001,6 +1001,41 @@
       ],
       "evidence": "docs/rebites-demo-entrance.md; TypeScript e build Next.js; collaudo browser desktop/320 px, primo caricamento, errore API, attesa lunga e movimento ridotto (2026-12-09)",
       "blocker": ""
+    },
+    {
+      "id": "DES-018",
+      "title": "Rifinire il movimento nelle viste REBITES",
+      "milestone": "M2",
+      "status": "done",
+      "dependsOn": [
+        "DES-002",
+        "QA-004",
+        "DES-017"
+      ],
+      "acceptance": [
+        "Menù e dati operativi leggibili subito, con riepilogo del riordino senza attese simulate",
+        "Dialoghi interrompibili con focus restituito, feedback coerente e preferenza movimento ridotto rispettata",
+        "Animazioni selezionate verificate nel browser e controllo finale delle prestazioni documentato"
+      ],
+      "evidence": "docs/02-design.md. 137 test prodotto, TypeScript e build Vinext superati. Chrome con dati sintetici e viewport da 320, 390, 768 e 1440 px: schede ferme, dialoghi con Escape e ripristino del focus, riordino immediato, totale leggibile, timer distinti per avvisi identici, ricerca e salti di categoria. Verificati cambi effettivi nel ritiro, nuove comande senza replica al refresh e cambi passo avanti/indietro; movimento ridotto rispettato. Barra mobile: da 59 a 10 ricalcoli del layout in cinque cicli, Chrome emulato a 390 px con CPU rallentata 4×.",
+      "blocker": ""
+    },
+    {
+      "id": "QA-005",
+      "title": "Collaudare sicurezza e continuità del primo pilota REBITES",
+      "milestone": "M2",
+      "status": "doing",
+      "dependsOn": [
+        "QA-004",
+        "DES-017"
+      ],
+      "acceptance": [
+        "Due locali isolati con accessi individuali, aggiornamento cucina e tentativi ripetuti senza duplicati",
+        "Prova di recupero su copia e test di carico con dati sintetici e soglie registrate",
+        "Verifica dello staging ospitato su due dispositivi, TLS dei sottodomini, email Auth, Stripe sandbox e rollback"
+      ],
+      "evidence": "D46; operations/pilota-rebites.md. Verifica automatizzata locale con due locali, Postgres isolato, gestione permessi con revoca, secondo fattore con Auth sintetico, ordine e pagamento separati, ripristino e prova k6. Audit runtime npm senza segnalazioni dopo gli aggiornamenti. GitHub ora invia avvisi dipendenze.",
+      "blocker": "Restano staging ospitato distinto, due telefoni fisici, collaudo degli account Stripe/Supabase di prova e ripristino di un backup del fornitore."
     }
   ]
 }

@@ -4,6 +4,7 @@ import type { CartLine, Order } from './domain';
 import { BusinessError, businessSettings } from './business-settings';
 import { loyaltySnapshot, promotionDiscount } from './business-domain';
 import { emptyVenueState, mutateVenue, venueState } from './customer-service';
+import { workspaceScope } from './workspace-scope';
 
 export type BusinessOrderInput = { lines: CartLine[]; customerId?: string; promotionCode?: string; rewardCode?: string; paymentProvider?: Order['paymentProvider']; key: string };
 export async function quoteBenefits(ownerId: string, settings: Settings, data: BusinessOrderInput, orders: Order[]) {
@@ -31,8 +32,21 @@ export async function quoteBenefits(ownerId: string, settings: Settings, data: B
   }
   return { lines: base.lines, ...priced, ...(rewardCode ? { rewardCode } : {}), ...(data.customerId ? { customerId: data.customerId } : {}), loyalty: loyaltySnapshot(settings, priced.totalCents, data.customerId) };
 }
-export async function claimBenefits(ownerId: string, settings: Settings, data: BusinessOrderInput, orders: Order[]) {
-  await quoteBenefits(ownerId, settings, data, orders);
+type PlacementInput = BusinessOrderInput & { channel?: Order['channel']; accessCustomerId?: string };
+
+export async function quoteOrderForPlacement(ownerId: string, settings: Settings, data: PlacementInput, orders: Order[]) {
+  const priced = await quoteBenefits(ownerId, settings, data, orders);
+  const scope = workspaceScope();
+  const staffCounterOrder = data.channel === 'counter' && scope?.role !== 'customer';
+  const requiresAdultAccount = scope?.mode === 'live' && !staffCounterOrder && priced.lines.some(line => line.containsBeer);
+  if (requiresAdultAccount && (!scope?.authenticated || !data.accessCustomerId)) {
+    throw new BusinessError('Accedi con un’email verificata per ordinare birra.', 401);
+  }
+  return { ...priced, requiresAdultAccount: requiresAdultAccount || undefined };
+}
+
+export async function claimBenefits(ownerId: string, settings: Settings, data: PlacementInput, orders: Order[]) {
+  await quoteOrderForPlacement(ownerId, settings, data, orders);
   if (!data.promotionCode && !data.rewardCode) return;
   await mutateVenue(ownerId, state => {
     if (data.promotionCode) {

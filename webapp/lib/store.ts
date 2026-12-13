@@ -3,7 +3,7 @@ import type { Settings } from './catalog';
 import type { CartLine, Order, OrderStatus, PaymentStatus } from './domain';
 import { claimBenefits, releaseBenefits } from './order-benefits';
 
-type StoreModule = typeof import('./store-blobs');
+type StoreModule = Omit<typeof import('./store-blobs'), 'readExistingSettings'>;
 
 async function backend(): Promise<StoreModule> {
   if (useBlobPersistence()) return import('./store-blobs');
@@ -21,6 +21,11 @@ export async function saveSettings(ownerId: string, value: Settings) {
 
 export async function listOrders(ownerId: string): Promise<Order[]> {
   return (await backend()).listOrders(ownerId);
+}
+
+export async function findOrder(ownerId: string, id: string) {
+  if (useSupabasePersistence()) return (await import('./store-supabase')).findOrder(ownerId, id);
+  return (await listOrders(ownerId)).find(order => order.id === id);
 }
 
 export async function createOrder(
@@ -62,7 +67,7 @@ export async function updateOrder(
   options?: import('./order-transition').TransitionOptions,
 ) {
   const module = await backend();
-  const order = next === 'rejected' ? (await module.listOrders(ownerId)).find(order => order.id === id) : undefined;
+  const order = next === 'rejected' ? await findOrder(ownerId, id) : undefined;
   await module.updateOrder(ownerId, id, next, version, rejectionReason, options);
   if (order?.idempotencyKey) await releaseBenefits(ownerId, { lines: [], key: order.idempotencyKey, promotionCode: order.promotionCode, rewardCode: order.rewardCode });
 }

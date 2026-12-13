@@ -1,5 +1,16 @@
 /** Hosting runtime helpers — Netlify public demo vs Cloudflare Sites. */
 import { workspaceScope } from './workspace-scope';
+import { BusinessError } from './business-settings';
+
+export function requireLiveEnvironment() {
+  if (process.env.REBITES_DATA_ENV === 'preview') throw new BusinessError('L’anteprima usa soltanto dati dimostrativi.', 503);
+  if (process.env.REBITES_DATA_ENV !== 'staging') return;
+  const stage = process.env.REBITES_STAGING_PROJECT_REF;
+  const live = process.env.REBITES_LIVE_PROJECT_REF;
+  if (!stage || !live || stage === live || !['https://' + stage + '.supabase.co', 'https://' + stage + '.supabase.co/'].includes(process.env.SUPABASE_URL ?? '')) {
+    throw new BusinessError('L’ambiente di prova richiede un progetto Supabase separato.', 503);
+  }
+}
 
 /** Segnali tipici del runtime Netlify (build e Functions). */
 export function isNetlifyHost() {
@@ -18,6 +29,7 @@ export function isNetlifyHost() {
 export function useSupabasePersistence() {
   if (workspaceScope()?.mode === 'demo') return false;
   if (workspaceScope()?.mode === 'live') return true;
+  if (process.env.REBITES_DATA_ENV === 'staging') return true;
   if (process.env.KEBAB_PERSISTENCE === 'supabase') return true;
   if (process.env.KEBAB_PERSISTENCE === 'blobs' || process.env.KEBAB_PERSISTENCE === 'sql' || process.env.KEBAB_PERSISTENCE === 'd1') {
     return false;

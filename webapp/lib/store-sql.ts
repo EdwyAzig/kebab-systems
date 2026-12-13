@@ -8,7 +8,7 @@ import { DomainError, quote } from './domain';
 import type { CartLine, Order, OrderStatus, PaymentStatus } from './domain';
 import { romeDayKey } from './order-display';
 import { validatePickupChoice } from './pickup-slots';
-import { quoteBenefits } from './order-benefits';
+import { quoteOrderForPlacement } from './order-benefits';
 import { checkPacking, validatePacking } from './business-domain';
 import { BusinessError, businessSettings } from './business-settings';
 
@@ -176,7 +176,7 @@ export async function createOrder(ownerId: string, data: {
   }
   const settings = await loadSettings(ownerId);
   const orders = await listOrders(ownerId);
-  const priced = await quoteBenefits(ownerId, settings, data, orders);
+  const priced = await quoteOrderForPlacement(ownerId, settings, data, orders);
   if (data.expectedTotalCents !== priced.totalCents) throw new DomainError('Il menu è cambiato: aggiorna il carrello prima di confermare.', 409);
   let pickupAt: string;
   try {

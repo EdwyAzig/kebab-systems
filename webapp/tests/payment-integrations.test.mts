@@ -29,12 +29,13 @@ const json = (value: unknown) => Response.json(value);
 const scope = { mode: 'live' as const, ownerId: 'owner-one', user: { userId: 'owner-one', email: 'synthetic@example.test', displayName: 'Prova', fullName: null }, role: 'owner' as const, authenticated: true, slug: 'locale-prova' };
 const order: Order = { id: 'order-one', code: 'A001', pickupNumber: 1, totalCents: 1000, subtotalCents: 1000, discountCents: 0, customerName: 'Prova', createdAt: new Date().toISOString(), pickup: new Date().toISOString(), status: 'received', paymentStatus: 'unpaid', paymentProvider: 'stripe', paymentMode: 'test', version: 1, lines: [], channel: 'web' };
 before(async () => {
+  process.env.REBITES_STRIPE_CHECKOUT = 'test';
   process.env.SUPABASE_URL = 'https://synthetic.supabase.co'; process.env.SUPABASE_SERVICE_ROLE_KEY = 'synthetic-server-key'; process.env.KEBAB_PERSISTENCE = 'supabase'; process.env.PLATFORM_VAULT_KEY = Buffer.alloc(32, 7).toString('base64');
   globalThis.fetch = async (input, init = {}) => {
     const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url); const method = init.method ?? 'GET'; const body = typeof init.body === 'string' ? init.body : ''; calls.push({ host: url.hostname, path: url.pathname, method, body });
     if (url.hostname === 'synthetic.supabase.co') {
       const table = tables[url.pathname.split('/').at(-1)!]; if (!table) throw new Error('Unexpected database table');
-      const filtered = () => table.filter(row => [...url.searchParams].every(([key,v]) => !v.startsWith('eq.') || String(row[key]) === v.slice(3)));
+      const filtered = () => table.filter(row => [...url.searchParams].every(([key,v]) => v.startsWith('eq.') ? String(row[key]) === v.slice(3) : v.startsWith('in.(') ? v.slice(4, -1).split(',').includes(String(row[key])) : true));
       if (method === 'POST') { const data = JSON.parse(body); if (table.some(row => row.id && row.id === data.id)) return Response.json({ code: '23505' }, { status: 409 }); table.push(data); return json([data]); }
       if (method === 'PATCH') { const rows = filtered(); for (const row of rows) Object.assign(row, JSON.parse(body)); return json(rows); }
       const rows = filtered(); return json(new Headers(init.headers).get('accept')?.includes('vnd.pgrst.object') ? rows[0] ?? null : rows);
@@ -67,6 +68,12 @@ after(() => { globalThis.fetch = originalFetch; });
 describe('checkout e conferma con trasporti simulati', () => {
   it('cifra le credenziali e respinge un archivio alterato', async () => { const envelope = await seal({ secret: 'private-test-value' }); assert.equal(JSON.stringify(envelope).includes('private-test-value'), false); assert.deepEqual(await unseal(envelope), { secret: 'private-test-value' }); await assert.rejects(() => unseal({ ...envelope, payload: Buffer.alloc(64).toString('base64') })); });
   it('offre solo i conti del locale corretto', async () => { await withWorkspaceScope(scope, async () => { assert.equal((await paymentOptions('owner-one'))[0]?.id, 'stripe'); assert.deepEqual(await paymentOptions('owner-two'), []); }); });
+  it('blocca Stripe se il locale deve ancora verificare il cliente', async () => {
+    const pending: Order = { ...order, id: 'beer-order', requiresAdultAccount: true, accessCustomerId: 'unverified-customer' };
+    const outboundBefore = calls.filter(call => call.host === 'api.stripe.com').length;
+    await withWorkspaceScope(scope, () => assert.rejects(() => startOrderPayment(scope.ownerId, pending, '/locale/locale-prova'), /maggiore età/));
+    assert.equal(calls.filter(call => call.host === 'api.stripe.com').length, outboundBefore);
+  });
   it('usa importi server e riusa il checkout senza creare due addebiti', async () => { await withWorkspaceScope(scope, async () => { const a = await startOrderPayment('owner-one', order, '/locale/locale-prova'); const b = await startOrderPayment('owner-one', order, '/locale/locale-prova'); assert.deepEqual(a, b); assert.equal(calls.filter(c => c.path === '/v1/checkout/sessions' && c.method === 'POST').length, 1); }); });
   it('non conferma importi diversi e non accetta un evento per un altro conto', async () => { await withWorkspaceScope(scope, async () => { stripeTotal = 999; await assert.rejects(() => reconcilePayment('owner-one', 'order-one'), /Importo/); stripeTotal = 1000; const payload = JSON.stringify({ id: 'evt_other', type: 'checkout.session.completed', livemode: false, account: 'acct_other', data: { object: { id: 'cs_one', metadata: { ownerId: 'owner-one', orderId: 'order-one' } } } }); const signature = Stripe.webhooks.generateTestHeaderString({ payload, secret: 'whsec_synthetic' }); await assert.rejects(() => stripeWebhook(new Request('https://app.example.test/api/payments/stripe/webhook', { method: 'POST', headers: { 'stripe-signature': signature }, body: payload })), /non corrispondente/); assert.equal(JSON.parse(String(tables.demo_orders[0].payload)).paymentStatus, 'unpaid'); }); });
   it('rifiuta firme alterate e non marca pagato finché il fornitore è in attesa', async () => { await withWorkspaceScope(scope, async () => { await assert.rejects(() => stripeWebhook(new Request('https://app.example.test/api/payments/stripe/webhook', { method: 'POST', headers: { 'stripe-signature': 't=1,v1=invalid' }, body: '{}' })), /Firma non valida/); stripePaid = false; assert.deepEqual(await reconcilePayment('owner-one', 'order-one'), { status: 'pending' }); assert.equal(JSON.parse(String(tables.demo_orders[0].payload)).paymentStatus, 'unpaid'); stripePaid = true; }); });

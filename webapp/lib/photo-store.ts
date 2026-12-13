@@ -1,4 +1,5 @@
-import { useBlobPersistence } from './runtime';
+import { isNetlifyHost, useBlobPersistence } from './runtime';
+import { liveWorkspace } from './workspace-scope';
 
 export type StoredPhoto = {
   body: ReadableStream | ArrayBuffer | Uint8Array | Blob | string;
@@ -7,11 +8,12 @@ export type StoredPhoto = {
 
 async function netlifyPhotos() {
   const { getStore } = await import('@netlify/blobs');
-  return getStore('menu-photos');
+  const stage = process.env.REBITES_DATA_ENV === 'staging' ? process.env.REBITES_STAGING_PROJECT_REF : undefined;
+  return getStore(liveWorkspace() ? stage ? `staging-menu-photos-${stage}` : 'live-menu-photos' : 'menu-photos');
 }
 
 export async function getPhoto(ownerId: string, id: string): Promise<StoredPhoto | null> {
-  if (useBlobPersistence()) {
+  if (isNetlifyHost() || useBlobPersistence()) {
     const store = await netlifyPhotos();
     const result = await store.getWithMetadata(`${ownerId}/${id}`, { type: 'arrayBuffer' });
     if (!result) return null;
@@ -35,7 +37,7 @@ export async function putPhoto(
   data: Uint8Array,
   contentType: string,
 ): Promise<boolean> {
-  if (useBlobPersistence()) {
+  if (isNetlifyHost() || useBlobPersistence()) {
     const store = await netlifyPhotos();
     const copy = data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength) as ArrayBuffer;
     await store.set(`${ownerId}/${id}`, copy, { metadata: { contentType } });

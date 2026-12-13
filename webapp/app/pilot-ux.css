@@ -18,9 +18,13 @@
 .scheduled-ticket-note{width:100%;padding:10px;background:#edf3fc;color:#315b8d;font-size:.875rem;line-height:1.5;border-radius:8px}.kds-ticket-actions{flex-wrap:wrap}.kds-ticket-number{font-variant-numeric:tabular-nums}.kds-choice-omit{font-weight:800!important;text-transform:uppercase}.queue-warning:not(.note){font-weight:800;text-transform:uppercase}
 .kitchen-attention{padding:10px 14px;gap:10px;margin-bottom:12px}.kitchen-attention p{display:none}.kitchen-attention strong{font-size:.875rem}.kitchen-new-arrivals{font-weight:700}
 @media(max-width:700px){
-  .customer-browse-controls{display:grid;grid-template-rows:1fr;flex-shrink:0;min-height:0;opacity:1;transform:translateY(0);transition:grid-template-rows .24s ease,opacity .2s ease,transform .24s ease}
-  .customer-browse-controls-inner{display:block;min-height:0;overflow:hidden}
-  .customer-browse-controls.is-collapsed{grid-template-rows:0fr;opacity:0;transform:translateY(-14px);pointer-events:none}
+  .customer-menu:not(.is-searching){position:relative}
+  .customer-browse-controls{display:block;flex-shrink:0;background:white;opacity:1;transform:translateY(0);transition:opacity .2s ease,transform .24s ease}
+  .customer-menu:not(.is-searching) .customer-browse-controls{position:absolute;inset:0 0 auto;z-index:2}
+  .customer-browse-controls-inner{display:block}
+  .customer-browse-controls.is-collapsed{opacity:0;transform:translateY(-100%);pointer-events:none}
+  .customer-menu:not(.is-searching) .customer-menu-results{padding-top:calc(4px + var(--browse-height,120px))}
+  .customer-menu:not(.is-searching) .customer-browse-controls:not(.is-collapsed) ~ .customer-menu-workspace .customer-menu-results{scroll-padding-top:var(--browse-height,120px)}
   .customer-category-chips{display:flex;gap:6px;overflow-x:auto;flex-shrink:0;overscroll-behavior-x:contain;scrollbar-width:none;padding:7px 10px;border-bottom:1px solid var(--line);background:white}
   .customer-category-chips button{flex-shrink:0;min-height:42px;padding:8px 14px;border:1px solid #e6e8ed;border-radius:24px;font-size:.875rem;font-weight:650;white-space:nowrap;color:#515865}
   .customer-category-chips button[aria-current]{background:var(--orange-soft);border-color:#eec6ad;color:var(--orange)}

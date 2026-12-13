@@ -10,6 +10,10 @@ export function apiUrl(resource: string, query: Record<string, string> = {}) {
   const demo = path === '/demo' || path.startsWith('/demo/');
   const params = new URLSearchParams(query);
   if (match) params.set('venue', match[1]);
+  else if (path === '/gestione' && typeof window !== 'undefined') {
+    const slug = new URLSearchParams(window.location.search).get('locale');
+    if (slug) params.set('venue', slug);
+  }
   const suffix = params.toString();
   return `/api/${live ? 'live/' : demo ? 'demo/' : ''}${resource}${suffix ? `?${suffix}` : ''}`;
 }

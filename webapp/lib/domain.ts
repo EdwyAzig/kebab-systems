@@ -4,13 +4,16 @@ import { optionIcons } from './option-config.ts';
 import { resolveFriesGroup } from './menu-editing.ts';
 import { isValidServiceTime, parseServiceMinutes } from './pickup-slots.ts';
 import { validateBusinessSettings } from './business-settings.ts';
+import { isBeerOption, isBeerProduct } from './beer.ts';
 export class DomainError extends Error { status: number; constructor(message: string, status = 400) { super(message); this.status = status; } }
 export type CartLine = { productId: string; quantity: number; selections: Record<string, string[]>; note: string };
-export type OrderLine = CartLine & { name: string; unitPriceCents: number; totalCents: number; choices: string[]; omitted: string[]; allergens: AllergenId[]; mayContain: AllergenId[]; allergensConfirmed: boolean };
+export type OrderLine = CartLine & { name: string; unitPriceCents: number; totalCents: number; choices: string[]; omitted: string[]; allergens: AllergenId[]; mayContain: AllergenId[]; allergensConfirmed: boolean; containsBeer?: boolean };
 export type OrderStatus = 'received' | 'preparing' | 'ready' | 'collected' | 'rejected';
 export type PaymentStatus = 'unpaid' | 'paid' | 'refunded';
 /** Customer order. Preparation (`status`) and payment (`paymentStatus`) stay independent. */
 export type Order = {
+  requiresAdultAccount?: boolean;
+  customerAgeVerifiedAt?: string;
   acknowledgedAt?: string;
   collection?: { at: string; mode: 'paid' | 'unpaid_override'; reason?: string };
   accessCustomerId?: string;
@@ -65,6 +68,7 @@ export function priceLine(settings: Settings, input: CartLine): OrderLine {
   fail(Object.keys(input.selections).every((id) => product.optionGroups.some((g) => g.id === id)), 'Gruppo di opzioni sconosciuto.');
   fail(typeof input.note === 'string' && input.note.length <= 160, 'La nota può contenere al massimo 160 caratteri.');
   let unitPriceCents = product.priceCents;
+  let containsBeer = isBeerProduct(product);
   const choices: string[] = [], omitted: string[] = [];
   const contains = new Set<AllergenId>(product.allergens);
   for (const group of product.optionGroups) {
@@ -74,6 +78,7 @@ export function priceLine(settings: Settings, input: CartLine): OrderLine {
       const option = group.options.find((o) => o.id === id);
       fail(option && option.enabled !== false, 'Una delle opzioni non è disponibile.');
       unitPriceCents += option.priceCents;
+      containsBeer ||= isBeerOption(option, group.id === 'drink');
       choices.push(option.name);
       for (const allergen of option.allergens) contains.add(allergen);
     }
@@ -83,7 +88,7 @@ export function priceLine(settings: Settings, input: CartLine): OrderLine {
     }
   }
   fail(Number.isSafeInteger(unitPriceCents) && unitPriceCents >= 50, 'Il totale del prodotto non è valido.');
-  return { ...input, name: product.name, unitPriceCents, totalCents: unitPriceCents * input.quantity, choices, omitted, allergens: [...contains], mayContain: product.mayContain, allergensConfirmed: product.allergensConfirmed };
+  return { ...input, name: product.name, unitPriceCents, totalCents: unitPriceCents * input.quantity, choices, omitted, allergens: [...contains], mayContain: product.mayContain, allergensConfirmed: product.allergensConfirmed, containsBeer: containsBeer || undefined };
 }
 export function quote(settings: Settings, lines: CartLine[]) {
   fail(settings.acceptingOrders, 'Gli ordini sono momentaneamente in pausa.', 409);

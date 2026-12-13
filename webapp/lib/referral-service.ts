@@ -44,7 +44,7 @@ export function customerReferral(referral: StoredReferral, presentation?: Referr
 export async function programSummary(user: ChatGPTUser, customerId?: string, manage = false, ownerId = user.userId) {
   const { scope } = programContext(user);
   const program = await readProgram(scope);
-  const canReview = demoIdentity(user) || process.env.PLATFORM_ADMIN_USER_ID === user.userId;
+  const canReview = demoIdentity(user) || (await import('./live-auth')).isPlatformAdmin(user);
   return {
     referrals: program.referrals.flatMap(r => { const own=referralPresentations(r).find(item=>item.customerId===customerId&&item.ownerId===ownerId);return own ? [customerReferral(r,own)] : r.customerId===customerId&&r.ownerId===ownerId ? [customerReferral(r)] : []; }),
     directory: [...program.leads.filter(l => !l.referralId).map(l => ({ id: l.id, restaurantName: l.restaurantName, city: l.city, address: l.address, status: 'pending' as const, stage: 'interested' as const })), ...[...new Map(program.referrals.map(r => [r.businessKey ?? r.id, r])).values()].map(directoryEntry)].slice(-200),
@@ -104,7 +104,7 @@ export async function submitMerchant(user: ChatGPTUser | null, body: Record<stri
   });
 }
 export async function updateReferral(user: ChatGPTUser, body: Record<string, unknown>) {
-  if (!demoIdentity(user) && process.env.PLATFORM_ADMIN_USER_ID !== user.userId) throw new BusinessError('Operazione riservata alla piattaforma.', 403);
+  if (!demoIdentity(user) && !(await import('./live-auth')).isPlatformAdmin(user)) throw new BusinessError('Operazione riservata alla piattaforma.', 403);
   const { scope, demo } = programContext(user);
   // La verifica manuale serve al collaudo; la produzione dovrà usare eventi di fatturazione verificati.
   if (!demo) throw new BusinessError('Collega prima gli eventi verificati dell’abbonamento.', 501);

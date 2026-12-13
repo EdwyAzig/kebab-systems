@@ -6,7 +6,7 @@ import { DomainError, quote } from './domain';
 import type { CartLine, Order, OrderStatus, PaymentStatus } from './domain';
 import { romeDayKey } from './order-display';
 import { validatePickupChoice } from './pickup-slots';
-import { quoteBenefits } from './order-benefits';
+import { quoteOrderForPlacement } from './order-benefits';
 import { checkPacking, validatePacking } from './business-domain';
 import { BusinessError, businessSettings } from './business-settings';
 
@@ -48,14 +48,13 @@ function hydrateOrder(row: StoredOrder): Order {
 }
 
 export async function loadSettings(ownerId: string): Promise<Settings> {
-  const raw = await settingsStore().get(ownerId, { type: 'text' });
-  if (!raw) {
+  const settings = await readExistingSettings(ownerId);
+  if (!settings) {
     const { buildDemoSeedSettings } = await import('./demo-seed');
     const seeded = buildDemoSeedSettings();
     await saveSettings(ownerId, seeded);
     return seeded;
   }
-  const settings = mergeStoredSettings(JSON.parse(raw) as Settings);
   const { looksLikeFullStarterMenu, buildDemoSeedSettings } = await import('./demo-seed');
   if (looksLikeFullStarterMenu(settings)) {
     const seeded = buildDemoSeedSettings();
@@ -63,6 +62,11 @@ export async function loadSettings(ownerId: string): Promise<Settings> {
     return seeded;
   }
   return settings;
+}
+
+export async function readExistingSettings(ownerId: string): Promise<Settings | null> {
+  const raw = await settingsStore().get(ownerId, { type: 'text' });
+  return raw ? mergeStoredSettings(JSON.parse(raw) as Settings) : null;
 }
 
 export async function saveSettings(ownerId: string, value: Settings) {
@@ -183,7 +187,7 @@ export async function createOrder(
     return hydrateOrder(existing);
   }
   const settings = await loadSettings(ownerId);
-  const priced = await quoteBenefits(ownerId, settings, data, rows.map(hydrateOrder));
+  const priced = await quoteOrderForPlacement(ownerId, settings, data, rows.map(hydrateOrder));
   if (data.expectedTotalCents !== priced.totalCents) {
     throw new DomainError('Il menu è cambiato: aggiorna il carrello prima di confermare.', 409);
   }

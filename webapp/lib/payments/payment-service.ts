@@ -6,6 +6,7 @@ import { readRecord, writeRecord } from '../platform-store';
 import { providerConfig, publicProviderSetup, type ProviderId } from './provider-config';
 import { readSecret } from '../server-vault';
 import { workspaceScope } from '../workspace-scope';
+import { requireAdultCustomer } from '../customer-age';
 
 export type PaymentAttempt = { id: string; ownerId: string; orderId: string; provider: ProviderId; remoteId: string; checkoutUrl: string; amountCents: number; currency: 'EUR'; mode: 'test' | 'live'; status: 'creating' | 'pending' | 'paid' | 'refunded' | 'failed'; createdAt: string };
 export type MerchantConnection = { provider: ProviderId; mode: 'test' | 'live'; status: 'onboarding' | 'ready' | 'revoked'; accountId?: string; profileId?: string; accessToken?: string; refreshToken?: string; expiresAt?: number; merchantId?: string; updatedAt: string };
@@ -15,11 +16,14 @@ export async function connection(ownerId: string, provider: ProviderId) {
   return null;
 }
 export async function paymentOptions(ownerId: string) {
+  const release = process.env.REBITES_STRIPE_CHECKOUT;
+  if (release !== 'test' && release !== 'live') return [];
+  if (release === 'live' && process.env.REBITES_DATA_ENV === 'staging') return [];
   const selected = businessSettings(await loadSettings(ownerId)).payments.providers;
-  return (await Promise.all((['stripe', 'mollie', 'paypal'] as const).map(async provider => {
-    const [merchant, config] = await Promise.all([connection(ownerId, provider), providerConfig(provider)]);
-    return { id: provider, mode: config?.mode, ready: Boolean(selected.includes(provider) && config && publicProviderSetup(provider, config).configured && merchant?.mode === config.mode && merchant.status === 'ready') };
-  }))).filter(option => option.ready);
+  if (!selected.includes('stripe')) return [];
+  const [merchant, config] = await Promise.all([connection(ownerId, 'stripe'), providerConfig('stripe')]);
+  if (!config || config.mode !== release || merchant?.mode !== release || merchant.status !== 'ready' || !publicProviderSetup('stripe', config).configured) return [];
+  return [{ id: 'stripe' as const, mode: release, ready: true }];
 }
 export async function attemptFor(ownerId: string, orderId: string) { return readRecord<PaymentAttempt>('order-payment', `${ownerId}:${orderId}`, ownerId); }
 function safeCheckoutUrl(value: string, provider: ProviderId) {
@@ -27,9 +31,11 @@ function safeCheckoutUrl(value: string, provider: ProviderId) {
   if (url.protocol !== 'https:' || !hosts[provider].some(host => url.hostname === host || url.hostname.endsWith(`.${host}`))) throw new BusinessError('Il fornitore ha restituito un collegamento non valido.', 502);
   return value;
 }
-export async function startOrderPayment(ownerId: string, order: Order, returnPath: string) {
+export async function startOrderPayment(ownerId: string, order: Order, returnPath: string, returnOrigin?: string) {
   if (!order.paymentProvider) throw new BusinessError('Scegli un pagamento online.');
+  await requireAdultCustomer(ownerId, order);
   const provider = order.paymentProvider;
+  if (!(await paymentOptions(ownerId)).some(option => option.id === provider && option.mode === order.paymentMode)) throw new BusinessError('Il pagamento online non è abilitato per questo locale.', 409);
   const [config, merchant] = await Promise.all([providerConfig(provider), connection(ownerId, provider)]);
   if (!config || !merchant || merchant.status !== 'ready' || merchant.mode !== config.mode) throw new BusinessError('Questo pagamento non è disponibile. Il locale deve completare il collegamento.', 409);
   if (workspaceScope()?.mode !== 'live') throw new BusinessError('I pagamenti reali non si attivano nella demo.', 403);
@@ -43,7 +49,7 @@ export async function startOrderPayment(ownerId: string, order: Order, returnPat
   const attempt: PaymentAttempt = previous?.value ?? { id: crypto.randomUUID(), ownerId, orderId: order.id, provider, remoteId: '', checkoutUrl: '', amountCents: order.totalCents, currency: 'EUR', mode: config.mode, status: 'creating', createdAt: new Date().toISOString() };
   if (attempt.provider !== provider || attempt.amountCents !== order.totalCents) throw new BusinessError('Il pagamento non corrisponde all’ordine.', 409);
   const reserved = await writeRecord('order-payment', `${ownerId}:${order.id}`, ownerId, attempt, previous?.version ?? 0);
-  const base = config.publicUrl; const path = returnPath.startsWith('/') && !returnPath.startsWith('//') ? returnPath : '/gestione';
+  const base = returnOrigin ?? config.publicUrl; const path = returnPath.startsWith('/') && !returnPath.startsWith('//') ? returnPath : '/gestione';
   const returnUrl = `${base}${path}${path.includes('?') ? '&' : '?'}ordine=${encodeURIComponent(order.id)}&pagamento=ritorno`;
   let remoteId: string; let checkoutUrl: string;
   if (provider === 'stripe') {
@@ -75,13 +81,14 @@ export async function reconcilePayment(ownerId: string, orderId: string) {
     const intent = typeof session.payment_intent === 'object' ? session.payment_intent : null;
     const charge = intent && typeof intent.latest_charge === 'object' ? intent.latest_charge : null;
     status = charge?.refunded ? 'refunded' : session.payment_status === 'paid' ? 'paid' : 'pending'; amountCents = session.amount_total ?? -1; currency = session.currency ?? '';
-    if (session.metadata?.ownerId !== ownerId || session.metadata?.orderId !== orderId || session.livemode !== (attempt.mode === 'live')) throw new BusinessError('Il pagamento non appartiene a questo ordine.', 409);
+    if (session.id !== attempt.remoteId || session.metadata?.ownerId !== ownerId || session.metadata?.orderId !== orderId || session.livemode !== (attempt.mode === 'live')) throw new BusinessError('Il pagamento non appartiene a questo ordine.', 409);
   } else { const { readProviderPayment } = await import('./remote-providers'); ({ status, amountCents, currency } = await readProviderPayment(attempt, config, merchant)); }
   if (amountCents !== attempt.amountCents || currency.toUpperCase() !== attempt.currency) throw new BusinessError('Importo o valuta del pagamento non corrispondenti.', 409);
   if (status !== 'pending') {
     for (let retry = 0; retry < 4; retry++) {
       const order = (await listOrders(ownerId)).find(item => item.id === orderId); if (!order || order.totalCents !== amountCents || order.paymentProvider !== attempt.provider) throw new BusinessError('Ordine non corrispondente al pagamento.', 409);
       if (order.paymentStatus === status || order.paymentStatus === 'refunded') break;
+      if (status === 'paid') await requireAdultCustomer(ownerId, order);
       try { await updatePaymentStatus(ownerId, orderId, order.version, status); break; } catch (error) { if (retry === 3 || !(error instanceof Error && 'status' in error && error.status === 409)) throw error; }
     }
     const current = await attemptFor(ownerId, orderId); if (current && current.value.status !== 'refunded') await writeRecord('order-payment', `${ownerId}:${orderId}`, ownerId, { ...current.value, status }, current.version);

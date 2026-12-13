@@ -6,7 +6,7 @@ import { DomainError } from './domain';
 import type { CartLine, Order, OrderStatus, PaymentStatus } from './domain';
 import { romeDayKey } from './order-display';
 import { validatePickupChoice } from './pickup-slots';
-import { quoteBenefits } from './order-benefits';
+import { quoteOrderForPlacement } from './order-benefits';
 import { checkPacking, validatePacking } from './business-domain';
 import { BusinessError, businessSettings } from './business-settings';
 
@@ -34,6 +34,26 @@ function hydrateOrder(row: Pick<OrderRow, 'payload' | 'status' | 'version'>): Or
   return { ...order, status: row.status as OrderStatus, version: row.version };
 }
 
+export async function findOrder(ownerId: string, id: string): Promise<Order | undefined> {
+  if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id)) return undefined;
+  const { data, error } = await db().from('demo_orders').select('payload,status,version').eq('id', id).eq('owner_id', ownerId).maybeSingle();
+  if (error) fail(error, 'Ordine non leggibile.');
+  return data ? hydrateOrder(data as OrderRow) : undefined;
+}
+
+export async function ordersForExport(ownerId: string, since: string, until: string) {
+  const orders: Order[] = [];
+  for (let offset = 0; ; offset += 250) {
+    const { data, error } = await db().from('demo_orders').select('payload,status,version').eq('owner_id', ownerId)
+      .gte('created_at', since).lt('created_at', until).order('created_at').order('id').range(offset, offset + 249);
+    if (error) fail(error, 'Esportazione ordini non riuscita.');
+    const batch = data as OrderRow[];
+    orders.push(...batch.map(hydrateOrder));
+    if (batch.length < 250) return orders;
+    if (orders.length >= 10000) throw new DomainError('Seleziona un intervallo più breve.', 413);
+  }
+}
+
 export async function loadSettings(ownerId: string): Promise<Settings> {
   const { data, error } = await db().from('restaurant_settings').select('value').eq('owner_id', ownerId).maybeSingle();
   if (error) fail(error, 'Impostazioni non leggibili da Supabase.');
@@ -56,7 +76,21 @@ export async function saveSettings(ownerId: string, value: Settings) {
   if (error) fail(error, 'Salvataggio impostazioni su Supabase non riuscito.');
 }
 
+export async function initializeSettings(ownerId: string, value: Settings) {
+  const { error } = await db().from('restaurant_settings').upsert({ owner_id: ownerId, value: JSON.stringify(value), updated_at: new Date().toISOString() }, { onConflict: 'owner_id', ignoreDuplicates: true });
+  if (error) fail(error, 'Creazione impostazioni su Supabase non riuscita.');
+}
+
 export async function listOrders(ownerId: string): Promise<Order[]> {
+  if (liveWorkspace()) {
+    const orders = () => db().from('demo_orders').select('payload,status,version').eq('owner_id', ownerId).order('created_at', { ascending: false });
+    const [active, history] = await Promise.all([
+      orders().in('status', ['received', 'preparing', 'ready']).limit(1000),
+      orders().in('status', ['collected', 'rejected']).limit(100),
+    ]);
+    if (active.error || history.error) fail(active.error ?? history.error, 'Ordini non leggibili da Supabase.');
+    return [...(active.data ?? []), ...(history.data ?? [])].map(hydrateOrder).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  }
   let { data: rows, error } = await db()
     .from('demo_orders')
     .select('*')
@@ -64,7 +98,7 @@ export async function listOrders(ownerId: string): Promise<Order[]> {
     .order('created_at', { ascending: false })
     .limit(100);
   if (error) fail(error, 'Ordini non leggibili da Supabase.');
-  if (!rows?.length && !liveWorkspace()) {
+  if (!rows?.length) {
     const { buildDemoSeedOrders } = await import('./demo-seed');
     for (const order of buildDemoSeedOrders()) {
       await db().from('demo_orders').upsert({
@@ -88,10 +122,8 @@ export async function listOrders(ownerId: string): Promise<Order[]> {
   }
   const typed = (rows ?? []) as OrderRow[];
   const orders = typed.map(hydrateOrder);
-  if (!liveWorkspace()) {
-    await backfillPickupNumbers(ownerId, typed, orders);
-    await repairDuplicatePickupNumbers(ownerId, typed, orders);
-  }
+  await backfillPickupNumbers(ownerId, typed, orders);
+  await repairDuplicatePickupNumbers(ownerId, typed, orders);
   return orders;
 }
 
@@ -219,7 +251,7 @@ export async function createOrder(ownerId: string, data: {
   if (snapshotError || !snapshot) fail(snapshotError, 'Impostazioni non disponibili.');
   const settings = mergeStoredSettings(JSON.parse(snapshot.value) as Settings);
   const orders = await listOrders(ownerId);
-  const priced = await quoteBenefits(ownerId, settings, data, orders);
+  const priced = await quoteOrderForPlacement(ownerId, settings, data, orders);
   if (data.expectedTotalCents !== priced.totalCents) throw new DomainError('Il menu è cambiato: aggiorna il carrello prima di confermare.', 409);
   let pickupAt: string;
   try {

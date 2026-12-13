@@ -185,11 +185,6 @@
     margin: auto 0 0;
     border-radius: 26px 26px 0 0;
     border-bottom: 0;
-    animation-name: referral-sheet-enter;
-  }
-
-  .ui-dialog.referral-prompt[data-state='closing'] {
-    animation-name: referral-sheet-exit;
   }
 
   .referral-prompt-card {
@@ -199,34 +194,5 @@
 
   .referral-prompt-card > h2 {
     max-width: none;
-  }
-}
-
-@keyframes referral-sheet-enter {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes referral-sheet-exit {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ui-dialog.referral-prompt,
-  .ui-dialog.referral-prompt[data-state='closing'] {
-    animation: none;
   }
 }

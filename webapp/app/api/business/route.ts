@@ -7,6 +7,7 @@ import { BusinessError, businessSettings } from '../../../lib/business-settings'
 import { customerProfile, customerSummary, saveProfile, saveFavorite, venueState, emptyVenueState, redeemLoyalty, demoIdentity, mutateVenue } from '../../../lib/customer-service';
 import { quoteBenefits } from '../../../lib/order-benefits';
 import { programSummary, readProgram, programContext, submitReferral, updateReferral } from '../../../lib/referral-service';
+import { isPlatformAdmin } from '../../../lib/live-auth';
 export const dynamic = 'force-dynamic';
 function response(body: unknown, status = 200) { return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } }); }
 export async function GET(request: Request): Promise<Response> {
@@ -16,7 +17,7 @@ export async function GET(request: Request): Promise<Response> {
     if (!user) return response({ error: 'Accedi per aprire il profilo.' }, 401);
     const [settings, orders, profile, stored] = await Promise.all([loadSettings(workspaceOwner(user.userId)), listOrders(workspaceOwner(user.userId)), customerProfile(user), venueState(workspaceOwner(user.userId))]);
     const state = stored?.value ?? emptyVenueState();
-    const canReview = demoIdentity(user) || process.env.PLATFORM_ADMIN_USER_ID === user.userId;
+    const canReview = demoIdentity(user) || isPlatformAdmin(user);
     const mode = demoIdentity(user) ? 'demo' : 'sites';
     const manage = new URL(request.url).searchParams.get('area') === 'manage';
     const summary = customerSummary(profile?.value ?? null, settings, orders, state, workspaceOwner(user.userId));
@@ -56,7 +57,6 @@ export async function POST(request: Request): Promise<Response> {
         if (!demoIdentity(user)) throw new BusinessError('Collega prima gli eventi verificati dell’abbonamento.', 501);
         const program = await readProgram(programContext(user).scope);
         if (program.referrals.some(r => r.id === body.id)) return response(await updateReferral(user, body));
-        if (!demoIdentity(user) && process.env.PLATFORM_ADMIN_USER_ID !== user.userId) throw new BusinessError('La verifica dei nuovi abbonamenti è riservata alla piattaforma.', 403);
         const config = businessSettings(settings).referrals;
         if (!config.enabled) throw new BusinessError('Il programma inviti è disattivato.');
         if (!Number.isInteger(body.paidMonths) || body.paidMonths < config.paidMonths || typeof body.evidence !== 'string' || body.evidence.trim().length < 8 || body.evidence.length > 200) throw new BusinessError('Indica mensilità pagate ed evidenza della verifica.');
@@ -74,7 +74,7 @@ export async function POST(request: Request): Promise<Response> {
   } catch (error) {
     if (error instanceof BusinessError || error instanceof DomainError) return response({ error: error.message }, error.status);
     if (error instanceof SyntaxError) return response({ error: 'Richiesta non valida.' }, 400);
-    console.error('Business write failed', error instanceof Error ? error.name : 'UnknownError', error instanceof Error ? error.stack?.split('\n').slice(1, 3).join('\n') : '');
+    console.error('business.write_failed');
     return response({ error: 'Operazione non riuscita. Riprova tra poco.' }, 503);
   }
 }

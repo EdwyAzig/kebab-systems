@@ -8,6 +8,8 @@ export type ChatGPTUser = {
   displayName: string;
   email: string;
   fullName: string | null;
+  assuranceLevel?: 'aal1' | 'aal2';
+  canProvisionVenue?: boolean;
 };
 
 const USER_ID_HEADER = "oai-authenticated-user-id";

@@ -13,9 +13,12 @@ export type { Referral } from './referral-domain';
 import type { Referral } from './referral-domain';
 export type VenueState = { rewards: Reward[]; referrals: Referral[]; claims: { code: string; key: string; createdAt: string }[]; referralRevisions?: Record<string, number> };
 export const emptyVenueState = (): VenueState => ({ rewards: [], referrals: [], claims: [] });
-export async function identityId(user: ChatGPTUser) {
+export async function identityId(user: Pick<ChatGPTUser, 'userId'>) {
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(user.userId));
   return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+export async function orderAccessIds(user: ChatGPTUser, guestUserId?: string) {
+  return Promise.all([identityId(user), ...(guestUserId ? [identityId({ userId: guestUserId })] : [])]);
 }
 export function demoIdentity(_user: ChatGPTUser) { return workspaceScope() ? workspaceScope()!.mode === 'demo' : isPublicDemoAuth(); }
 export async function customerProfile(user: ChatGPTUser) { return readRecord<CustomerProfile>('customer', await identityId(user), user.userId); }

@@ -1,5 +1,9 @@
 # Decisioni e punti aperti
 
+## D46 — Verifica pre-pilota isolata (9 dicembre 2026)
+
+Il primo pilota è asporto con incasso al ritiro. L’accesso cucina si assegna a un account individuale e può essere revocato dal gestore. La piattaforma richiede un account amministratore con secondo fattore. Ordini privati, sottodominio, autorizzazioni, duplicati e riconnessione si verificano su due locali sintetici prima di aprire un locale reale. Lo staging usa un progetto Supabase distinto. Prove ripetibili, misure e verifiche ancora aperte in [Verifica prima del primo locale REBITES](../operations/pilota-rebites.md).
+
 ## D45 — Accesso su bites.reflaxel.com (8 dicembre 2026)
 
 La radice di REBITES presenta il modulo di accesso con email, password e controllo di visibilità. Le sessioni valide entrano in `/gestione`. La demo si apre direttamente con `/demo`. Su computer il modulo è a sinistra. Sullo stesso fondo neutro, tre schede a destra illustrano menù, cucina e ritiro con una sequenza di circa tre secondi. Il movimento ridotto mostra le schede ferme. Sui telefoni il modulo occupa una colonna. I sottodomini dei locali continuano ad aprire i rispettivi menù pubblici con la regola D42.

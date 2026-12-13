@@ -1,4 +1,5 @@
 'use client';
+import {useDemo} from './workspace-client';
 
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -13,19 +14,19 @@ export default function CustomerMenu({ items, categories, loading, onSelect, onI
   items: Product[]; categories: Category[]; loading: boolean; onSelect: (id: string) => void;
   onInfo: () => void; onCredits: () => void; cart: ReactNode;
 }) {
+  const demo=useDemo();
   const [activeId, setActiveId] = useState('');
   const [query, setQuery] = useState('');
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [jumpTarget, setJumpTarget] = useState<string | null>(null);
   const [controlsHidden, setControlsHidden] = useState(false);
   const controlsRef = useRef<HTMLDivElement>(null);
+  const controlsHeight = useRef(0);
   const holdControlsUntil = useRef(0);
   const controlsHiddenRef = useRef(false);
-  const controlsTransitionUntil = useRef(0);
   function changeControlsVisibility(hidden: boolean) {
     if (controlsHiddenRef.current === hidden) return;
     controlsHiddenRef.current = hidden;
-    controlsTransitionUntil.current = Date.now() + 280;
     setControlsHidden(hidden);
   }
   const resultsRef = useRef<HTMLDivElement>(null);
@@ -40,26 +41,43 @@ export default function CustomerMenu({ items, categories, loading, onSelect, onI
 
   useEffect(() => {
     const root = resultsRef.current;
-    if (!root) return;
+    const controls = controlsRef.current;
+    if (!root || !controls) return;
     const mobile = window.matchMedia('(max-width:700px)');
+    const menu = root.closest('.customer-menu');
     let previous = root.scrollTop, distance = 0;
     function reveal() { distance = 0; changeControlsVisibility(false); }
+    function measureControls() {
+      if (!root || !controls) return;
+      const height = mobile.matches ? controls.offsetHeight : 0;
+      if (height === controlsHeight.current) return;
+      controlsHeight.current = height;
+      root.style.setProperty('--browse-height', `${height}px`);
+    }
+    function onViewportChange() { measureControls(); reveal(); }
     function onScroll() {
       if (!root) return;
-      const current = Math.max(0, Math.min(root.scrollTop, root.scrollHeight - root.clientHeight));
+      const end = Math.max(0, root.scrollHeight - root.clientHeight);
+      const current = Math.max(0, Math.min(root.scrollTop, end));
       const delta = current - previous;
       previous = current;
-      if (Date.now() < controlsTransitionUntil.current) return;
-      const typing = document.activeElement?.matches('input,textarea') && controlsRef.current?.contains(document.activeElement);
-      if (!mobile.matches || current < 24 || Date.now() < holdControlsUntil.current || typing) { reveal(); return; }
+      const typing = document.activeElement?.matches('input,textarea') && controls?.contains(document.activeElement);
+      if (!mobile.matches || menu?.classList.contains('is-searching') || current <= Math.max(24, controlsHeight.current) || Date.now() < holdControlsUntil.current || typing) { reveal(); return; }
       if (Math.abs(delta) < 2) return;
       distance = Math.sign(distance) === Math.sign(delta) ? distance + delta : delta;
       if (distance > 32) changeControlsVisibility(true);
       else if (distance < -16) reveal();
     }
     root.addEventListener('scroll', onScroll, { passive: true });
-    mobile.addEventListener('change', reveal);
-    return () => { root.removeEventListener('scroll', onScroll); mobile.removeEventListener('change', reveal); };
+    mobile.addEventListener('change', onViewportChange);
+    const observer = new ResizeObserver(measureControls);
+    observer.observe(controls);
+    measureControls();
+    return () => {
+      root.removeEventListener('scroll', onScroll);
+      mobile.removeEventListener('change', onViewportChange);
+      observer.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -69,7 +87,8 @@ export default function CustomerMenu({ items, categories, loading, onSelect, onI
     function updateActive() {
       if (!root) return;
       const sectionElements = [...root.querySelectorAll<HTMLElement>('[data-menu-section]')];
-      const threshold = root.getBoundingClientRect().top + 65;
+      const coveredTop = controlsHiddenRef.current ? 0 : controlsHeight.current;
+      const threshold = root.getBoundingClientRect().top + coveredTop + 65;
       let current: HTMLElement | undefined = sectionElements[0];
       for (const section of sectionElements) {
         if (section.getBoundingClientRect().top <= threshold) current = section;
@@ -100,7 +119,7 @@ export default function CustomerMenu({ items, categories, loading, onSelect, onI
     if (!jumpTarget || searching || loading) return;
     const root = resultsRef.current;
     const target = document.getElementById(`menu-category-${jumpTarget}`);
-    if (root && target) root.scrollTo({ top: target.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop - 12, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    if (root && target) root.scrollTo({ top: target.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop - controlsHeight.current - 12, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     setJumpTarget(null);
   }, [jumpTarget, searching, loading]);
 
@@ -124,8 +143,8 @@ export default function CustomerMenu({ items, categories, loading, onSelect, onI
       <div className="customer-menu-main">
         {searching ? <div className="customer-results-heading"><h2 id="customer-results-title">Risultati per “{query.trim()}”</h2><span role="status" aria-live="polite">{matches.length} {matches.length === 1 ? 'proposta' : 'proposte'}</span>{/^\s*(senza|no)\s+/i.test(query) && matches.length > 0 && <p className="customization-search-hint">Apri un prodotto e togli l’ingrediente nelle scelte. La ricerca non modifica la ricetta né verifica gli allergeni.</p>}</div> : <h2 id="customer-results-title" className="sr-only">Tutto il menù</h2>}
         <div className="customer-menu-results" id="customer-menu-results" ref={resultsRef} role="region" tabIndex={0} aria-labelledby="customer-results-title" aria-busy={loading}>
-          {loading ? <div className="loading-state"><RefreshCw className="spin" /> Prepariamo il menù…</div> : matches.length ? searching ? <MenuProductGrid items={matches} onSelect={onSelect} /> : sections.map((section) => <section key={section.id} id={`menu-category-${section.id}`} data-menu-section={section.id} className="customer-catalog-section" aria-labelledby={`menu-title-${section.id}`}><header><div><h3 id={`menu-title-${section.id}`}>{section.name}</h3></div><span>{section.items.length}</span></header>{section.groups.map((group) => <div className="customer-product-group" key={group.id}>{section.groups.length > 1 && <h4 className="customer-group-heading">{group.name}</h4>}<MenuProductGrid items={group.items} onSelect={onSelect} /></div>)}</section>) : <div className="empty-state"><Search size={32} /><h3>{searching ? 'Nessun piatto trovato' : 'Il menù è in preparazione'}</h3><p>{searching ? 'Prova un altro nome o ingrediente.' : 'Le proposte del locale compariranno qui.'}</p>{searching && <button className="secondary" onClick={() => setQuery('')}>Cancella ricerca</button>}</div>}
-          <div className="customer-menu-notes"><button onClick={onInfo}><Wheat size={16} /> Informazioni e allergeni</button><button onClick={onCredits}>Foto illustrative e crediti</button><span>Demo · pagamento al ritiro simulato</span></div>
+          {loading ? <div className="loading-state"><RefreshCw className="spin" /> Prepariamo il menù…</div> : matches.length ? searching ? <MenuProductGrid items={matches} onSelect={onSelect} /> : sections.map((section, sectionIndex) => <section key={section.id} id={`menu-category-${section.id}`} data-menu-section={section.id} className="customer-catalog-section" aria-labelledby={`menu-title-${section.id}`}><header><div><h3 id={`menu-title-${section.id}`}>{section.name}</h3></div><span>{section.items.length}</span></header>{section.groups.map((group, groupIndex) => <div className="customer-product-group" key={group.id}>{section.groups.length > 1 && <h4 className="customer-group-heading">{group.name}</h4>}<MenuProductGrid items={group.items} onSelect={onSelect} prioritizeFirst={sectionIndex === 0 && groupIndex === 0} /></div>)}</section>) : <div className="empty-state"><Search size={32} /><h3>{searching ? 'Nessun piatto trovato' : 'Il menù è in preparazione'}</h3><p>{searching ? 'Prova un altro nome o ingrediente.' : 'Le proposte del locale compariranno qui.'}</p>{searching && <button className="secondary" onClick={() => setQuery('')}>Cancella ricerca</button>}</div>}
+          <div className="customer-menu-notes"><button onClick={onInfo}><Wheat size={16} /> Informazioni e allergeni</button><button onClick={onCredits}>Foto illustrative e crediti</button>{demo&&<span>Demo · pagamento al ritiro simulato</span>}</div>
         </div>
       </div>
       {cart}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 
 type Props = { titleId: string; className?: string; onClose: () => void; children: ReactNode | ((close: () => void) => ReactNode) };
@@ -8,30 +8,41 @@ type Props = { titleId: string; className?: string; onClose: () => void; childre
 export default function AnimatedDialog({ titleId, className = '', onClose, children }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const callback = useRef(onClose);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [closing, setClosing] = useState(false);
   callback.current = onClose;
 
   useEffect(() => {
     const dialog = ref.current;
+    if (!dialog) return;
     const previousOverflow = document.body.style.overflow;
+    const handleClose = () => { if (!dialog.open) callback.current(); };
     document.body.style.overflow = 'hidden';
-    dialog?.showModal();
+    dialog.addEventListener('close', handleClose);
+    dialog.showModal();
     return () => {
+      dialog.removeEventListener('close', handleClose);
       document.body.style.overflow = previousOverflow;
-      if (timer.current) clearTimeout(timer.current);
-      if (dialog?.open) dialog.close();
+      if (dialog.open) dialog.close();
     };
   }, []);
 
   const close = useCallback(() => {
-    if (timer.current) return;
-    setClosing(true);
-    const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 190;
-    timer.current = setTimeout(() => { ref.current?.close(); callback.current(); }, duration);
+    const dialog = ref.current;
+    if (!dialog?.open || dialog.dataset.state === 'closing') return;
+    dialog.dataset.state = 'closing';
+
+    function finish() {
+      if (dialog?.open && ref.current === dialog) dialog.close();
+    }
+
+    const transitions = dialog.getAnimations();
+    if (transitions.length === 0) {
+      finish();
+      return;
+    }
+    void Promise.allSettled(transitions.map((transition) => transition.finished)).then(finish);
   }, []);
 
-  return <dialog ref={ref} className={`ui-dialog ${className}`} data-state={closing ? 'closing' : 'open'} aria-labelledby={titleId}
+  return <dialog ref={ref} className={`ui-dialog ${className}`} aria-labelledby={titleId}
     onCancel={(event) => { event.preventDefault(); close(); }}
     onClick={(event) => { if (event.target === event.currentTarget) close(); }}>
     {typeof children === 'function' ? children(close) : children}

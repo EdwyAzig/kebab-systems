@@ -1,6 +1,6 @@
 import { BusinessError } from '../business-settings';
 import { readSecret, writeSecret } from '../server-vault';
-import { liveUser } from '../live-auth';
+import { isPlatformAdmin, liveUser } from '../live-auth';
 
 export type ProviderId = 'stripe' | 'mollie' | 'paypal' | 'satispay';
 export type ProviderConfig = { mode: 'test' | 'live'; secretKey?: string; webhookSecret?: string; webhookId?: string; clientId?: string; clientSecret?: string; partnerId?: string; attributionId?: string; partnerApproved?: boolean; publicUrl?: string };
@@ -14,7 +14,7 @@ export async function providerConfig(provider: ProviderId): Promise<ProviderConf
 }
 export async function requirePlatformAdmin() {
   const user = await liveUser();
-  if (!user || !process.env.PLATFORM_ADMIN_USER_ID || user.userId !== process.env.PLATFORM_ADMIN_USER_ID) throw new BusinessError('Accesso riservato all’amministrazione della piattaforma.', 403);
+  if (!user || !isPlatformAdmin(user)) throw new BusinessError('Accesso riservato all’amministrazione con verifica in due passaggi.', 403);
   return user;
 }
 export function publicProviderSetup(provider: ProviderId, config: ProviderConfig | null) {
